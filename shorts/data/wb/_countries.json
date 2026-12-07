@@ -1,0 +1,1087 @@
+{
+"ABW": {
+"name": "Aruba",
+"iso2": "AW",
+"region": "Latin America & Caribbean"
+},
+"AFG": {
+"name": "Afghanistan",
+"iso2": "AF",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"AGO": {
+"name": "Angola",
+"iso2": "AO",
+"region": "Sub-Saharan Africa"
+},
+"ALB": {
+"name": "Albania",
+"iso2": "AL",
+"region": "Europe & Central Asia"
+},
+"AND": {
+"name": "Andorra",
+"iso2": "AD",
+"region": "Europe & Central Asia"
+},
+"ARE": {
+"name": "United Arab Emirates",
+"iso2": "AE",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ARG": {
+"name": "Argentina",
+"iso2": "AR",
+"region": "Latin America & Caribbean"
+},
+"ARM": {
+"name": "Armenia",
+"iso2": "AM",
+"region": "Europe & Central Asia"
+},
+"ASM": {
+"name": "American Samoa",
+"iso2": "AS",
+"region": "East Asia & Pacific"
+},
+"ATG": {
+"name": "Antigua and Barbuda",
+"iso2": "AG",
+"region": "Latin America & Caribbean"
+},
+"AUS": {
+"name": "Australia",
+"iso2": "AU",
+"region": "East Asia & Pacific"
+},
+"AUT": {
+"name": "Austria",
+"iso2": "AT",
+"region": "Europe & Central Asia"
+},
+"AZE": {
+"name": "Azerbaijan",
+"iso2": "AZ",
+"region": "Europe & Central Asia"
+},
+"BDI": {
+"name": "Burundi",
+"iso2": "BI",
+"region": "Sub-Saharan Africa"
+},
+"BEL": {
+"name": "Belgium",
+"iso2": "BE",
+"region": "Europe & Central Asia"
+},
+"BEN": {
+"name": "Benin",
+"iso2": "BJ",
+"region": "Sub-Saharan Africa"
+},
+"BFA": {
+"name": "Burkina Faso",
+"iso2": "BF",
+"region": "Sub-Saharan Africa"
+},
+"BGD": {
+"name": "Bangladesh",
+"iso2": "BD",
+"region": "South Asia"
+},
+"BGR": {
+"name": "Bulgaria",
+"iso2": "BG",
+"region": "Europe & Central Asia"
+},
+"BHR": {
+"name": "Bahrain",
+"iso2": "BH",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"BHS": {
+"name": "Bahamas, The",
+"iso2": "BS",
+"region": "Latin America & Caribbean"
+},
+"BIH": {
+"name": "Bosnia and Herzegovina",
+"iso2": "BA",
+"region": "Europe & Central Asia"
+},
+"BLR": {
+"name": "Belarus",
+"iso2": "BY",
+"region": "Europe & Central Asia"
+},
+"BLZ": {
+"name": "Belize",
+"iso2": "BZ",
+"region": "Latin America & Caribbean"
+},
+"BMU": {
+"name": "Bermuda",
+"iso2": "BM",
+"region": "North America"
+},
+"BOL": {
+"name": "Bolivia",
+"iso2": "BO",
+"region": "Latin America & Caribbean"
+},
+"BRA": {
+"name": "Brazil",
+"iso2": "BR",
+"region": "Latin America & Caribbean"
+},
+"BRB": {
+"name": "Barbados",
+"iso2": "BB",
+"region": "Latin America & Caribbean"
+},
+"BRN": {
+"name": "Brunei Darussalam",
+"iso2": "BN",
+"region": "East Asia & Pacific"
+},
+"BTN": {
+"name": "Bhutan",
+"iso2": "BT",
+"region": "South Asia"
+},
+"BWA": {
+"name": "Botswana",
+"iso2": "BW",
+"region": "Sub-Saharan Africa"
+},
+"CAF": {
+"name": "Central African Republic",
+"iso2": "CF",
+"region": "Sub-Saharan Africa"
+},
+"CAN": {
+"name": "Canada",
+"iso2": "CA",
+"region": "North America"
+},
+"CHE": {
+"name": "Switzerland",
+"iso2": "CH",
+"region": "Europe & Central Asia"
+},
+"CHI": {
+"name": "Channel Islands",
+"iso2": "JG",
+"region": "Europe & Central Asia"
+},
+"CHL": {
+"name": "Chile",
+"iso2": "CL",
+"region": "Latin America & Caribbean"
+},
+"CHN": {
+"name": "China",
+"iso2": "CN",
+"region": "East Asia & Pacific"
+},
+"CIV": {
+"name": "Cote d'Ivoire",
+"iso2": "CI",
+"region": "Sub-Saharan Africa"
+},
+"CMR": {
+"name": "Cameroon",
+"iso2": "CM",
+"region": "Sub-Saharan Africa"
+},
+"COD": {
+"name": "Congo, Dem. Rep.",
+"iso2": "CD",
+"region": "Sub-Saharan Africa"
+},
+"COG": {
+"name": "Congo, Rep.",
+"iso2": "CG",
+"region": "Sub-Saharan Africa"
+},
+"COL": {
+"name": "Colombia",
+"iso2": "CO",
+"region": "Latin America & Caribbean"
+},
+"COM": {
+"name": "Comoros",
+"iso2": "KM",
+"region": "Sub-Saharan Africa"
+},
+"CPV": {
+"name": "Cabo Verde",
+"iso2": "CV",
+"region": "Sub-Saharan Africa"
+},
+"CRI": {
+"name": "Costa Rica",
+"iso2": "CR",
+"region": "Latin America & Caribbean"
+},
+"CUB": {
+"name": "Cuba",
+"iso2": "CU",
+"region": "Latin America & Caribbean"
+},
+"CUW": {
+"name": "Curacao",
+"iso2": "CW",
+"region": "Latin America & Caribbean"
+},
+"CYM": {
+"name": "Cayman Islands",
+"iso2": "KY",
+"region": "Latin America & Caribbean"
+},
+"CYP": {
+"name": "Cyprus",
+"iso2": "CY",
+"region": "Europe & Central Asia"
+},
+"CZE": {
+"name": "Czechia",
+"iso2": "CZ",
+"region": "Europe & Central Asia"
+},
+"DEU": {
+"name": "Germany",
+"iso2": "DE",
+"region": "Europe & Central Asia"
+},
+"DJI": {
+"name": "Djibouti",
+"iso2": "DJ",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"DMA": {
+"name": "Dominica",
+"iso2": "DM",
+"region": "Latin America & Caribbean"
+},
+"DNK": {
+"name": "Denmark",
+"iso2": "DK",
+"region": "Europe & Central Asia"
+},
+"DOM": {
+"name": "Dominican Republic",
+"iso2": "DO",
+"region": "Latin America & Caribbean"
+},
+"DZA": {
+"name": "Algeria",
+"iso2": "DZ",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ECU": {
+"name": "Ecuador",
+"iso2": "EC",
+"region": "Latin America & Caribbean"
+},
+"EGY": {
+"name": "Egypt, Arab Rep.",
+"iso2": "EG",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ERI": {
+"name": "Eritrea",
+"iso2": "ER",
+"region": "Sub-Saharan Africa"
+},
+"ESP": {
+"name": "Spain",
+"iso2": "ES",
+"region": "Europe & Central Asia"
+},
+"EST": {
+"name": "Estonia",
+"iso2": "EE",
+"region": "Europe & Central Asia"
+},
+"ETH": {
+"name": "Ethiopia",
+"iso2": "ET",
+"region": "Sub-Saharan Africa"
+},
+"FIN": {
+"name": "Finland",
+"iso2": "FI",
+"region": "Europe & Central Asia"
+},
+"FJI": {
+"name": "Fiji",
+"iso2": "FJ",
+"region": "East Asia & Pacific"
+},
+"FRA": {
+"name": "France",
+"iso2": "FR",
+"region": "Europe & Central Asia"
+},
+"FRO": {
+"name": "Faroe Islands",
+"iso2": "FO",
+"region": "Europe & Central Asia"
+},
+"FSM": {
+"name": "Micronesia, Fed. Sts.",
+"iso2": "FM",
+"region": "East Asia & Pacific"
+},
+"GAB": {
+"name": "Gabon",
+"iso2": "GA",
+"region": "Sub-Saharan Africa"
+},
+"GBR": {
+"name": "United Kingdom",
+"iso2": "GB",
+"region": "Europe & Central Asia"
+},
+"GEO": {
+"name": "Georgia",
+"iso2": "GE",
+"region": "Europe & Central Asia"
+},
+"GHA": {
+"name": "Ghana",
+"iso2": "GH",
+"region": "Sub-Saharan Africa"
+},
+"GIB": {
+"name": "Gibraltar",
+"iso2": "GI",
+"region": "Europe & Central Asia"
+},
+"GIN": {
+"name": "Guinea",
+"iso2": "GN",
+"region": "Sub-Saharan Africa"
+},
+"GMB": {
+"name": "Gambia, The",
+"iso2": "GM",
+"region": "Sub-Saharan Africa"
+},
+"GNB": {
+"name": "Guinea-Bissau",
+"iso2": "GW",
+"region": "Sub-Saharan Africa"
+},
+"GNQ": {
+"name": "Equatorial Guinea",
+"iso2": "GQ",
+"region": "Sub-Saharan Africa"
+},
+"GRC": {
+"name": "Greece",
+"iso2": "GR",
+"region": "Europe & Central Asia"
+},
+"GRD": {
+"name": "Grenada",
+"iso2": "GD",
+"region": "Latin America & Caribbean"
+},
+"GRL": {
+"name": "Greenland",
+"iso2": "GL",
+"region": "Europe & Central Asia"
+},
+"GTM": {
+"name": "Guatemala",
+"iso2": "GT",
+"region": "Latin America & Caribbean"
+},
+"GUM": {
+"name": "Guam",
+"iso2": "GU",
+"region": "East Asia & Pacific"
+},
+"GUY": {
+"name": "Guyana",
+"iso2": "GY",
+"region": "Latin America & Caribbean"
+},
+"HKG": {
+"name": "Hong Kong SAR, China",
+"iso2": "HK",
+"region": "East Asia & Pacific"
+},
+"HND": {
+"name": "Honduras",
+"iso2": "HN",
+"region": "Latin America & Caribbean"
+},
+"HRV": {
+"name": "Croatia",
+"iso2": "HR",
+"region": "Europe & Central Asia"
+},
+"HTI": {
+"name": "Haiti",
+"iso2": "HT",
+"region": "Latin America & Caribbean"
+},
+"HUN": {
+"name": "Hungary",
+"iso2": "HU",
+"region": "Europe & Central Asia"
+},
+"IDN": {
+"name": "Indonesia",
+"iso2": "ID",
+"region": "East Asia & Pacific"
+},
+"IMN": {
+"name": "Isle of Man",
+"iso2": "IM",
+"region": "Europe & Central Asia"
+},
+"IND": {
+"name": "India",
+"iso2": "IN",
+"region": "South Asia"
+},
+"IRL": {
+"name": "Ireland",
+"iso2": "IE",
+"region": "Europe & Central Asia"
+},
+"IRN": {
+"name": "Iran, Islamic Rep.",
+"iso2": "IR",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"IRQ": {
+"name": "Iraq",
+"iso2": "IQ",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ISL": {
+"name": "Iceland",
+"iso2": "IS",
+"region": "Europe & Central Asia"
+},
+"ISR": {
+"name": "Israel",
+"iso2": "IL",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ITA": {
+"name": "Italy",
+"iso2": "IT",
+"region": "Europe & Central Asia"
+},
+"JAM": {
+"name": "Jamaica",
+"iso2": "JM",
+"region": "Latin America & Caribbean"
+},
+"JOR": {
+"name": "Jordan",
+"iso2": "JO",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"JPN": {
+"name": "Japan",
+"iso2": "JP",
+"region": "East Asia & Pacific"
+},
+"KAZ": {
+"name": "Kazakhstan",
+"iso2": "KZ",
+"region": "Europe & Central Asia"
+},
+"KEN": {
+"name": "Kenya",
+"iso2": "KE",
+"region": "Sub-Saharan Africa"
+},
+"KGZ": {
+"name": "Kyrgyz Republic",
+"iso2": "KG",
+"region": "Europe & Central Asia"
+},
+"KHM": {
+"name": "Cambodia",
+"iso2": "KH",
+"region": "East Asia & Pacific"
+},
+"KIR": {
+"name": "Kiribati",
+"iso2": "KI",
+"region": "East Asia & Pacific"
+},
+"KNA": {
+"name": "St. Kitts and Nevis",
+"iso2": "KN",
+"region": "Latin America & Caribbean"
+},
+"KOR": {
+"name": "Korea, Rep.",
+"iso2": "KR",
+"region": "East Asia & Pacific"
+},
+"KWT": {
+"name": "Kuwait",
+"iso2": "KW",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"LAO": {
+"name": "Lao PDR",
+"iso2": "LA",
+"region": "East Asia & Pacific"
+},
+"LBN": {
+"name": "Lebanon",
+"iso2": "LB",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"LBR": {
+"name": "Liberia",
+"iso2": "LR",
+"region": "Sub-Saharan Africa"
+},
+"LBY": {
+"name": "Libya",
+"iso2": "LY",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"LCA": {
+"name": "St. Lucia",
+"iso2": "LC",
+"region": "Latin America & Caribbean"
+},
+"LIE": {
+"name": "Liechtenstein",
+"iso2": "LI",
+"region": "Europe & Central Asia"
+},
+"LKA": {
+"name": "Sri Lanka",
+"iso2": "LK",
+"region": "South Asia"
+},
+"LSO": {
+"name": "Lesotho",
+"iso2": "LS",
+"region": "Sub-Saharan Africa"
+},
+"LTU": {
+"name": "Lithuania",
+"iso2": "LT",
+"region": "Europe & Central Asia"
+},
+"LUX": {
+"name": "Luxembourg",
+"iso2": "LU",
+"region": "Europe & Central Asia"
+},
+"LVA": {
+"name": "Latvia",
+"iso2": "LV",
+"region": "Europe & Central Asia"
+},
+"MAC": {
+"name": "Macao SAR, China",
+"iso2": "MO",
+"region": "East Asia & Pacific"
+},
+"MAF": {
+"name": "St. Martin (French part)",
+"iso2": "MF",
+"region": "Latin America & Caribbean"
+},
+"MAR": {
+"name": "Morocco",
+"iso2": "MA",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"MCO": {
+"name": "Monaco",
+"iso2": "MC",
+"region": "Europe & Central Asia"
+},
+"MDA": {
+"name": "Moldova",
+"iso2": "MD",
+"region": "Europe & Central Asia"
+},
+"MDG": {
+"name": "Madagascar",
+"iso2": "MG",
+"region": "Sub-Saharan Africa"
+},
+"MDV": {
+"name": "Maldives",
+"iso2": "MV",
+"region": "South Asia"
+},
+"MEX": {
+"name": "Mexico",
+"iso2": "MX",
+"region": "Latin America & Caribbean"
+},
+"MHL": {
+"name": "Marshall Islands",
+"iso2": "MH",
+"region": "East Asia & Pacific"
+},
+"MKD": {
+"name": "North Macedonia",
+"iso2": "MK",
+"region": "Europe & Central Asia"
+},
+"MLI": {
+"name": "Mali",
+"iso2": "ML",
+"region": "Sub-Saharan Africa"
+},
+"MLT": {
+"name": "Malta",
+"iso2": "MT",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"MMR": {
+"name": "Myanmar",
+"iso2": "MM",
+"region": "East Asia & Pacific"
+},
+"MNE": {
+"name": "Montenegro",
+"iso2": "ME",
+"region": "Europe & Central Asia"
+},
+"MNG": {
+"name": "Mongolia",
+"iso2": "MN",
+"region": "East Asia & Pacific"
+},
+"MNP": {
+"name": "Northern Mariana Islands",
+"iso2": "MP",
+"region": "East Asia & Pacific"
+},
+"MOZ": {
+"name": "Mozambique",
+"iso2": "MZ",
+"region": "Sub-Saharan Africa"
+},
+"MRT": {
+"name": "Mauritania",
+"iso2": "MR",
+"region": "Sub-Saharan Africa"
+},
+"MUS": {
+"name": "Mauritius",
+"iso2": "MU",
+"region": "Sub-Saharan Africa"
+},
+"MWI": {
+"name": "Malawi",
+"iso2": "MW",
+"region": "Sub-Saharan Africa"
+},
+"MYS": {
+"name": "Malaysia",
+"iso2": "MY",
+"region": "East Asia & Pacific"
+},
+"NAM": {
+"name": "Namibia",
+"iso2": "NA",
+"region": "Sub-Saharan Africa"
+},
+"NCL": {
+"name": "New Caledonia",
+"iso2": "NC",
+"region": "East Asia & Pacific"
+},
+"NER": {
+"name": "Niger",
+"iso2": "NE",
+"region": "Sub-Saharan Africa"
+},
+"NGA": {
+"name": "Nigeria",
+"iso2": "NG",
+"region": "Sub-Saharan Africa"
+},
+"NIC": {
+"name": "Nicaragua",
+"iso2": "NI",
+"region": "Latin America & Caribbean"
+},
+"NLD": {
+"name": "Netherlands",
+"iso2": "NL",
+"region": "Europe & Central Asia"
+},
+"NOR": {
+"name": "Norway",
+"iso2": "NO",
+"region": "Europe & Central Asia"
+},
+"NPL": {
+"name": "Nepal",
+"iso2": "NP",
+"region": "South Asia"
+},
+"NRU": {
+"name": "Naoero",
+"iso2": "NR",
+"region": "East Asia & Pacific"
+},
+"NZL": {
+"name": "New Zealand",
+"iso2": "NZ",
+"region": "East Asia & Pacific"
+},
+"OMN": {
+"name": "Oman",
+"iso2": "OM",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"PAK": {
+"name": "Pakistan",
+"iso2": "PK",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"PAN": {
+"name": "Panama",
+"iso2": "PA",
+"region": "Latin America & Caribbean"
+},
+"PER": {
+"name": "Peru",
+"iso2": "PE",
+"region": "Latin America & Caribbean"
+},
+"PHL": {
+"name": "Philippines",
+"iso2": "PH",
+"region": "East Asia & Pacific"
+},
+"PLW": {
+"name": "Palau",
+"iso2": "PW",
+"region": "East Asia & Pacific"
+},
+"PNG": {
+"name": "Papua New Guinea",
+"iso2": "PG",
+"region": "East Asia & Pacific"
+},
+"POL": {
+"name": "Poland",
+"iso2": "PL",
+"region": "Europe & Central Asia"
+},
+"PRI": {
+"name": "Puerto Rico (US)",
+"iso2": "PR",
+"region": "Latin America & Caribbean"
+},
+"PRK": {
+"name": "Korea, Dem. People's Rep.",
+"iso2": "KP",
+"region": "East Asia & Pacific"
+},
+"PRT": {
+"name": "Portugal",
+"iso2": "PT",
+"region": "Europe & Central Asia"
+},
+"PRY": {
+"name": "Paraguay",
+"iso2": "PY",
+"region": "Latin America & Caribbean"
+},
+"PSE": {
+"name": "West Bank and Gaza",
+"iso2": "PS",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"PYF": {
+"name": "French Polynesia",
+"iso2": "PF",
+"region": "East Asia & Pacific"
+},
+"QAT": {
+"name": "Qatar",
+"iso2": "QA",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ROU": {
+"name": "Romania",
+"iso2": "RO",
+"region": "Europe & Central Asia"
+},
+"RUS": {
+"name": "Russian Federation",
+"iso2": "RU",
+"region": "Europe & Central Asia"
+},
+"RWA": {
+"name": "Rwanda",
+"iso2": "RW",
+"region": "Sub-Saharan Africa"
+},
+"SAU": {
+"name": "Saudi Arabia",
+"iso2": "SA",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"SDN": {
+"name": "Sudan",
+"iso2": "SD",
+"region": "Sub-Saharan Africa"
+},
+"SEN": {
+"name": "Senegal",
+"iso2": "SN",
+"region": "Sub-Saharan Africa"
+},
+"SGP": {
+"name": "Singapore",
+"iso2": "SG",
+"region": "East Asia & Pacific"
+},
+"SLB": {
+"name": "Solomon Islands",
+"iso2": "SB",
+"region": "East Asia & Pacific"
+},
+"SLE": {
+"name": "Sierra Leone",
+"iso2": "SL",
+"region": "Sub-Saharan Africa"
+},
+"SLV": {
+"name": "El Salvador",
+"iso2": "SV",
+"region": "Latin America & Caribbean"
+},
+"SMR": {
+"name": "San Marino",
+"iso2": "SM",
+"region": "Europe & Central Asia"
+},
+"SOM": {
+"name": "Somalia, Fed. Rep.",
+"iso2": "SO",
+"region": "Sub-Saharan Africa"
+},
+"SRB": {
+"name": "Serbia",
+"iso2": "RS",
+"region": "Europe & Central Asia"
+},
+"SSD": {
+"name": "South Sudan",
+"iso2": "SS",
+"region": "Sub-Saharan Africa"
+},
+"STP": {
+"name": "Sao Tome and Principe",
+"iso2": "ST",
+"region": "Sub-Saharan Africa"
+},
+"SUR": {
+"name": "Suriname",
+"iso2": "SR",
+"region": "Latin America & Caribbean"
+},
+"SVK": {
+"name": "Slovak Republic",
+"iso2": "SK",
+"region": "Europe & Central Asia"
+},
+"SVN": {
+"name": "Slovenia",
+"iso2": "SI",
+"region": "Europe & Central Asia"
+},
+"SWE": {
+"name": "Sweden",
+"iso2": "SE",
+"region": "Europe & Central Asia"
+},
+"SWZ": {
+"name": "Eswatini",
+"iso2": "SZ",
+"region": "Sub-Saharan Africa"
+},
+"SXM": {
+"name": "Sint Maarten (Dutch part)",
+"iso2": "SX",
+"region": "Latin America & Caribbean"
+},
+"SYC": {
+"name": "Seychelles",
+"iso2": "SC",
+"region": "Sub-Saharan Africa"
+},
+"SYR": {
+"name": "Syrian Arab Republic",
+"iso2": "SY",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"TCA": {
+"name": "Turks and Caicos Islands",
+"iso2": "TC",
+"region": "Latin America & Caribbean"
+},
+"TCD": {
+"name": "Chad",
+"iso2": "TD",
+"region": "Sub-Saharan Africa"
+},
+"TGO": {
+"name": "Togo",
+"iso2": "TG",
+"region": "Sub-Saharan Africa"
+},
+"THA": {
+"name": "Thailand",
+"iso2": "TH",
+"region": "East Asia & Pacific"
+},
+"TJK": {
+"name": "Tajikistan",
+"iso2": "TJ",
+"region": "Europe & Central Asia"
+},
+"TKM": {
+"name": "Turkmenistan",
+"iso2": "TM",
+"region": "Europe & Central Asia"
+},
+"TLS": {
+"name": "Timor-Leste",
+"iso2": "TL",
+"region": "East Asia & Pacific"
+},
+"TON": {
+"name": "Tonga",
+"iso2": "TO",
+"region": "East Asia & Pacific"
+},
+"TTO": {
+"name": "Trinidad and Tobago",
+"iso2": "TT",
+"region": "Latin America & Caribbean"
+},
+"TUN": {
+"name": "Tunisia",
+"iso2": "TN",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"TUR": {
+"name": "Turkiye",
+"iso2": "TR",
+"region": "Europe & Central Asia"
+},
+"TUV": {
+"name": "Tuvalu",
+"iso2": "TV",
+"region": "East Asia & Pacific"
+},
+"TZA": {
+"name": "Tanzania",
+"iso2": "TZ",
+"region": "Sub-Saharan Africa"
+},
+"UGA": {
+"name": "Uganda",
+"iso2": "UG",
+"region": "Sub-Saharan Africa"
+},
+"UKR": {
+"name": "Ukraine",
+"iso2": "UA",
+"region": "Europe & Central Asia"
+},
+"URY": {
+"name": "Uruguay",
+"iso2": "UY",
+"region": "Latin America & Caribbean"
+},
+"USA": {
+"name": "United States",
+"iso2": "US",
+"region": "North America"
+},
+"UZB": {
+"name": "Uzbekistan",
+"iso2": "UZ",
+"region": "Europe & Central Asia"
+},
+"VCT": {
+"name": "St. Vincent and the Grenadines",
+"iso2": "VC",
+"region": "Latin America & Caribbean"
+},
+"VEN": {
+"name": "Venezuela, RB",
+"iso2": "VE",
+"region": "Latin America & Caribbean"
+},
+"VGB": {
+"name": "British Virgin Islands",
+"iso2": "VG",
+"region": "Latin America & Caribbean"
+},
+"VIR": {
+"name": "Virgin Islands (U.S.)",
+"iso2": "VI",
+"region": "Latin America & Caribbean"
+},
+"VNM": {
+"name": "Viet Nam",
+"iso2": "VN",
+"region": "East Asia & Pacific"
+},
+"VUT": {
+"name": "Vanuatu",
+"iso2": "VU",
+"region": "East Asia & Pacific"
+},
+"WSM": {
+"name": "Samoa",
+"iso2": "WS",
+"region": "East Asia & Pacific"
+},
+"XKX": {
+"name": "Kosovo",
+"iso2": "XK",
+"region": "Europe & Central Asia"
+},
+"YEM": {
+"name": "Yemen, Rep.",
+"iso2": "YE",
+"region": "Middle East, North Africa, Afghanistan & Pakistan"
+},
+"ZAF": {
+"name": "South Africa",
+"iso2": "ZA",
+"region": "Sub-Saharan Africa"
+},
+"ZMB": {
+"name": "Zambia",
+"iso2": "ZM",
+"region": "Sub-Saharan Africa"
+},
+"ZWE": {
+"name": "Zimbabwe",
+"iso2": "ZW",
+"region": "Sub-Saharan Africa"
+}
+}
