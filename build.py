@@ -131,6 +131,9 @@ def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, "assets"))
+    # temporary hosting of Shorts files for the YouTube upload step (see shorts/OPERATIONS.md); not linked anywhere
+    if os.path.isdir("shorts/upload"):
+        shutil.copytree("shorts/upload", os.path.join(OUT, "v"))
     write("assets/style.css", CSS.strip())
     write("assets/app.js", JS.strip())
     write("", home())
