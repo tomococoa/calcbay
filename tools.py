@@ -83,7 +83,7 @@ $('out').innerHTML=`<div>Monthly payment</div><div class="big">${money(pay)}</di
       ("Does this work for mortgages?", "Yes, for principal and interest. Enter the term in years (for example 30). Taxes and insurance are not included."),
       ("What if the interest rate is 0%?", "With 0% interest the payment is simply the loan amount divided by the number of payments."),
       ("How can I pay less interest?", "Choose a shorter term, make extra principal payments, or find a lower rate.")],
- related=["compound-interest-calculator", "percentage-calculator", "salary-to-hourly"]),
+ related=["mortgage-calculator", "auto-loan-calculator", "credit-card-payoff-calculator"]),
 
 # ---------------------------------------------------------------- compound interest
 dict(slug="compound-interest-calculator", name="Compound Interest Calculator", cat="money",
@@ -111,7 +111,7 @@ $('out').innerHTML=`<div>Future value</div><div class="big">${money(b)}</div><ta
       ("What is the difference between simple and compound interest?", "Simple interest is paid only on the original amount. Compound interest is also paid on interest already earned, so the balance grows faster."),
       ("When are monthly contributions added?", "This calculator adds each contribution at the end of the month."),
       ("What rate should I use?", "Use your savings account APY for savings, or a conservative long-term return estimate for investments.")],
- related=["loan-payment-calculator", "percentage-calculator", "hourly-to-salary"]),
+ related=["savings-goal-calculator", "loan-payment-calculator", "hourly-to-salary"]),
 
 # ---------------------------------------------------------------- percentage
 dict(slug="percentage-calculator", name="Percentage Calculator", cat="math",
@@ -137,7 +137,7 @@ $('out').innerHTML=`<table><tr><td>${fmt(num('a1'),4)}% of ${fmt(num('b1'),4)}</
       ("How do I find a percentage of a total?", "Divide the part by the total and multiply by 100."),
       ("How do I calculate a percentage increase?", "Subtract the original value from the new value, divide by the original value and multiply by 100."),
       ("What is a percentage point?", "A percentage point is the simple difference between two percentages, such as 4% to 5% being one percentage point.")],
- related=["tip-calculator", "compound-interest-calculator", "salary-to-hourly"]),
+ related=["discount-calculator", "sales-tax-calculator", "tip-calculator"]),
 
 # ---------------------------------------------------------------- tip
 dict(slug="tip-calculator", name="Tip Calculator", cat="money",
@@ -173,7 +173,7 @@ dict(slug="age-calculator", name="Age Calculator", cat="time",
  lead="Enter a date of birth to get an exact age in years, months and days.",
  form="""<div class="row"><div><label for="dob">Date of birth</label><input id="dob" type="date" value="1990-06-15"></div>
 <div><label for="at">Age on date</label><input id="at" type="date"></div></div>""",
- js="""(function(){const t=new Date();$('at').value=t.toISOString().slice(0,10)})();
+ js="""(function(){$('at').value=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date())})();
 const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(Date.UTC(a,b-1,c))};
 bind(()=>{if(!$('dob').value||!$('at').value){$('out').innerHTML='Enter both dates.';return}const d=pd($('dob').value),a=pd($('at').value);if(a<d){$('out').innerHTML='The second date must be after the date of birth.';return}
 let y=a.getUTCFullYear()-d.getUTCFullYear(),m=a.getUTCMonth()-d.getUTCMonth(),dd=a.getUTCDate()-d.getUTCDate();
@@ -220,3 +220,8 @@ $('out').innerHTML=`<div>${neg?'End date is before start date. ':''}Days between
       ("Does it handle leap years?", "Yes. February 29 is counted automatically in leap years.")],
  related=["age-calculator", "percentage-calculator", "compound-interest-calculator"]),
 ]
+
+from tools_more import MORE
+TOOLS += MORE
+from tools_more2 import MORE2
+TOOLS += MORE2

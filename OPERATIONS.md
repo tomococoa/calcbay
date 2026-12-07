@@ -5,7 +5,7 @@ Owner rule: Claude does everything. The owner only does sign-ups that need perso
 Goal: English-language free calculators for US/global users, monetized with Google AdSense (not yet applied).
 
 ## How the site is built
-- `tools.py` = every calculator (dict per tool). `build.py` = generator. Run `python3 build.py` → rewrites `docs/` (sitemap, home page tiles, related links are automatic).
+- `tools.py` + `tools_more.py` + `tools_more2.py` (new batches may go in a new tools_moreN.py imported at the end of tools.py) = every calculator (dict per tool). `build.py` = generator. Run `python3 build.py` → rewrites `docs/` (sitemap, home page tiles, related links are automatic).
 - Never edit files in `docs/` by hand. Never delete `docs/google69ba3af76edd0354.html` (Search Console ownership; build.py writes it).
 - Each tool needs: slug, name, cat (money / math / time / health / home — add to CATEGORIES if new), short, title (≤ 60 chars, main keyword first), desc (120–155 chars), h1, lead, form, js, content (350–600 words: formula, worked example with real numbers, assumptions, tips), faq (4 Q&A), related (3 existing slugs).
 - JS helpers in assets/app.js: `$`, `num`, `money`, `fmt`, `bind`. Output goes in `#out`.
@@ -20,29 +20,29 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 
 ## Tool queue (top = next). Mark [x] when published.
 - [x] salary-to-hourly, hourly-to-salary, loan-payment-calculator, compound-interest-calculator, percentage-calculator, tip-calculator, age-calculator, days-between-dates (2026-12-07)
-- [ ] mortgage-calculator (P&I + property tax + insurance + PMI, amortization summary)
-- [ ] auto-loan-calculator (price, down payment, trade-in, sales tax)
-- [ ] credit-card-payoff-calculator (months to pay off / payment for a target date)
-- [ ] savings-goal-calculator (monthly deposit needed)
+- [x] mortgage-calculator (P&I + property tax + insurance + PMI, amortization summary)
+- [x] auto-loan-calculator (price, down payment, trade-in, sales tax)
+- [x] credit-card-payoff-calculator (months to pay off / payment for a target date)
+- [x] savings-goal-calculator (monthly deposit needed)
 - [ ] retirement-savings-calculator (future value of 401k contributions + employer match)
 - [ ] inflation-calculator (CPI-based; use BLS CPI-U annual averages, cite BLS)
-- [ ] discount-calculator (sale price, stacked discounts)
-- [ ] sales-tax-calculator (add/remove tax, any rate)
-- [ ] overtime-pay-calculator
-- [ ] raise-calculator (percentage raise → new salary/hourly)
+- [x] discount-calculator (sale price, stacked discounts)
+- [x] sales-tax-calculator (add/remove tax, any rate)
+- [x] overtime-pay-calculator
+- [x] raise-calculator (percentage raise → new salary/hourly)
 - [ ] bmi-calculator (CDC adult categories, cite CDC)
 - [ ] calorie-calculator (Mifflin-St Jeor BMR + activity; general info only)
 - [ ] gpa-calculator
 - [ ] grade-calculator (final exam needed)
 - [ ] time-duration-calculator (hours between two times, payroll style)
-- [ ] hours-to-minutes / time-card-calculator (weekly time sheet)
-- [ ] date-add-subtract-calculator (add days/weeks/business days to a date)
-- [ ] fraction-calculator
+- [x] time-card-calculator (weekly time sheet)
+- [x] date-calculator (add/subtract days) (add days/weeks/business days to a date)
+- [x] fraction-calculator
 - [ ] ratio-calculator
 - [ ] square-footage-calculator
 - [ ] paint-calculator
 - [ ] concrete-calculator (cubic yards, bags)
-- [ ] fuel-cost-calculator (trip cost, mpg)
+- [x] fuel-cost-calculator (trip cost, mpg)
 - [ ] electricity-cost-calculator (watts × hours × rate)
 - [ ] cd-calculator, apy-calculator, simple-interest-calculator
 - [ ] rent-vs-buy-calculator, debt-to-income-calculator
@@ -57,4 +57,5 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - Gmail: only `(from:google.com subject:(AdSense OR "Search Console")) newer_than:4d` and GitHub Pages build failures `from:github.com calcbay newer_than:4d`. Never read other mail. Never send, delete or label mail. Do not read verification-code mails.
 
 ## Run log (newest first, 1–3 lines each)
+- 2026-12-08: Added 12 tools (mortgage, auto loan, credit card payoff, savings goal, discount, sales tax, overtime, raise, time card, date calculator, fraction, fuel cost). Now 20 tools. Default dates use the visitor's local date.
 - 2026-12-07: Launched with 8 tools, About/Privacy/Terms/Contact, sitemap. Search Console verified (HTML file) and sitemap submitted.
