@@ -1,64 +1,64 @@
 {
- "note": "status: rendered -> on_pc -> scheduled. Times = 18:00 America/New_York (08:00 JST next day).",
+ "note": "status: on_pc/rendered -> scheduled. One video per day at 08:00 JST (= 18:00 New York previous day). Channel: https://www.youtube.com/@calcbaydata (UCYdV0F3TGDf-MhvZkTLsCKA). Unverified channel: max 10 uploads per 24h.",
  "queue": [
   {
    "id": "richest-gdp-per-capita",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
+   "status": "scheduled",
+   "scheduled": "2026-12-08 08:00 JST",
+   "youtube_id": "55jpnMvAA9w"
   },
   {
    "id": "lowest-birth-rates",
-   "status": "on_pc",
-   "scheduled": null,
+   "status": "scheduled",
+   "scheduled": "2026-12-09 08:00 JST",
    "youtube_id": null
   },
   {
    "id": "biggest-economies",
-   "status": "on_pc",
-   "scheduled": null,
+   "status": "scheduled",
+   "scheduled": "2026-12-10 08:00 JST",
    "youtube_id": null
   },
   {
    "id": "longest-life-expectancy",
-   "status": "on_pc",
-   "scheduled": null,
+   "status": "scheduled",
+   "scheduled": "2026-12-11 08:00 JST",
    "youtube_id": null
   },
   {
    "id": "highest-inflation",
-   "status": "on_pc",
-   "scheduled": null,
+   "status": "scheduled",
+   "scheduled": "2026-12-12 08:00 JST",
    "youtube_id": null
   },
   {
    "id": "most-populated",
-   "status": "on_pc",
-   "scheduled": null,
+   "status": "scheduled",
+   "scheduled": "2026-12-13 08:00 JST",
    "youtube_id": null
   },
   {
    "id": "biggest-military-budgets",
-   "status": "on_pc",
-   "scheduled": null,
+   "status": "scheduled",
+   "scheduled": "2026-12-14 08:00 JST",
    "youtube_id": null
   },
   {
    "id": "oldest-populations",
-   "status": "on_pc",
-   "scheduled": null,
+   "status": "scheduled",
+   "scheduled": "2026-12-15 08:00 JST",
    "youtube_id": null
   },
   {
    "id": "highest-co2-per-person",
-   "status": "on_pc",
-   "scheduled": null,
+   "status": "scheduled",
+   "scheduled": "2026-12-16 08:00 JST",
    "youtube_id": null
   },
   {
    "id": "most-phones-per-person",
-   "status": "on_pc",
-   "scheduled": null,
+   "status": "scheduled",
+   "scheduled": "2026-12-17 08:00 JST",
    "youtube_id": null
   },
   {
