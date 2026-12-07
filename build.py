@@ -146,6 +146,9 @@ def main():
     write("sitemap.xml", sm)
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    # Google Search Console ownership file (keep)
+    with open(os.path.join(OUT, "google69ba3af76edd0354.html"), "w") as f:
+        f.write("google-site-verification: google69ba3af76edd0354.html")
     with open(os.path.join(OUT, "404.html"), "w") as f:
         f.write(page("Page not found – CalcBay", "Page not found.", "404.html", f'<h1>Page not found</h1><p><a href="{BASE}/">Go to all calculators</a></p>'))
     print(f"built {len(urls)} pages")
