@@ -24,8 +24,8 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - [x] auto-loan-calculator (price, down payment, trade-in, sales tax)
 - [x] credit-card-payoff-calculator (months to pay off / payment for a target date)
 - [x] savings-goal-calculator (monthly deposit needed)
-- [ ] retirement-savings-calculator (future value of 401k contributions + employer match)
-- [ ] inflation-calculator (CPI-based; use BLS CPI-U annual averages, cite BLS)
+- [x] retirement-savings-calculator (future value of 401k contributions + employer match)
+- [x] inflation-calculator (CPI-based; use BLS CPI-U annual averages, cite BLS)
 - [x] discount-calculator (sale price, stacked discounts)
 - [x] sales-tax-calculator (add/remove tax, any rate)
 - [x] overtime-pay-calculator
@@ -58,5 +58,6 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - Gmail: only `(from:google.com subject:(AdSense OR "Search Console")) newer_than:4d` and GitHub Pages build failures `from:github.com calcbay newer_than:4d`. Never read other mail. Never send, delete or label mail. Do not read verification-code mails.
 
 ## Run log (newest first, 1–3 lines each)
+- 2026-12-09: Added retirement-savings-calculator (2026 IRS 401k limits) and inflation-calculator (BLS CPI-U 1913–2025; 2025 = avg of 11 months, Oct 2025 not collected). Now 22 tools. Gmail: only the Search Console welcome mail for calcbay, no build failures.
 - 2026-12-08: Added 12 tools (mortgage, auto loan, credit card payoff, savings goal, discount, sales tax, overtime, raise, time card, date calculator, fraction, fuel cost). Now 20 tools. Default dates use the visitor's local date.
 - 2026-12-07: Launched with 8 tools, About/Privacy/Terms/Contact, sitemap. Search Console verified (HTML file) and sitemap submitted.
