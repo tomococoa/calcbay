@@ -1,179 +1,179 @@
 {
- "note": "status: on_pc/rendered -> scheduled. One video per day at 08:00 JST (= 18:00 New York previous day). Channel: https://www.youtube.com/@calcbaydata (UCYdV0F3TGDf-MhvZkTLsCKA). Unverified channel: max 10 uploads per 24h.",
- "queue": [
-  {
-   "id": "richest-gdp-per-capita",
-   "status": "scheduled",
-   "scheduled": "2026-12-08 08:00 JST",
-   "youtube_id": "55jpnMvAA9w"
-  },
-  {
-   "id": "lowest-birth-rates",
-   "status": "scheduled",
-   "scheduled": "2026-12-09 08:00 JST",
-   "youtube_id": null
-  },
-  {
-   "id": "biggest-economies",
-   "status": "scheduled",
-   "scheduled": "2026-12-10 08:00 JST",
-   "youtube_id": null
-  },
-  {
-   "id": "longest-life-expectancy",
-   "status": "scheduled",
-   "scheduled": "2026-12-11 08:00 JST",
-   "youtube_id": null
-  },
-  {
-   "id": "highest-inflation",
-   "status": "scheduled",
-   "scheduled": "2026-12-12 08:00 JST",
-   "youtube_id": null
-  },
-  {
-   "id": "most-populated",
-   "status": "scheduled",
-   "scheduled": "2026-12-13 08:00 JST",
-   "youtube_id": null
-  },
-  {
-   "id": "biggest-military-budgets",
-   "status": "scheduled",
-   "scheduled": "2026-12-14 08:00 JST",
-   "youtube_id": null
-  },
-  {
-   "id": "oldest-populations",
-   "status": "scheduled",
-   "scheduled": "2026-12-15 08:00 JST",
-   "youtube_id": null
-  },
-  {
-   "id": "highest-co2-per-person",
-   "status": "scheduled",
-   "scheduled": "2026-12-16 08:00 JST",
-   "youtube_id": null
-  },
-  {
-   "id": "most-phones-per-person",
-   "status": "scheduled",
-   "scheduled": "2026-12-17 08:00 JST",
-   "youtube_id": null
-  },
-  {
-   "id": "health-spending-per-person",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "largest-countries-by-area",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "highest-loan-rates",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "most-crowded",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "fastest-growing-economies",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "highest-birth-rates",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "most-doctors",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "highest-unemployment",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "biggest-savers",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "most-electricity-use",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "highest-tax-revenue",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "women-in-workforce",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "most-forested",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "shortest-life-expectancy",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "military-share-of-gdp",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "most-remittances",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "youngest-populations",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "highest-youth-unemployment",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  },
-  {
-   "id": "most-renewable-energy",
-   "status": "on_pc",
-   "scheduled": null,
-   "youtube_id": null
-  }
- ]
+  "note": "status: on_pc/rendered -> scheduled. One video per day at 08:00 JST (= 18:00 New York previous day). Channel: https://www.youtube.com/@calcbaydata (UCYdV0F3TGDf-MhvZkTLsCKA). Unverified channel: max 10 uploads per 24h.",
+  "queue": [
+    {
+      "id": "richest-gdp-per-capita",
+      "status": "scheduled",
+      "scheduled": "2026-12-08 08:00 JST",
+      "youtube_id": "55jpnMvAA9w"
+    },
+    {
+      "id": "lowest-birth-rates",
+      "status": "scheduled",
+      "scheduled": "2026-12-09 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "biggest-economies",
+      "status": "scheduled",
+      "scheduled": "2026-12-10 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "longest-life-expectancy",
+      "status": "scheduled",
+      "scheduled": "2026-12-11 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "highest-inflation",
+      "status": "scheduled",
+      "scheduled": "2026-12-12 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "most-populated",
+      "status": "scheduled",
+      "scheduled": "2026-12-13 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "biggest-military-budgets",
+      "status": "scheduled",
+      "scheduled": "2026-12-14 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "oldest-populations",
+      "status": "scheduled",
+      "scheduled": "2026-12-15 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "highest-co2-per-person",
+      "status": "scheduled",
+      "scheduled": "2026-12-16 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "most-phones-per-person",
+      "status": "scheduled",
+      "scheduled": "2026-12-17 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "health-spending-per-person",
+      "status": "scheduled",
+      "scheduled": "2026-12-18 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "largest-countries-by-area",
+      "status": "scheduled",
+      "scheduled": "2026-12-19 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "highest-loan-rates",
+      "status": "scheduled",
+      "scheduled": "2026-12-20 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "most-crowded",
+      "status": "scheduled",
+      "scheduled": "2026-12-21 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "fastest-growing-economies",
+      "status": "scheduled",
+      "scheduled": "2026-12-22 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "highest-birth-rates",
+      "status": "scheduled",
+      "scheduled": "2026-12-23 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "most-doctors",
+      "status": "scheduled",
+      "scheduled": "2026-12-24 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "highest-unemployment",
+      "status": "scheduled",
+      "scheduled": "2026-12-25 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "biggest-savers",
+      "status": "scheduled",
+      "scheduled": "2026-12-26 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "most-electricity-use",
+      "status": "scheduled",
+      "scheduled": "2026-12-27 08:00 JST",
+      "youtube_id": null
+    },
+    {
+      "id": "highest-tax-revenue",
+      "status": "on_pc",
+      "scheduled": null,
+      "youtube_id": null
+    },
+    {
+      "id": "women-in-workforce",
+      "status": "on_pc",
+      "scheduled": null,
+      "youtube_id": null
+    },
+    {
+      "id": "most-forested",
+      "status": "on_pc",
+      "scheduled": null,
+      "youtube_id": null
+    },
+    {
+      "id": "shortest-life-expectancy",
+      "status": "on_pc",
+      "scheduled": null,
+      "youtube_id": null
+    },
+    {
+      "id": "military-share-of-gdp",
+      "status": "on_pc",
+      "scheduled": null,
+      "youtube_id": null
+    },
+    {
+      "id": "most-remittances",
+      "status": "on_pc",
+      "scheduled": null,
+      "youtube_id": null
+    },
+    {
+      "id": "youngest-populations",
+      "status": "on_pc",
+      "scheduled": null,
+      "youtube_id": null
+    },
+    {
+      "id": "highest-youth-unemployment",
+      "status": "on_pc",
+      "scheduled": null,
+      "youtube_id": null
+    },
+    {
+      "id": "most-renewable-energy",
+      "status": "on_pc",
+      "scheduled": null,
+      "youtube_id": null
+    }
+  ]
 }

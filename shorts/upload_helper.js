@@ -1,7 +1,9 @@
 // Paste into javascript_tool on https://studio.youtube.com/channel/UCYdV0F3TGDf-MhvZkTLsCKA (dashboard, NOT another page).
 // Then: window.__run(FROM, TO) starts in the background (indexes into window.__queue); poll [window.__done, window.__log].
 // Files come from https://tomococoa.github.io/calcbay/v/<id>.mp4 and meta.json (shorts/upload -> docs/v via build.py).
-// The file input is fed by overriding HTMLInputElement.click (no OS file dialog needed).
+// The file is fed by setting .files on the upload dialog's <input type=file> (not #file-loader) and dispatching change.
+// (2026-12-09: the old HTMLInputElement.click override stopped working.) Use a wide viewport (resize_window 1280x900):
+// in a narrow pane the upload button is an icon (#upload-icon) without the text 動画をアップロード.
 // Date is applied when the date dialog closes (type, then click #datepicker-trigger again). Time is picked from the 15-min list.
 // Daily limit: 10 uploads/24h until the channel is phone-verified ("1日のアップロード数の上限" error -> stop, retry next day).
 
@@ -19,10 +21,12 @@ const closeAll=async()=>{[...document.querySelectorAll('ytcp-button, button')].f
 async function typeInto(inp,txt){inp.focus(); inp.select&&inp.select(); document.execCommand('selectAll'); document.execCommand('insertText',false,txt); inp.dispatchEvent(new Event('input',{bubbles:true})); inp.dispatchEvent(new Event('change',{bubbles:true})); inp.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,bubbles:true})); await sleep(500);}
 window.__up2 = async function(id,date){
  await closeAll();
- const b=await (await fetch(`https://tomococoa.github.io/calcbay/v/${id}.mp4`)).blob(); window.__nextFiles=[new File([b],id+'.mp4',{type:'video/mp4'})];
- [...document.querySelectorAll('ytcp-button,button')].find(e=>vis(e)&&e.textContent.trim()==='動画をアップロード').click();
- const sel=await waitFor(()=>{const s=document.querySelector('#select-files-button'); return vis(s)&&s;}); sel.click();
- await waitFor(()=>[...document.querySelectorAll('#textbox[contenteditable=true]')].filter(vis).length>=2 && vis(document.querySelector('#next-button')));
+ const b=await (await fetch(`https://tomococoa.github.io/calcbay/v/${id}.mp4`)).blob(); const file=new File([b],id+'.mp4',{type:'video/mp4'});
+ const up=[...document.querySelectorAll('ytcp-button,button')].find(e=>vis(e)&&e.textContent.trim()==='動画をアップロード') || document.querySelector('#upload-icon'); up.click();
+ await waitFor(()=>document.querySelector('ytcp-uploads-dialog'),20000); await sleep(2000);
+ const inp=[...document.querySelectorAll('input[type=file]')].find(i=>i.id!=='file-loader'); if(!inp) return {err:'noinput',id};
+ const dt=new DataTransfer(); dt.items.add(file); inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true}));
+ await waitFor(()=>[...document.querySelectorAll('#textbox[contenteditable=true]')].filter(vis).length>=2 && vis(document.querySelector('#next-button')),90000);
  await sleep(1500); const f=window.__fill(id);
  if(!f[1].startsWith(window.__meta.find(x=>x.id===id).title.slice(0,20))) return {err:'title',id};
  for(let i=0;i<3;i++){document.querySelector('#next-button').click(); await sleep(1500);}
