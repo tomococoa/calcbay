@@ -50,7 +50,7 @@ window.bind=(fn)=>{document.querySelectorAll('.calc input,.calc select').forEach
 def page(title, desc, path, body, jsonld=None):
     canon = f"{BASE}/{path}"
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j)}</script>' for j in (jsonld or []))
-    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+    return f"""<!doctype html><html lang="en"><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-VL9S5NE377"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-VL9S5NE377');</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}"><link rel="stylesheet" href="{BASE}/assets/style.css">
@@ -117,7 +117,7 @@ STATIC = {
 <h2>Calculator inputs</h2><p>All calculations run in your browser. The values you enter are not transmitted to or stored by us.</p>
 <h2>Hosting and logs</h2><p>This site is hosted on GitHub Pages. GitHub may collect technical information such as IP addresses in server logs for security and operation. See GitHub's privacy statement for details.</p>
 <h2>Advertising and cookies</h2><p>We may use third-party advertising, including Google AdSense, to keep the site free. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" rel="nofollow">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" rel="nofollow">www.aboutads.info</a>.</p>
-<h2>Analytics</h2><p>We may use privacy-friendly analytics to understand which pages are useful. This data is aggregated and not used to identify you.</p>
+<h2>Analytics</h2><p>We use Google Analytics to understand which pages are useful. It uses cookies; the data is aggregated and not used to identify you. You can disable cookies in your browser. See https://policies.google.com/technologies/partner-sites for how Google uses this data.</p>
 <h2>Children</h2><p>This site is not directed to children under 13 and we do not knowingly collect personal information from children.</p>
 <h2>Changes</h2><p>We may update this policy. The latest version is always on this page.</p><p>Last updated: """ + TODAY + "</p></div>"),
     "terms": ("Terms of Use – CalcBay", "Terms of use for CalcBay calculators.",
