@@ -116,7 +116,7 @@ $('out').innerHTML=`<div>Save each month</div><div class="big">${money(d)}</div>
       ("Does the calculator include interest?", "Yes. It includes interest on your current savings and on each monthly deposit."),
       ("What if I already have enough?", "If your current savings will grow to the goal on their own, the calculator shows $0 a month."),
       ("Is APY the same as interest rate?", "APY includes compounding. For monthly compounding the difference is small, so either gives a close estimate.")],
- related=["compound-interest-calculator", "credit-card-payoff-calculator", "salary-to-hourly"]),
+ related=["compound-interest-calculator", "credit-card-payoff-calculator", "salary-to-hourly", "retirement-savings-calculator"]),
 
 # ---------------------------------------------------------------- discount
 dict(slug="discount-calculator", name="Discount Calculator", cat="math",

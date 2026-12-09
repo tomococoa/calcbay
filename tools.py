@@ -111,7 +111,7 @@ $('out').innerHTML=`<div>Future value</div><div class="big">${money(b)}</div><ta
       ("What is the difference between simple and compound interest?", "Simple interest is paid only on the original amount. Compound interest is also paid on interest already earned, so the balance grows faster."),
       ("When are monthly contributions added?", "This calculator adds each contribution at the end of the month."),
       ("What rate should I use?", "Use your savings account APY for savings, or a conservative long-term return estimate for investments.")],
- related=["savings-goal-calculator", "loan-payment-calculator", "hourly-to-salary"]),
+ related=["savings-goal-calculator", "loan-payment-calculator", "hourly-to-salary", "retirement-savings-calculator"]),
 
 # ---------------------------------------------------------------- percentage
 dict(slug="percentage-calculator", name="Percentage Calculator", cat="math",
@@ -225,3 +225,5 @@ from tools_more import MORE
 TOOLS += MORE
 from tools_more2 import MORE2
 TOOLS += MORE2
+from tools_more3 import MORE3
+TOOLS += MORE3

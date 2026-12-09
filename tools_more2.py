@@ -51,7 +51,7 @@ $('out').innerHTML=`<div>New annual salary</div><div class="big">${money(ns)}</d
       ("How do I calculate my raise percentage?", "Divide the raise amount by your old salary and multiply by 100."),
       ("How much is a raise per paycheck?", "Divide the yearly raise by your number of paychecks: 26 for biweekly or 24 for semi-monthly."),
       ("Is the hourly rate exact?", "It assumes a full-time 2,080-hour year. Use the salary to hourly calculator for other schedules.")],
- related=["salary-to-hourly", "percentage-calculator", "overtime-pay-calculator"]),
+ related=["salary-to-hourly", "percentage-calculator", "overtime-pay-calculator", "inflation-calculator"]),
 
 # ---------------------------------------------------------------- time card
 dict(slug="time-card-calculator", name="Time Card Calculator", cat="time",
