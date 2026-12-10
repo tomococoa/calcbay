@@ -36,8 +36,11 @@ window.__up2 = async function(id,date){
    const di=[...document.querySelectorAll('ytcp-date-picker input, tp-yt-paper-dialog input')].filter(vis).find(e=>/\d{4}\/\d/.test(e.value)); await typeInto(di,date);
    document.querySelector('#datepicker-trigger').click(); await sleep(1200);
  }
- const ti=[...document.querySelectorAll('#time-of-day-container input')].find(vis); ti.click(); ti.focus(); await sleep(800);
- const it=[...document.querySelectorAll('tp-yt-paper-item')].filter(vis).find(e=>e.textContent.trim()==='8:00'); if(it) it.click(); await sleep(800);
+ const ti=[...document.querySelectorAll('#time-of-day-container input')].find(vis);
+ for(let k=0;k<3 && ti.value!=='8:00';k++){ // 2026-12-10: first pick sometimes left 0:00 (hashtag popup open) -> retry
+   ti.click(); ti.focus(); await sleep(1200);
+   const it=[...document.querySelectorAll('tp-yt-paper-item')].filter(vis).find(e=>e.textContent.trim()==='8:00'); if(it){it.scrollIntoView(); it.click();} await sleep(1000);
+ }
  const d=document.querySelector('#datepicker-trigger').innerText.trim(), t=ti.value;
  if(d!==date||t!=='8:00') return {err:'mismatch',id,d,t};
  document.querySelector('#done-button').click(); await sleep(4000); await closeAll();
