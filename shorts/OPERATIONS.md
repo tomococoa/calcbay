@@ -25,3 +25,6 @@ Owner only does sign-ups that need personal info. Do not ask the owner questions
 - Avoid "mass-produced / repetitive" look: rotate topics, vary order (highest / lowest), add new formats over time
   (US states from Census, 2-country comparisons, "where does the US rank").
 - No sensitive topics (suicide, crime victims, etc.). No claims beyond the data.
+
+## Sister channel
+- Tanuki Tops (TikTok + YouTube @tanukitops, "guess the #1" countdown with a tanuki mascot) lives in `tanuki/` and reuses `shorts/data/wb/`. See tanuki/OPERATIONS.md.
