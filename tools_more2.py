@@ -137,7 +137,7 @@ $('out').innerHTML=`<div>${a}/${b} ${op.replace('*','×').replace('/','÷')} ${c
       ("How do I convert a fraction to a decimal?", "Divide the numerator by the denominator. 3/8 = 0.375."),
       ("What is a mixed number?", "A whole number plus a proper fraction, such as 1 5/12 for 17/12."),
       ("Can I use negative fractions?", "Yes. Enter a negative numerator, and the result keeps the correct sign.")],
- related=["percentage-calculator", "discount-calculator", "days-between-dates"]),
+ related=["percentage-calculator", "discount-calculator", "days-between-dates", "gpa-calculator"]),
 
 # ---------------------------------------------------------------- fuel cost
 dict(slug="fuel-cost-calculator", name="Fuel Cost Calculator", cat="money",

@@ -1,6 +1,6 @@
 """Tool definitions for CalcBay. Each tool: slug, name, cat, title, desc, h1, lead, short, form, js, content, faq, related."""
 
-CATEGORIES = {"money": "Money & Work", "math": "Math", "time": "Dates & Time", "health": "Health"}
+CATEGORIES = {"money": "Money & Work", "math": "Math", "time": "Dates & Time", "health": "Health", "school": "School & Grades"}
 
 TOOLS = [
 # ---------------------------------------------------------------- salary to hourly
@@ -137,7 +137,7 @@ $('out').innerHTML=`<table><tr><td>${fmt(num('a1'),4)}% of ${fmt(num('b1'),4)}</
       ("How do I find a percentage of a total?", "Divide the part by the total and multiply by 100."),
       ("How do I calculate a percentage increase?", "Subtract the original value from the new value, divide by the original value and multiply by 100."),
       ("What is a percentage point?", "A percentage point is the simple difference between two percentages, such as 4% to 5% being one percentage point.")],
- related=["discount-calculator", "sales-tax-calculator", "tip-calculator"]),
+ related=["discount-calculator", "sales-tax-calculator", "tip-calculator", "grade-calculator"]),
 
 # ---------------------------------------------------------------- tip
 dict(slug="tip-calculator", name="Tip Calculator", cat="money",
@@ -229,3 +229,5 @@ from tools_more3 import MORE3
 TOOLS += MORE3
 from tools_more4 import MORE4
 TOOLS += MORE4
+from tools_more5 import MORE5
+TOOLS += MORE5

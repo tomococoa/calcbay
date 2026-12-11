@@ -7,7 +7,7 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 ## How the site is built
 - `tools.py` + `tools_more.py` + `tools_more2.py` (new batches may go in a new tools_moreN.py imported at the end of tools.py) = every calculator (dict per tool). `build.py` = generator. Run `python3 build.py` → rewrites `docs/` (sitemap, home page tiles, related links are automatic).
 - Never edit files in `docs/` by hand. Never delete `docs/google69ba3af76edd0354.html` (Search Console ownership; build.py writes it).
-- Each tool needs: slug, name, cat (money / math / time / health / home — add to CATEGORIES if new), short, title (≤ 60 chars, main keyword first), desc (120–155 chars), h1, lead, form, js, content (350–600 words: formula, worked example with real numbers, assumptions, tips), faq (4 Q&A), related (3 existing slugs).
+- Each tool needs: slug, name, cat (money / math / time / health / school / home — add to CATEGORIES if new), short, title (≤ 60 chars, main keyword first), desc (120–155 chars), h1, lead, form, js, content (350–600 words: formula, worked example with real numbers, assumptions, tips), faq (4 Q&A), related (3 existing slugs).
 - JS helpers in assets/app.js: `$`, `num`, `money`, `fmt`, `bind`. Output goes in `#out`.
 - Commit: `git -c user.name=tomococoa -c user.email=tomococoa@users.noreply.github.com commit`; push: `git -c push.negotiate=true push origin main`.
 
@@ -32,8 +32,8 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - [x] raise-calculator (percentage raise → new salary/hourly)
 - [x] bmi-calculator (CDC adult categories, cite CDC)
 - [x] calorie-calculator (Mifflin-St Jeor BMR + activity; general info only)
-- [ ] gpa-calculator
-- [ ] grade-calculator (final exam needed)
+- [x] gpa-calculator
+- [x] grade-calculator (final exam needed)
 - [ ] time-duration-calculator (hours between two times, payroll style)
 - [x] time-card-calculator (weekly time sheet)
 - [x] date-calculator (add/subtract days) (add days/weeks/business days to a date)
@@ -58,6 +58,7 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - Gmail: only `(from:google.com subject:(AdSense OR "Search Console")) newer_than:4d` and GitHub Pages build failures `from:github.com calcbay newer_than:4d`. Never read other mail. Never send, delete or label mail. Do not read verification-code mails.
 
 ## Run log (newest first, 1–3 lines each)
+- 2026-12-11 (2nd run): Added gpa-calculator (4.0 scale, semester + cumulative) and grade-calculator (final exam score needed); new "school" category in tools_more5.py. Now 26 tools. Gmail: only the old Search Console welcome mail, no build failures.
 - 2026-12-11: Added bmi-calculator (CDC adult categories, cited) and calorie-calculator (Mifflin-St Jeor 1990, maintenance only, no diet targets); new "health" category. Now 24 tools. Gmail: only the old Search Console welcome mail, no build failures. `site:` search still shows no CalcBay pages indexed.
 - 2026-12-09: Added retirement-savings-calculator (2026 IRS 401k limits) and inflation-calculator (BLS CPI-U 1913–2025; 2025 = avg of 11 months, Oct 2025 not collected). Now 22 tools. Gmail: only the Search Console welcome mail for calcbay, no build failures. 12/9分は前倒しで実施済み (run early on the owner's request; the 16:19 run on 12/9 should not add more tools). 16:19 run: no tools added as noted; Gmail no new calcbay issues; `site:` search shows no CalcBay pages indexed yet.
 - 2026-12-08: Added 12 tools (mortgage, auto loan, credit card payoff, savings goal, discount, sales tax, overtime, raise, time card, date calculator, fraction, fuel cost). Now 20 tools. Default dates use the visitor's local date.
