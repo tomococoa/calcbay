@@ -1,6 +1,6 @@
 """Tool definitions for CalcBay. Each tool: slug, name, cat, title, desc, h1, lead, short, form, js, content, faq, related."""
 
-CATEGORIES = {"money": "Money & Work", "math": "Math", "time": "Dates & Time"}
+CATEGORIES = {"money": "Money & Work", "math": "Math", "time": "Dates & Time", "health": "Health"}
 
 TOOLS = [
 # ---------------------------------------------------------------- salary to hourly
@@ -191,7 +191,7 @@ $('out').innerHTML=`<div>Age</div><div class="big">${y} years, ${m} months, ${dd
       ("Can I calculate age on a past or future date?", "Yes. Change the 'Age on date' field to any date after the date of birth."),
       ("How many days old am I?", "The 'Total days' row shows the exact number of days between your birth date and the selected date."),
       ("Does this work for leap years?", "Yes. All calculations use real calendar dates, including leap years.")],
- related=["days-between-dates", "percentage-calculator", "tip-calculator"]),
+ related=["days-between-dates", "percentage-calculator", "tip-calculator", "bmi-calculator"]),
 
 # ---------------------------------------------------------------- days between dates
 dict(slug="days-between-dates", name="Days Between Dates Calculator", cat="time",
@@ -227,3 +227,5 @@ from tools_more2 import MORE2
 TOOLS += MORE2
 from tools_more3 import MORE3
 TOOLS += MORE3
+from tools_more4 import MORE4
+TOOLS += MORE4
