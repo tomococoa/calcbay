@@ -91,7 +91,7 @@ def build(t, platform):
     if rows[0][2] == rows[1][2]:
         raise SystemExit(f"{t['id']}: #1 and #2 tie ({rows[0][2]}), a 'guess #1' video does not work - drop or change this topic")
     one = rows[0]
-    caption = (f"{t['q']} Guess before #1 shows up 🦝 Answer: {one[1]} ({one[2]}). "
+    caption = (f"{t['q']} Comment your guess before #1 shows up 🦝 "
                f"Data: World Bank {ytxt}. #top10 #ranking #geography #funfacts #didyouknow")
     yt_title = f"{t['q']} 🌍 {t['title']} Top 10 #shorts"
     if len(yt_title) > 100: yt_title = f"{t['title']} – Top 10 #shorts"
