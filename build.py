@@ -2,6 +2,7 @@
 """CalcBay static site generator. Run: python3 build.py  -> writes ./docs"""
 import json, os, shutil, datetime
 from tools import TOOLS, CATEGORIES
+from related import related_for
 
 BASE = "https://tomococoa.github.io/calcbay"
 SITE = "CalcBay"
@@ -34,7 +35,8 @@ h1{font-size:30px;line-height:1.25;margin:28px 0 8px}h2{font-size:22px;margin:34
 .faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}.faq summary{font-weight:600;cursor:pointer}
 .crumb{font-size:14px;color:var(--mut);margin-top:18px}.crumb a{color:var(--mut)}
 footer{margin-top:50px;border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var(--mut);font-size:14px}footer a{color:var(--mut);margin-right:14px}
-.related a{display:inline-block;margin:4px 8px 4px 0}
+.related .tile{margin:0}
+.more{font-size:15px;margin:12px 0 0}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 """
 
@@ -74,15 +76,16 @@ def write(path, html):
 
 def tool_page(t):
     faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t["faq"])
-    rel = [x for x in TOOLS if x["slug"] in t.get("related", [])]
-    rel_html = "".join(f'<a href="{BASE}/{x["slug"]}/">{x["name"]}</a>' for x in rel)
+    rel = related_for(t, TOOLS)
+    rel_html = "".join(f'<a class="tile" href="{BASE}/{x["slug"]}/"><b>{x["name"]}</b><small>{x["short"]}</small></a>' for x in rel)
     body = f"""<div class="crumb"><a href="{BASE}/">Home</a> › {CATEGORIES[t['cat']]}</div>
 <h1>{t['h1']}</h1><p class="lead">{t['lead']}</p>
 <div class="card calc">{t['form']}<div class="result" id="out"></div></div>
 <script>{t['js']}</script>
 <article class="prose">{t['content']}</article>
 <h2>Frequently asked questions</h2><div class="faq">{faq_html}</div>
-<h2>Related calculators</h2><p class="related">{rel_html}</p>
+<h2>Related calculators</h2><div class="grid related">{rel_html}</div>
+<p class="more"><a href="{BASE}/#{t['cat']}">More {CATEGORIES[t['cat']].lower().replace('&', '&amp;')} calculators</a> · <a href="{BASE}/#tools">All calculators</a></p>
 <p class="note">Last updated {TODAY}.</p>"""
     ld = [
         {"@context": "https://schema.org", "@type": "WebApplication", "name": t["name"], "url": f"{BASE}/{t['slug']}/",
@@ -98,7 +101,7 @@ def home():
     for key, label in CATEGORIES.items():
         tiles = "".join(f'<a class="tile" href="{BASE}/{t["slug"]}/"><b>{t["name"]}</b><small>{t["short"]}</small></a>' for t in TOOLS if t["cat"] == key)
         if tiles:
-            sections += f"<h2>{label}</h2><div class=\"grid\">{tiles}</div>"
+            sections += f"<h2 id=\"{key}\">{label}</h2><div class=\"grid\">{tiles}</div>"
     body = f"""<h1>Free online calculators that just work</h1>
 <p class="lead">Fast, private, no sign-up. Every calculation runs in your browser, nothing is sent to a server. Clear formulas and worked examples on every page.</p>
 <div id="tools">{sections}</div>"""

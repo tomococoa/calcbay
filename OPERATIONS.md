@@ -8,6 +8,7 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - `tools.py` + `tools_more.py` + `tools_more2.py` (new batches may go in a new tools_moreN.py imported at the end of tools.py) = every calculator (dict per tool). `build.py` = generator. Run `python3 build.py` → rewrites `docs/` (sitemap, home page tiles, related links are automatic).
 - Never edit files in `docs/` by hand. Never delete `docs/google69ba3af76edd0354.html` (Search Console ownership; build.py writes it).
 - Each tool needs: slug, name, cat (money / math / time / health / school / home — add to CATEGORIES if new), short, title (≤ 60 chars, main keyword first), desc (120–155 chars), h1, lead, form, js, content (350–600 words: formula, worked example with real numbers, assumptions, tips), faq (4 Q&A), related (3 existing slugs).
+- Related links: every tool page shows 4 related tools as tiles (name + short) and a link to its category on the home page. Curated lists live in `related.py` (RELATED); add the new tool there with 4 slugs (and add it to 1–2 existing tools' lists). A tool missing from RELATED still gets 4 links automatically (its own `related`, then same category, then others).
 - JS helpers in assets/app.js: `$`, `num`, `money`, `fmt`, `bind`. Output goes in `#out`.
 - Commit: `git -c user.name=tomococoa -c user.email=tomococoa@users.noreply.github.com commit`; push: `git -c push.negotiate=true push origin main`.
 
@@ -58,6 +59,7 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - Gmail: only `(from:google.com subject:(AdSense OR "Search Console")) newer_than:4d` and GitHub Pages build failures `from:github.com calcbay newer_than:4d`. Never read other mail. Never send, delete or label mail. Do not read verification-code mails.
 
 ## Run log (newest first, 1–3 lines each)
+- 2026-12-13: Related links upgraded: 4 curated related tools per page as tiles with short descriptions + "More … calculators" category link (new related.py; home category headings got anchors). No tools added, no calculation or tag changes.
 - 2026-12-11 (2nd run): Added gpa-calculator (4.0 scale, semester + cumulative) and grade-calculator (final exam score needed); new "school" category in tools_more5.py. Now 26 tools. Gmail: only the old Search Console welcome mail, no build failures.
 - 2026-12-11: Added bmi-calculator (CDC adult categories, cited) and calorie-calculator (Mifflin-St Jeor 1990, maintenance only, no diet targets); new "health" category. Now 24 tools. Gmail: only the old Search Console welcome mail, no build failures. `site:` search still shows no CalcBay pages indexed.
 - 2026-12-09: Added retirement-savings-calculator (2026 IRS 401k limits) and inflation-calculator (BLS CPI-U 1913–2025; 2025 = avg of 11 months, Oct 2025 not collected). Now 22 tools. Gmail: only the Search Console welcome mail for calcbay, no build failures. 12/9分は前倒しで実施済み (run early on the owner's request; the 16:19 run on 12/9 should not add more tools). 16:19 run: no tools added as noted; Gmail no new calcbay issues; `site:` search shows no CalcBay pages indexed yet.

@@ -1,0 +1,59 @@
+"""Related-tools links shown at the bottom of every tool page (4 per page).
+
+RELATED maps a tool slug to the 4 tools that page links to, most useful first.
+A tool that is missing here (for example a new one) still gets 4 links:
+build.py takes the tool's own "related" list first, then fills up with
+tools from the same category, then with any other tools.
+"""
+
+RELATED = {
+    "salary-to-hourly": ["hourly-to-salary", "raise-calculator", "overtime-pay-calculator", "time-card-calculator"],
+    "hourly-to-salary": ["salary-to-hourly", "overtime-pay-calculator", "time-card-calculator", "raise-calculator"],
+    "loan-payment-calculator": ["mortgage-calculator", "auto-loan-calculator", "credit-card-payoff-calculator", "compound-interest-calculator"],
+    "compound-interest-calculator": ["savings-goal-calculator", "retirement-savings-calculator", "inflation-calculator", "loan-payment-calculator"],
+    "percentage-calculator": ["discount-calculator", "sales-tax-calculator", "tip-calculator", "fraction-calculator"],
+    "tip-calculator": ["percentage-calculator", "sales-tax-calculator", "discount-calculator", "fuel-cost-calculator"],
+    "age-calculator": ["days-between-dates", "date-calculator", "retirement-savings-calculator", "bmi-calculator"],
+    "days-between-dates": ["date-calculator", "age-calculator", "time-card-calculator", "savings-goal-calculator"],
+    "mortgage-calculator": ["loan-payment-calculator", "auto-loan-calculator", "savings-goal-calculator", "credit-card-payoff-calculator"],
+    "auto-loan-calculator": ["loan-payment-calculator", "sales-tax-calculator", "fuel-cost-calculator", "mortgage-calculator"],
+    "credit-card-payoff-calculator": ["loan-payment-calculator", "savings-goal-calculator", "compound-interest-calculator", "percentage-calculator"],
+    "savings-goal-calculator": ["compound-interest-calculator", "retirement-savings-calculator", "inflation-calculator", "credit-card-payoff-calculator"],
+    "discount-calculator": ["percentage-calculator", "sales-tax-calculator", "tip-calculator", "fraction-calculator"],
+    "sales-tax-calculator": ["discount-calculator", "percentage-calculator", "auto-loan-calculator", "tip-calculator"],
+    "overtime-pay-calculator": ["time-card-calculator", "hourly-to-salary", "salary-to-hourly", "raise-calculator"],
+    "raise-calculator": ["salary-to-hourly", "hourly-to-salary", "inflation-calculator", "percentage-calculator"],
+    "time-card-calculator": ["overtime-pay-calculator", "hourly-to-salary", "days-between-dates", "date-calculator"],
+    "date-calculator": ["days-between-dates", "age-calculator", "time-card-calculator", "savings-goal-calculator"],
+    "fraction-calculator": ["percentage-calculator", "discount-calculator", "grade-calculator", "gpa-calculator"],
+    "fuel-cost-calculator": ["auto-loan-calculator", "loan-payment-calculator", "sales-tax-calculator", "percentage-calculator"],
+    "retirement-savings-calculator": ["compound-interest-calculator", "savings-goal-calculator", "inflation-calculator", "raise-calculator"],
+    "inflation-calculator": ["compound-interest-calculator", "raise-calculator", "retirement-savings-calculator", "savings-goal-calculator"],
+    "bmi-calculator": ["calorie-calculator", "age-calculator", "percentage-calculator", "days-between-dates"],
+    "calorie-calculator": ["bmi-calculator", "age-calculator", "percentage-calculator", "days-between-dates"],
+    "gpa-calculator": ["grade-calculator", "percentage-calculator", "fraction-calculator", "days-between-dates"],
+    "grade-calculator": ["gpa-calculator", "percentage-calculator", "fraction-calculator", "days-between-dates"],
+}
+
+COUNT = 4
+
+
+def related_for(tool, tools):
+    """Return COUNT tool dicts to link from `tool`'s page (never itself, no repeats)."""
+    by_slug = {t["slug"]: t for t in tools}
+    picks = []
+
+    def add(slug):
+        if slug in by_slug and slug != tool["slug"] and slug not in picks and len(picks) < COUNT:
+            picks.append(slug)
+
+    for s in RELATED.get(tool["slug"], []):
+        add(s)
+    for s in tool.get("related", []):
+        add(s)
+    for t in tools:
+        if t["cat"] == tool["cat"]:
+            add(t["slug"])
+    for t in tools:
+        add(t["slug"])
+    return [by_slug[s] for s in picks]
