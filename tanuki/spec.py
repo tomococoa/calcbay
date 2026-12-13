@@ -6,7 +6,7 @@
 The video itself is rendered inside the browser page (TikTok Studio / YouTube Studio) by render.js, because
 TikTok's page refuses to load files from other sites. Numbers come only from shorts/data/wb (World Bank, CC BY 4.0).
 """
-import json, os, statistics, sys
+import base64, io, json, os, re, statistics, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WB = os.path.join(HERE, "..", "shorts", "data", "wb")
@@ -58,6 +58,31 @@ def load(t):
     med = statistics.median(r["value"] for r in rows)
     return d, top, years, med, len(rows)
 
+PHOTOS = os.path.join(HERE, "photos")
+# Only licences that allow use in a video without share-alike conditions. CC BY-SA photos stay in credits.json but are
+# skipped unless TT_ALLOW_SA=1 (a video that adapts a BY-SA photo may itself have to carry BY-SA). Keep the library BY-SA free.
+def license_ok(lic):
+    if lic.startswith("CC0") or lic.lower().startswith(("public domain", "pd")): return True
+    if re.fullmatch(r"CC BY \d(\.\d)?", lic): return True
+    return os.environ.get("TT_ALLOW_SA") == "1" and re.fullmatch(r"CC BY-SA \d(\.\d)?", lic) is not None
+
+def photos_for(rows, topic_id=""):
+    p = os.path.join(PHOTOS, "credits.json")
+    if not os.path.exists(p): return {}, {}, []
+    cr = json.load(open(p)); uris, short, lines = {}, {}, []
+    from PIL import Image
+    for _, name, _ in rows:
+        c = cr.get(name)
+        if not c or topic_id in c.get("skip_topics", []) or not license_ok(c["license"]) or not os.path.exists(os.path.join(PHOTOS, c["file"])): continue
+        im = Image.open(os.path.join(PHOTOS, c["file"])).convert("RGB"); im.thumbnail((1200, 1200))
+        b = io.BytesIO(); im.save(b, "JPEG", quality=80)
+        uris[name] = "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+        short[name] = f"{c['author']}, {c['license']}, Wikimedia Commons"
+        m = re.fullmatch(r"CC BY (\d(?:\.\d)?)", c["license"])
+        lic = f"{c['license']} (creativecommons.org/licenses/by/{m.group(1)}/)" if m else c["license"]
+        lines.append(f"{name}: “{c['title'].rsplit('.', 1)[0]}” by {c['author']}, {lic} – {c['source']}")
+    return uris, short, lines
+
 def build(t, platform):
     d, top, years, med, total = load(t)
     ytxt = str(years[-1]) if len(years) == 1 else f"{years[0]}–{years[-1]}"
@@ -68,19 +93,22 @@ def build(t, platform):
     one = rows[0]
     caption = (f"{t['q']} Guess before #1 shows up 🦝 Answer: {one[1]} ({one[2]}). "
                f"Data: World Bank {ytxt}. #top10 #ranking #geography #funfacts #didyouknow")
-    yt_title = f"{t['q']} | {t['title']} Top 10 #shorts"
+    yt_title = f"{t['q']} 🌍 {t['title']} Top 10 #shorts"
     if len(yt_title) > 100: yt_title = f"{t['title']} – Top 10 #shorts"
+    photos, pcred, plines = photos_for(rows, t["id"])
     yt_desc = "\n".join([f"{t['title']}: the top 10 countries, counted down from #10 to #1 ({t['sub']}).",
         "Did you guess #1? Tell us in the comments 🦝", ""] + lines + ["",
         f"Median of all {total} countries in the data: {fmt(med, t['fmt'], t.get('unit', ''))}.", "",
         f"🧮 Free everyday calculators: {SITE}", "",
         f"Data: World Bank, World Development Indicators – “{d['name']}”, licensed CC BY 4.0 (data.worldbank.org). "
         + (f"Countries with fewer than {big(t['min_pop'])} people are excluded. " if t.get("min_pop") else "")
-        + f"Latest available year per country ({ytxt}); figures rounded.", "",
+        + f"Latest available year per country ({ytxt}); figures rounded.", ""]
+        + (["Photos via Wikimedia Commons (cropped, darkened, text added):"] + plines + [""] if plines else []) + [
         "New Top 10 every day. Follow Tanuki Tops!", "#shorts #top10 #ranking #geography #funfacts"])
     return dict(id=t["id"], platform=platform, audio=platform == "youtube", q=t["q"], title=t["title"], sub=t["sub"],
                 year=ytxt, src="Source: World Bank WDI (CC BY 4.0) · " + ytxt, rows=rows,
-                caption=caption, yt_title=yt_title, yt_desc=yt_desc)
+                caption=caption + (" Photos: " + "; ".join(f"{n} – {c}" for n, c in pcred.items()) if pcred else ""),
+                yt_title=yt_title, yt_desc=yt_desc, photos=photos, credits=pcred)
 
 def posted():
     p = os.path.join(HERE, "posted.json")

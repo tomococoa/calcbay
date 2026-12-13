@@ -1,0 +1,109 @@
+{
+ "Mongolia": {
+  "file": "Mongolia.jpg",
+  "title": "Landscape of Khövsgöl Province.jpg",
+  "author": "Bernard Gagnon",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Landscape_of_Khövsgöl_Province.jpg",
+  "note": "Checked by eye: landscape or skyline, no identifiable people, no flags, no logos in focus"
+ },
+ "Namibia": {
+  "file": "Namibia.jpg",
+  "title": "Namib Desert Dunes (37714505886).jpg",
+  "author": "Sonse",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Namib_Desert_Dunes_(37714505886).jpg",
+  "note": "Checked by eye: landscape or skyline, no identifiable people, no flags, no logos in focus"
+ },
+ "Australia": {
+  "file": "Australia.jpg",
+  "title": "Outback Australia (50643955563).jpg",
+  "author": "Andy Maguire",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Outback_Australia_(50643955563).jpg",
+  "note": "Checked by eye: landscape or skyline, no identifiable people, no flags, no logos in focus"
+ },
+ "Canada": {
+  "file": "Canada.jpg",
+  "title": "Lake Moraine-Banff National Park.jpg",
+  "author": "Florian Fuchs",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lake_Moraine-Banff_National_Park.jpg",
+  "note": "Checked by eye: landscape or skyline, no identifiable people, no flags, no logos in focus"
+ },
+ "Kazakhstan": {
+  "file": "Kazakhstan.jpg",
+  "title": "Charyn Canyon, Kazakhstan 01.jpg",
+  "author": "Bgag",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Charyn_Canyon,_Kazakhstan_01.jpg",
+  "note": "Checked by eye: landscape or skyline, no identifiable people, no flags, no logos in focus"
+ },
+ "Hong Kong": {
+  "file": "Hong_Kong.jpg",
+  "title": "International Commerce Centre on Victoria Harbour.jpg",
+  "author": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:International_Commerce_Centre_on_Victoria_Harbour.jpg",
+  "note": "Checked by eye: landscape or skyline, no identifiable people, no flags, no logos in focus"
+ },
+ "Singapore": {
+  "file": "Singapore.jpg",
+  "title": "Skyline of Singapore from Marina Bay Sands.jpg",
+  "author": "Reema Jalihal",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Singapore_from_Marina_Bay_Sands.jpg",
+  "note": "Checked by eye: landscape or skyline, no identifiable people, no flags, no logos in focus"
+ },
+ "Ireland": {
+  "file": "Ireland.jpg",
+  "title": "Ring of Kerry, Ireland, Landscape Nature (17218136290).jpg",
+  "author": "Tony Webster",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ring_of_Kerry,_Ireland,_Landscape_Nature_(17218136290).jpg",
+  "note": "Checked by eye: landscape or skyline, no identifiable people, no flags, no logos in focus"
+ },
+ "Egypt": {
+  "file": "Egypt.jpg",
+  "title": "White Desert, Rock formations in desert landscape, Egypt.jpg",
+  "author": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:White_Desert,_Rock_formations_in_desert_landscape,_Egypt.jpg",
+  "note": "Checked by eye: landscape or skyline, no identifiable people, no flags, no logos in focus"
+ },
+ "Oman": {
+  "file": "Oman.jpg",
+  "title": "Village of Wakan, Oman at sunset.jpg",
+  "author": "Broc",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Village_of_Wakan,_Oman_at_sunset.jpg",
+  "note": "Checked by eye: landscape or skyline, no identifiable people, no flags, no logos in focus; green oasis, so not used for the fewest-trees topic",
+  "skip_topics": [
+   "tt-fewest-trees"
+  ]
+ },
+ "UAE": {
+  "file": "UAE.jpg",
+  "title": "Dubai skyline unsplash.jpg",
+  "author": "Robert Bock",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_skyline_unsplash.jpg",
+  "note": "Checked by eye: landscape or skyline, no identifiable people, no flags, no logos in focus"
+ },
+ "Qatar": {
+  "file": "Qatar.jpg",
+  "title": "Desert sun , over the sand dunes far away- lusail Shooting range - panoramio.jpg",
+  "author": "Suresh Babunair",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Desert_sun_,_over_the_sand_dunes_far_away-_lusail_Shooting_range_-_panoramio.jpg",
+  "note": "Checked by eye: landscape or skyline, no identifiable people, no flags, no logos in focus"
+ },
+ "Saudi Arabia": {
+  "file": "Saudi_Arabia.jpg",
+  "title": "Deserts of Saudi Arabia.jpg",
+  "author": "Meshari Alawfi",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Deserts_of_Saudi_Arabia.jpg",
+  "note": "Checked by eye: landscape or skyline, no identifiable people, no flags, no logos in focus"
+ }
+}

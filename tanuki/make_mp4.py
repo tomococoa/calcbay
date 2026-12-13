@@ -7,7 +7,7 @@ import os, subprocess, sys, wave, zlib
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-T_Q, T_ROW, T_TOP, T_HOLD, T_END = 2.4, 1.05, 1.9, 2.6, 3.2
+T_Q, T_ROW, T_TOP, T_HOLD, T_END = 2.0, 1.05, 1.9, 2.6, 3.2
 
 def timeline():
     reveal, t = [], T_Q

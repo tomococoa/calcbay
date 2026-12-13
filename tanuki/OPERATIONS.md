@@ -81,3 +81,18 @@ CalcBay Data(shorts/)から派生した英語の「#1を当ててみて」型ラ
 
 ## 週1回(月曜)
 - YouTube Studio と TikTok Studio の分析で再生数の多いネタの傾向を見て、似たネタを足す。結果を報告に1行書く。
+
+## 写真(2026-12-13 追加)
+
+伸びているランキングShortsは1国ごとに写真や地図が画面いっぱいに出る。Tanuki Topsも国ごとの写真を背景に出す。
+
+- 置き場所: `tanuki/photos/<国名>.jpg` と `tanuki/photos/credits.json`(国名 → file, title, author, license, source, note)。国名は spec の表示名(RENAME 後、例 "Hong Kong", "UAE")。
+- 使ってよい写真: Wikimedia Commons の **CC0 / Public domain / CC BY**(バージョン問わず)だけ。CC BY-SA は動画全体に同じライセンスがかかるおそれがあるので入れない(spec.py も TT_ALLOW_SA=1 がない限り飛ばす)。NC・ND・「Fair use」・出典不明は使わない。
+- 写ってはいけないもの: 顔が分かる人、国旗、ロゴが主役のもの、AIで作った画像、テーマと逆の絵(例: 森の少なさの回に緑のオアシス → credits.json の `skip_topics` に topic id を入れる)。保存前に必ず目で確認する。
+- 探し方(シェルからは Wikimedia に届かないので、クラウドブラウザで):
+  1. 検索API: `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=<国名と風景の語>%20filew%3A%3E2000%20haswbstatement%3AP275%3DQ20007257%7CP275%3DQ6938433%7CP275%3DQ14947546%7CP275%3DQ19125117&prop=imageinfo&iiprop=size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist&format=json&formatversion=2`(P275 の4つは CC BY 4.0 / CC0 / CC BY 3.0 / CC BY 2.0)。返ってきた LicenseShortName と Artist をそのまま記録する。連続で叩くと rate limit になるので1件ずつ。
+  2. サムネイル URL: `https://upload.wikimedia.org/wikipedia/commons/thumb/<md5[0]>/<md5[:2]>/<ファイル名>/1920px-<ファイル名>`(md5 は空白を _ にしたファイル名の md5)。縦長なら 1280px- で十分。
+  3. そのURLを開いてスクリーンショットを撮り、黒い余白を切って `photos/<国名>.jpg` に保存、credits.json に1件足す。
+- 動画への出し方(render.js): 冒頭フックは #3→#2→#4… の順で写真がある国を背景に(#1 はネタバレになるので使わない)。カウントダウン中は最後に出た国の写真にクロスフェード、写真がない国のときは元の緑背景。画面右下に「Photo (国名): 作者, ライセンス, Wikimedia Commons」を常に表示。エンドカードは #1 の写真。
+- 説明欄: spec.py が `Photos via Wikimedia Commons (cropped, darkened, text added):` の下に1枚ずつ「題名 by 作者, ライセンス(URL) – Commons のページ」を自動で書く。TikTok のキャプションにも短いクレジットが付く。説明欄を手で短くするときもこの行は消さない。
+- 確認: `NODE_PATH=<canvas>/node_modules node tanuki/preview.js <id> <out> 0 8 12.5 15 17.5` で写真入りのコマを見る。

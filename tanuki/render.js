@@ -6,16 +6,18 @@
 // spec.audio=true (YouTube) mixes in music generated here with WebAudio (no third-party audio).
 // spec.audio=false (TikTok) is silent; music is added from TikTok's own commercial library in the editor.
 // Keep the tab in front while it records (background tabs throttle timers and the video stutters).
-// All drawing is original (shapes only). No photos, no AI people, no flags (Windows has no flag emoji).
+// Drawing is original shapes, plus real photos from Wikimedia Commons where spec.photos has one (PD/CC0/CC BY only,
+// see photos/credits.json and OPERATIONS.md). Each photo shows its credit on screen; the description lists them all.
+// No AI people, no flags.
 (function (S) {
   const W = 1080, H = 1920;
-  const T_Q = 2.4, T_ROW = 1.05, T_TOP = 1.9, T_HOLD = 2.6, T_END = 3.2;
+  const T_Q = 2.0, T_ROW = 1.05, T_TOP = 1.9, T_HOLD = 2.6, T_END = 3.2;
   const reveal = [];             // reveal[k] = time rank (10-k) appears; k=0 -> #10
   let t0 = T_Q;
   for (let k = 0; k < 10; k++) { reveal.push(t0); t0 += (10 - k) <= 3 ? T_TOP : T_ROW; }
   const T_ENDSTART = reveal[9] + T_HOLD, DUR = T_ENDSTART + T_END;
   const C = { BG1: "#163d2e", BG2: "#0a1c15", ACC: "#ffb703", CREAM: "#fff3d6", INK: "#1d140d", MUTED: "#9fb8ab",
-    SLOT: "rgba(255,255,255,0.08)", ROW: "rgba(255,255,255,0.16)", GOLD: "#ffb703", SILVER: "#d5dde2", BRONZE: "#e39b5f" };
+    SLOT: "rgba(0,0,0,0.42)", ROW: "rgba(10,26,20,0.80)", GOLD: "#ffb703", SILVER: "#d5dde2", BRONZE: "#e39b5f" };
   const FF = '"Segoe UI","Inter","Helvetica Neue",Arial,sans-serif';
   const ease = (v) => { v = Math.max(0, Math.min(1, v)); return 1 - Math.pow(1 - v, 3); };
   const pop = (v) => { v = Math.max(0, Math.min(1, v)); const c = 1.7; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); };
@@ -33,6 +35,26 @@
   }
   function rr(x, a, b, w, h, r, fill) { x.beginPath(); x.roundRect(a, b, w, h, r); x.fillStyle = fill; x.fill(); }
   function ell(x, cx, cy, rx, ry, fill, rot) { x.beginPath(); x.ellipse(cx, cy, rx, ry, rot || 0, 0, Math.PI * 2); x.fillStyle = fill; x.fill(); }
+
+  // ---------- photos ----------
+  const PH = S.photos || {}, CR = S.credits || {}, IMG = {};
+  function cover(x, im, a, z) {  // draw im covering the frame, slight zoom z (Ken Burns)
+    const sc = Math.max(W / im.width, H / im.height) * (1 + z), w = im.width * sc, h = im.height * sc;
+    x.globalAlpha = a; x.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); x.globalAlpha = 1;
+  }
+  function shade(x, top, mid, bot) {
+    const g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "rgba(4,12,9," + top + ")"); g.addColorStop(0.5, "rgba(4,12,9," + mid + ")"); g.addColorStop(1, "rgba(4,12,9," + bot + ")");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+  }
+  function credit(x, name) { if (CR[name]) txt(x, "Photo (" + name + "): " + CR[name], W - 30, H - 40, 500, 24, "rgba(255,255,255,0.75)", "right", W - 60); }
+  // photo of the latest revealed country (null when it has none) and of the one before it, for a cross-fade
+  function photoAt(t) {
+    let k = -1; while (k < 9 && reveal[k + 1] <= t) k++;
+    const nm = (j) => (j >= 0 && IMG[S.rows[9 - j][1]] ? S.rows[9 - j][1] : null);
+    return [nm(k - 1), nm(k), k >= 0 ? reveal[k] : 0];
+  }
+  const HOOK = [3, 2, 4, 5, 6, 7, 8, 9, 10].map((r) => S.rows[r - 1][1]).find((n) => PH[n]);  // never #1: no spoiler
 
   // ---------- mascot: an original cartoon tanuki drawn with shapes ----------
   function tanuki(x, cx, cy, s, mood, t) {
@@ -83,20 +105,32 @@
   // ---------- one frame at time t (seconds) ----------
   function draw(x, t) {
     const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.BG1); g.addColorStop(1, C.BG2); x.fillStyle = g; x.fillRect(0, 0, W, H);
-    // soft dots pattern
-    x.fillStyle = "rgba(255,255,255,0.035)";
-    for (let i = 0; i < 9; i++) for (let j = 0; j < 15; j++) { x.beginPath(); x.arc(60 + i * 120 + (j % 2) * 60, 60 + j * 130, 6, 0, 7); x.fill(); }
+    let shown = null;
+    if (t < T_Q && HOOK && IMG[HOOK]) { cover(x, IMG[HOOK], 1, 0.02 + t * 0.03); shade(x, 0.55, 0.35, 0.75); shown = HOOK; }
+    else if (t >= T_Q) {
+      const [prev, cur, at] = photoAt(t), a = ease((t - at) / 0.4);
+      if (prev && (!cur || a < 1)) cover(x, IMG[prev], cur ? 1 : 1 - a, 0.06);
+      if (cur) cover(x, IMG[cur], a, Math.min(0.08, (t - at) * 0.03));
+      if (cur || (prev && a < 1)) { shade(x, 0.72, 0.42, 0.78); shown = cur || prev; }
+    }
+    if (!shown) {  // soft dots pattern
+      x.fillStyle = "rgba(255,255,255,0.035)";
+      for (let i = 0; i < 9; i++) for (let j = 0; j < 15; j++) { x.beginPath(); x.arc(60 + i * 120 + (j % 2) * 60, 60 + j * 130, 6, 0, 7); x.fill(); }
+    }
+    if (shown && t < T_ENDSTART) credit(x, shown);
     // brand pill
     rr(x, 60, 150, 290, 64, 32, C.ACC); txt(x, "TANUKI TOPS", 205, 183, 900, 34, C.INK, "center");
     txt(x, "TOP 10", 372, 183, 800, 34, C.CREAM, "left");
 
     if (t < T_Q) {  // ---- hook ----
-      const k = ease(t / 0.5);
-      x.globalAlpha = k;
-      const lines = wrap(x, S.q, 900, 88, 940); let y = 560 - (lines.length - 1) * 52;
-      for (const l of lines) { txt(x, l, W / 2, y, 900, 88, "#ffffff", "center"); y += 106; }
-      txt(x, "Guess #1 before it shows up!", W / 2, y + 40, 700, 48, C.ACC, "center");
-      x.globalAlpha = 1;
+      // fully readable from the very first frame (a fade-in loses the swipe decision)
+      const sc = 1 + 0.04 * (1 - ease(t / 0.3));
+      x.save(); x.translate(W / 2, 600); x.scale(sc, sc); x.translate(-W / 2, -600);
+      const lines = wrap(x, S.q, 900, 96, 960); let y = 600 - (lines.length - 1) * 56;
+      x.shadowColor = "rgba(0,0,0,0.6)"; x.shadowBlur = 18;
+      for (const l of lines) { txt(x, l, W / 2, y, 900, 96, "#ffffff", "center"); y += 114; }
+      txt(x, "Guess #1 before it shows up!", W / 2, y + 40, 800, 52, C.ACC, "center");
+      x.shadowBlur = 0; x.restore();
       tanuki(x, W / 2, 1180, 1.7, "think", t);
       return;
     }
@@ -154,6 +188,7 @@
     if (t >= T_ENDSTART) {
       const k = ease((t - T_ENDSTART) / 0.4);
       x.fillStyle = "rgba(6,18,13," + 0.88 * k + ")"; x.fillRect(0, 0, W, H);
+      if (shown) { cover(x, IMG[shown], k, 0.1); shade(x, 0.6 * k, 0.45 * k, 0.7 * k); credit(x, shown); }
       x.globalAlpha = k;
       txt(x, "Did you guess #1?", W / 2, 520, 900, 80, "#ffffff", "center");
       const s1 = "#1 " + S.rows[0][1] + " · " + S.rows[0][2];
@@ -166,7 +201,7 @@
   }
 
   // ---------- node preview hook (tanuki/preview.js) ----------
-  if (typeof window !== "undefined" && window.__TT_PREVIEW) return window.__TT_PREVIEW(draw, S, DUR, reveal);
+  if (typeof window !== "undefined" && window.__TT_PREVIEW) return window.__TT_PREVIEW(draw, S, DUR, reveal, IMG);
 
   // ---------- music (YouTube only): generated here, no third-party audio ----------
   function music(ctx, dest) {
@@ -197,6 +232,8 @@
   window.__TTspec = S; window.__TTstatus = "starting"; window.__TTfile = null; window.__TTaudio = false;
   (async () => {
     try {
+      window.__TTstatus = "loading photos";
+      await Promise.all(Object.keys(PH).map((n) => new Promise((r) => { const im = new Image(); im.onload = () => { IMG[n] = im; r(); }; im.onerror = r; im.src = PH[n]; })));
       const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
       draw(x, 0);
       const vs = cv.captureStream(30); const tracks = [...vs.getVideoTracks()];
