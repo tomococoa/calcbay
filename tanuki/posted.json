@@ -1,10 +1,60 @@
 {
- "tiktok": [],
- "youtube": [
-  {"id": "tt-shrinking-populations", "date": "2026-12-13", "time": "10:00", "video": "hyMljSTOxkM"},
-  {"id": "tt-emptiest-countries", "date": "2026-12-14", "time": "10:00", "video": "jfkc0CPwsn4"},
-  {"id": "tt-export-powerhouses", "date": "2026-12-15", "time": "10:00", "video": "69tXgF4bAC8"},
-  {"id": "tt-fewest-trees", "date": "2026-12-16", "time": "10:00", "video": "UHXuKOBBv8o"},
-  {"id": "tt-fastest-growing-populations", "date": "2026-12-17", "time": "10:00", "video": "347bvP04Tgo"}
- ]
+  "tiktok": [
+    {
+      "id": "tt-emptiest-countries",
+      "date": "2026-12-14",
+      "time": "10:00",
+      "via": "TikTok Studio scheduled (user PC Chrome)"
+    },
+    {
+      "id": "tt-export-powerhouses",
+      "date": "2026-12-15",
+      "time": "10:00",
+      "via": "TikTok Studio scheduled (user PC Chrome)"
+    },
+    {
+      "id": "tt-fewest-trees",
+      "date": "2026-12-16",
+      "time": "10:00",
+      "via": "TikTok Studio scheduled (user PC Chrome)"
+    },
+    {
+      "id": "tt-fastest-growing-populations",
+      "date": "2026-12-17",
+      "time": "10:00",
+      "via": "TikTok Studio scheduled (user PC Chrome)"
+    }
+  ],
+  "youtube": [
+    {
+      "id": "tt-shrinking-populations",
+      "date": "2026-12-13",
+      "time": "10:00",
+      "video": "hyMljSTOxkM"
+    },
+    {
+      "id": "tt-emptiest-countries",
+      "date": "2026-12-14",
+      "time": "10:00",
+      "video": "jfkc0CPwsn4"
+    },
+    {
+      "id": "tt-export-powerhouses",
+      "date": "2026-12-15",
+      "time": "10:00",
+      "video": "69tXgF4bAC8"
+    },
+    {
+      "id": "tt-fewest-trees",
+      "date": "2026-12-16",
+      "time": "10:00",
+      "video": "UHXuKOBBv8o"
+    },
+    {
+      "id": "tt-fastest-growing-populations",
+      "date": "2026-12-17",
+      "time": "10:00",
+      "video": "347bvP04Tgo"
+    }
+  ]
 }
