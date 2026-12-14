@@ -35,11 +35,11 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - [x] calorie-calculator (Mifflin-St Jeor BMR + activity; general info only)
 - [x] gpa-calculator
 - [x] grade-calculator (final exam needed)
-- [ ] time-duration-calculator (hours between two times, payroll style)
+- [x] time-duration-calculator (hours between two times, payroll style)
 - [x] time-card-calculator (weekly time sheet)
 - [x] date-calculator (add/subtract days) (add days/weeks/business days to a date)
 - [x] fraction-calculator
-- [ ] ratio-calculator
+- [x] ratio-calculator
 - [ ] square-footage-calculator
 - [ ] paint-calculator
 - [ ] concrete-calculator (cubic yards, bags)
@@ -59,6 +59,7 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - Gmail: only `(from:google.com subject:(AdSense OR "Search Console")) newer_than:4d` and GitHub Pages build failures `from:github.com calcbay newer_than:4d`. Never read other mail. Never send, delete or label mail. Do not read verification-code mails.
 
 ## Run log (newest first, 1–3 lines each)
+- 2026-12-14: Added time-duration-calculator (H:MM + decimal hours, overnight, punch rounding; cites 29 CFR 785.48 on eCFR) and ratio-calculator (solve A:B=C:D, simplify, shares) in tools_more6.py. Now 28 tools. Gmail: no AdSense/Search Console or build-failure mail in last 4 days. `site:` search still shows no CalcBay pages.
 - 2026-12-13: Related links upgraded: 4 curated related tools per page as tiles with short descriptions + "More … calculators" category link (new related.py; home category headings got anchors). No tools added, no calculation or tag changes.
 - 2026-12-11 (2nd run): Added gpa-calculator (4.0 scale, semester + cumulative) and grade-calculator (final exam score needed); new "school" category in tools_more5.py. Now 26 tools. Gmail: only the old Search Console welcome mail, no build failures.
 - 2026-12-11: Added bmi-calculator (CDC adult categories, cited) and calorie-calculator (Mifflin-St Jeor 1990, maintenance only, no diet targets); new "health" category. Now 24 tools. Gmail: only the old Search Console welcome mail, no build failures. `site:` search still shows no CalcBay pages indexed.
