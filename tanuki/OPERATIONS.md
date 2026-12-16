@@ -1,6 +1,6 @@
 # Tanuki Tops(TikTok + YouTube ショート)運用手順書
 
-毎日の定期実行のClaudeが最初に読む手順書。ブランドは「Tanuki Tops」(運用アドレス tanukitops@gmail.com)。
+毎日の定期実行のClaudeが最初に読む手順書。ブランドは「Tanuki Tops」(運用用のGoogleアカウントはオーナーが把握。アドレスは公開リポジトリに書かない)。
 YouTube は https://www.youtube.com/@tanukitops 、TikTok は同じ tanukitops のアカウント(ハンドルは TikTok Studio 上で確認)。
 CalcBay Data(shorts/)から派生した英語の「#1を当ててみて」型ランキング動画。
 
@@ -45,7 +45,7 @@ CalcBay Data(shorts/)から派生した英語の「#1を当ててみて」型ラ
 
 ### YouTube(@tanukitops)
 1. https://studio.youtube.com/ を開く。`tanuki/yt_helper.js` を javascript_tool で1回実行し、返ってきたチャンネル名が Tanuki Tops か確認する。
-   - 別のチャンネル(CalcBay Data など)なら、右上のアイコン →「アカウントを切り替える」→ Tanuki Tops を選ぶ。一覧に無い・ログインを求められたら YouTube は止めて【要対応】「内蔵ブラウザのYouTubeに tanukitops@gmail.com でログインしてください」と報告する。
+   - 別のチャンネル(CalcBay Data など)なら、右上のアイコン →「アカウントを切り替える」→ Tanuki Tops を選ぶ。一覧に無い・ログインを求められたら YouTube は止めて【要対応】「内蔵ブラウザのYouTubeにTanuki Tops用のGoogleアカウントでログインしてください」と報告する。
    - 切り替えたあとは yt_helper.js をもう一度実行する(関数はページ遷移で消える)。
 2. 1本ごとに: `python3 tanuki/spec.py js youtube` の出力を javascript_tool で実行 → "done" を待つ(`window.__TTaudio` が false なら、ページ上の何もない所を computer で1回クリックしてからもう一度実行して音を入れる)→
    `window.__ytLog=[]; window.__ytUp('YYYY/MM/DD')` を await せずに実行 → 20秒おきに `[window.__ytDone, window.__ytLog]` を見る。
