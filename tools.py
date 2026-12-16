@@ -1,6 +1,6 @@
 """Tool definitions for CalcBay. Each tool: slug, name, cat, title, desc, h1, lead, short, form, js, content, faq, related."""
 
-CATEGORIES = {"money": "Money & Work", "math": "Math", "time": "Dates & Time", "health": "Health", "school": "School & Grades"}
+CATEGORIES = {"money": "Money & Work", "math": "Math", "time": "Dates & Time", "health": "Health", "school": "School & Grades", "home": "Home & DIY"}
 
 TOOLS = [
 # ---------------------------------------------------------------- salary to hourly
@@ -233,3 +233,5 @@ from tools_more5 import MORE5
 TOOLS += MORE5
 from tools_more6 import MORE6
 TOOLS += MORE6
+from tools_more7 import MORE7
+TOOLS += MORE7

@@ -19,8 +19,8 @@ RELATED = {
     "auto-loan-calculator": ["loan-payment-calculator", "sales-tax-calculator", "fuel-cost-calculator", "mortgage-calculator"],
     "credit-card-payoff-calculator": ["loan-payment-calculator", "savings-goal-calculator", "compound-interest-calculator", "percentage-calculator"],
     "savings-goal-calculator": ["compound-interest-calculator", "retirement-savings-calculator", "inflation-calculator", "credit-card-payoff-calculator"],
-    "discount-calculator": ["percentage-calculator", "sales-tax-calculator", "tip-calculator", "fraction-calculator"],
-    "sales-tax-calculator": ["discount-calculator", "percentage-calculator", "auto-loan-calculator", "tip-calculator"],
+    "discount-calculator": ["percentage-calculator", "sales-tax-calculator", "tip-calculator", "paint-calculator"],
+    "sales-tax-calculator": ["discount-calculator", "percentage-calculator", "auto-loan-calculator", "square-footage-calculator"],
     "overtime-pay-calculator": ["time-card-calculator", "time-duration-calculator", "hourly-to-salary", "raise-calculator"],
     "raise-calculator": ["salary-to-hourly", "hourly-to-salary", "inflation-calculator", "percentage-calculator"],
     "time-card-calculator": ["overtime-pay-calculator", "time-duration-calculator", "hourly-to-salary", "days-between-dates"],
@@ -34,6 +34,8 @@ RELATED = {
     "gpa-calculator": ["grade-calculator", "percentage-calculator", "fraction-calculator", "days-between-dates"],
     "time-duration-calculator": ["time-card-calculator", "overtime-pay-calculator", "days-between-dates", "hourly-to-salary"],
     "ratio-calculator": ["fraction-calculator", "percentage-calculator", "discount-calculator", "tip-calculator"],
+    "square-footage-calculator": ["paint-calculator", "sales-tax-calculator", "discount-calculator", "ratio-calculator"],
+    "paint-calculator": ["square-footage-calculator", "sales-tax-calculator", "discount-calculator", "fuel-cost-calculator"],
     "grade-calculator": ["gpa-calculator", "percentage-calculator", "fraction-calculator", "days-between-dates"],
 }
 
