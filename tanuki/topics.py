@@ -57,4 +57,13 @@ TOPICS = [
  dict(id="tt-least-crowded-big", ind="EN.POP.DNST", order="asc", min_pop=2e7, fmt="dec1", unit="/km²",
       title="Emptiest Big Countries", sub="people per km², 20M+ population",
       q="Which BIG country has the most room?"),
+ dict(id="tt-most-online-big", ind="IT.NET.USER.ZS", order="desc", min_pop=2e7, fmt="dec1", unit="%",
+      title="Most Online Big Countries", sub="% of people using the internet, 20M+ population",
+      q="Which BIG country is the MOST online?"),
+ dict(id="tt-fewest-kids-big", ind="SP.POP.0014.TO.ZS", order="asc", min_pop=3e7, fmt="dec1", unit="%",
+      title="Big Countries With the Fewest Kids", sub="% aged under 15, 30M+ population",
+      q="Which BIG country has the FEWEST kids?"),
+ dict(id="tt-fewest-seniors", ind="SP.POP.65UP.TO.ZS", order="asc", min_pop=1e6, fmt="dec2", unit="%",
+      title="Countries With the Fewest Seniors", sub="% aged 65+",
+      q="Where are the FEWEST people over 65?"),
 ]
