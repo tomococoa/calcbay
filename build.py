@@ -7,6 +7,7 @@ from related import related_for
 BASE = "https://tomococoa.github.io/calcbay"
 SITE = "CalcBay"
 OUT = os.path.join(os.path.dirname(__file__), "docs")
+INDEXNOW_KEY = "2f0afba8c598d6b9f68ed65d33ecaab9"
 TODAY = datetime.date.today().isoformat()
 
 CSS = """
@@ -155,6 +156,9 @@ def main():
     # Google Search Console ownership file (keep)
     with open(os.path.join(OUT, "google69ba3af76edd0354.html"), "w") as f:
         f.write("google-site-verification: google69ba3af76edd0354.html")
+    # IndexNow key (Bing etc.; see .github/workflows/indexnow.yml). Keep in sync with the workflow.
+    with open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w") as f:
+        f.write(INDEXNOW_KEY)
     with open(os.path.join(OUT, "404.html"), "w") as f:
         f.write(page("Page not found – CalcBay", "Page not found.", "404.html", f'<h1>Page not found</h1><p><a href="{BASE}/">Go to all calculators</a></p>'))
     print(f"built {len(urls)} pages")
