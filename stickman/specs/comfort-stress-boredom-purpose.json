@@ -1,0 +1,86 @@
+{
+  "id": "comfort-stress-boredom-purpose",
+  "exercise": "squat",
+  "hook": "WHAT KEEPS YOU GOING?",
+  "days": [
+    1,
+    30,
+    100,
+    365
+  ],
+  "chars": [
+    {
+      "name": "COMFORT",
+      "color": "#B48CFF",
+      "totals": [
+        3,
+        null,
+        null,
+        null
+      ],
+      "notes": [
+        "COUCH IS NICE",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "STRESS",
+      "color": "#FF5A5A",
+      "totals": [
+        40,
+        1900,
+        null,
+        null
+      ],
+      "notes": [
+        "MUST. NOT. STOP.",
+        "BURNT OUT",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "BOREDOM",
+      "color": "#3FD0FF",
+      "totals": [
+        20,
+        350,
+        null,
+        null
+      ],
+      "notes": [
+        "NOTHING ELSE TO DO",
+        "FOUND A NEW GAME",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "PURPOSE",
+      "color": "#FFC23D",
+      "totals": [
+        15,
+        1500,
+        6400,
+        25900
+      ],
+      "notes": [
+        "I KNOW WHY",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "end": "WHICH ONE ARE YOU?",
+  "title": "Comfort vs Stress vs Boredom vs Purpose 🎯 What keeps you going?",
+  "description": "Day 1 to Day 365. Which one are you? Comment below 👇\n#shorts #motivation #discipline #mindset #squats",
+  "tags": [
+    "motivation",
+    "discipline",
+    "mindset",
+    "squats"
+  ]
+}

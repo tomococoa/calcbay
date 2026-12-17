@@ -2,15 +2,86 @@
   "id": "monday-jan1-mood-now",
   "exercise": "squat",
   "hook": "WHEN DID YOU START?",
-  "days": [1, 7, 30, 90, 365],
+  "days": [
+    1,
+    30,
+    100,
+    365
+  ],
   "chars": [
-    {"name": "MONDAY",  "color": "#FF5A5A", "reps": [0, 0, null, null, null], "notes": ["PLANNING", "NEXT MONDAY", null, null, null]},
-    {"name": "JAN 1ST", "color": "#B48CFF", "reps": [30, 12, null, null, null], "notes": [null, null, null, null, null]},
-    {"name": "MOOD",    "color": "#3FD0FF", "reps": [15, 0, 20, 0, null], "notes": [null, "NOT TODAY", null, "NOT TODAY", null]},
-    {"name": "NOW",     "color": "#FFC23D", "reps": [5, 10, 25, 50, 100]}
+    {
+      "name": "MONDAY",
+      "color": "#FF5A5A",
+      "totals": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "notes": [
+        "STARTING MONDAY",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "JAN 1ST",
+      "color": "#B48CFF",
+      "totals": [
+        30,
+        640,
+        null,
+        null
+      ],
+      "notes": [
+        "NEW YEAR NEW ME",
+        "IT'S FEBRUARY",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "MOOD",
+      "color": "#3FD0FF",
+      "totals": [
+        15,
+        410,
+        1350,
+        2900
+      ],
+      "notes": [
+        "FEELING IT",
+        "NOT TODAY",
+        "MAYBE TOMORROW",
+        null
+      ]
+    },
+    {
+      "name": "NOW",
+      "color": "#FFC23D",
+      "totals": [
+        6,
+        1450,
+        6200,
+        24800
+      ],
+      "notes": [
+        "JUST START",
+        null,
+        null,
+        null
+      ]
+    }
   ],
   "end": "WHICH ONE ARE YOU?",
   "title": "Monday vs New Year vs Mood vs NOW 🏋️ Who is still squatting on Day 365?",
   "description": "Day 1 to Day 365 of squats. When did you start? Comment below 👇\n#shorts #motivation #discipline #selfimprovement #squats",
-  "tags": ["motivation", "discipline", "new year resolution", "squats", "stick figure"]
+  "tags": [
+    "motivation",
+    "discipline",
+    "new year resolution",
+    "squats",
+    "stick figure"
+  ]
 }

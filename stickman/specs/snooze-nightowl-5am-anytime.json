@@ -1,0 +1,86 @@
+{
+  "id": "snooze-nightowl-5am-anytime",
+  "exercise": "squat",
+  "hook": "DOES THE TIME YOU WAKE UP MATTER?",
+  "days": [
+    1,
+    30,
+    100,
+    365
+  ],
+  "chars": [
+    {
+      "name": "SNOOZE",
+      "color": "#FF4FD8",
+      "totals": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "notes": [
+        "5 MORE MINUTES",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "5AM CLUB",
+      "color": "#3FD0FF",
+      "totals": [
+        35,
+        1300,
+        null,
+        null
+      ],
+      "notes": [
+        "RISE AND GRIND",
+        "SO TIRED",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "NIGHT OWL",
+      "color": "#B48CFF",
+      "totals": [
+        18,
+        700,
+        2900,
+        11600
+      ],
+      "notes": [
+        "AFTER MIDNIGHT",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ANY TIME",
+      "color": "#7CFF6B",
+      "totals": [
+        10,
+        980,
+        5100,
+        21300
+      ],
+      "notes": [
+        "WHENEVER I CAN",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "end": "WHICH ONE ARE YOU?",
+  "title": "Snooze vs 5AM Club vs Night Owl vs Any Time ⏰ Who wins by Day 365?",
+  "description": "Day 1 to Day 365. Which one are you? Comment below 👇\n#shorts #motivation #discipline #5amclub #squats",
+  "tags": [
+    "motivation",
+    "discipline",
+    "5amclub",
+    "squats"
+  ]
+}

@@ -79,6 +79,18 @@ CalcBay Data(shorts/)から派生した英語の「#1を当ててみて」型ラ
 - 指標を増やすときは shorts/scripts/fetch_wb.py の INDICATORS に足してワークフローを実行(shorts/OPERATIONS.md 参照)。データが3年より古い指標は使わない。
 - CalcBay Data(shorts/specs.py)と同じ指標・同じ向きのネタは避ける。
 
+## 棒人間ショートと1日おき(2026-12-17 オーナー指示「1日おきで」)
+- 2026-12-27 から、両媒体とも「棒人間ショート」と「ランキング」を1日ずつ交互に予約する(時刻は今までどおり 10:00)。
+- どちらの日かは `python3 stickman/next.py youtube N` / `python3 stickman/next.py tiktok N` で決める(posted.json の最後の記録から交互に並べる)。
+  - `"kind": "ranking"` の日: 今までどおり spec.py で作って予約。
+  - `"kind": "stick"` の日: レンダリング不要。出力の `file`(stickman/ready/<id>.mp4、音つき完成品)をそのままアップロードし、
+    タイトル・説明は `yt_title` / `yt_desc`、TikTok は `tiktok_caption`。TikTok は「楽曲 → 無制限」の曲に差し替えてもよい(そのときは元の音を0に)。
+  - 記録は posted.json に `"id": "stick-<id>"`(next.py の出力の id そのまま)。
+  - `file_exists` が false、または `error` が出たら棒人間の日は飛ばさずに止めて、報告に【要確認】と書く(ランキングで埋めない。交互が崩れるため)。
+- アカウント確認(Tanuki Tops 以外には絶対にアップロードしない)は棒人間の日も同じ。
+- 棒人間ショートの回数は作り話(説明欄に明記済み)。「数値は WDI からだけ」の約束はランキング動画のためのもので、棒人間には当てはまらない。
+- 詳しくは stickman/README.md。
+
 ## 週1回(月曜)
 - YouTube Studio と TikTok Studio の分析で再生数の多いネタの傾向を見て、似たネタを足す。結果を報告に1行書く。
 

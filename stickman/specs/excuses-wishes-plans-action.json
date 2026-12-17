@@ -1,0 +1,86 @@
+{
+  "id": "excuses-wishes-plans-action",
+  "exercise": "pushup",
+  "hook": "WHO HAS DONE THE MOST BY DAY 365?",
+  "days": [
+    1,
+    30,
+    100,
+    365
+  ],
+  "chars": [
+    {
+      "name": "EXCUSES",
+      "color": "#FF5A5A",
+      "totals": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "notes": [
+        "TOO TIRED",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "WISHES",
+      "color": "#B48CFF",
+      "totals": [
+        2,
+        40,
+        null,
+        null
+      ],
+      "notes": [
+        "SOMEDAY...",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "PLANS",
+      "color": "#3FD0FF",
+      "totals": [
+        0,
+        900,
+        2300,
+        6100
+      ],
+      "notes": [
+        "MAKING A PLAN",
+        "NEW PLAN",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ACTION",
+      "color": "#FFC23D",
+      "totals": [
+        8,
+        1700,
+        7400,
+        29200
+      ],
+      "notes": [
+        "DOING IT",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "end": "WHICH ONE ARE YOU?",
+  "title": "Excuses vs Wishes vs Plans vs Action 💪 Day 1 to Day 365",
+  "description": "Day 1 to Day 365. Which one are you? Comment below 👇\n#shorts #motivation #discipline #selfimprovement #pushups",
+  "tags": [
+    "motivation",
+    "discipline",
+    "selfimprovement",
+    "pushups"
+  ]
+}

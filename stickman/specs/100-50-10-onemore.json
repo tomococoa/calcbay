@@ -1,0 +1,86 @@
+{
+  "id": "100-50-10-onemore",
+  "exercise": "pushup",
+  "hook": "WHICH START LASTS TO DAY 365?",
+  "days": [
+    1,
+    30,
+    100,
+    365
+  ],
+  "chars": [
+    {
+      "name": "100 A DAY",
+      "color": "#FF5A5A",
+      "totals": [
+        40,
+        null,
+        null,
+        null
+      ],
+      "notes": [
+        "ALL IN!!!",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "50 A DAY",
+      "color": "#B48CFF",
+      "totals": [
+        30,
+        1150,
+        null,
+        null
+      ],
+      "notes": [
+        "HALF OF 100",
+        "SO SORE",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "10 A DAY",
+      "color": "#3FD0FF",
+      "totals": [
+        10,
+        300,
+        1000,
+        3650
+      ],
+      "notes": [
+        "EASY 10",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "1 MORE",
+      "color": "#FFC23D",
+      "totals": [
+        1,
+        920,
+        7800,
+        41500
+      ],
+      "notes": [
+        "JUST ONE MORE",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "end": "WHICH ONE ARE YOU?",
+  "title": "100 a Day vs 50 vs 10 vs Just 1 More 🔥 Who wins Day 365?",
+  "description": "Day 1 to Day 365. Which one are you? Comment below 👇\n#shorts #motivation #discipline #habits #pushups",
+  "tags": [
+    "motivation",
+    "discipline",
+    "habits",
+    "pushups"
+  ]
+}

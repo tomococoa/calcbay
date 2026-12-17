@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H, FPS = 1080, 1920, 30
 HERE = os.path.dirname(os.path.abspath(__file__))
 FLOOR = 1150            # floor line (y)
-T_PHASE, T_INTRO_TITLE, T_END = 4.2, 0.35, 3.4
+T_INTRO_TITLE, T_END = 0.35, 3.6
 BG = (6, 6, 9)
 
 FONT_CANDIDATES = [os.path.join(HERE, "fonts", "InterDisplay-Black.otf"),
@@ -63,7 +63,8 @@ def reach(p, t, n):
     dx, dy = t[0] - p[0], t[1] - p[1]; d = math.hypot(dx, dy)
     return t if d <= n else (p[0] + dx / d * n, p[1] + dy / d * n)
 
-def pose_pullup(h, bar):
+def pose_pullup(h, bar=None):
+    bar = BAR_Y if bar is None else bar
     """h: 0 = dead hang, 1 = chin over bar. Front view, hands on the bar."""
     hand = 74; sy = bar + 128 - 112 * h; neck = (0, sy)
     hl, hr = reach(neck, (-hand, bar), UARM + FARM), reach(neck, (hand, bar), UARM + FARM)
@@ -120,45 +121,75 @@ BONES = [("neck", "hip"), ("neck", "el"), ("el", "hl"), ("neck", "er"), ("er", "
          ("hip", "kl"), ("kl", "fl"), ("hip", "kr"), ("kr", "fr")]
 
 # ---------------------------------------------------------------- spec -> timeline
+# Like the popular originals: the counter is the RUNNING TOTAL since day 1 (commas, thousands by day 365).
+# Day 1 is counted live, one rep at a time. Then a black "30 / DAYS LATER" card, and each later day the total
+# rolls up fast and settles on a round number. Someone who gives up drops off and their number freezes.
+T_DAY1, T_CARD, T_DAY, T_ROLL = 8.0, 1.1, 4.6, 3.4
+
 def load(path):
     with open(path, encoding="utf-8") as f: sp = json.load(f)
     n = len(sp["chars"]); assert 2 <= n <= 4, "2-4 characters"
-    days = sp["days"]
+    days = sp["days"]; assert days[0] == 1, "days must start at 1"
     for c in sp["chars"]:
-        assert len(c["reps"]) == len(days), c["name"] + ": reps must have one entry per day"
-        quit_seen = False
-        for r in c["reps"]:
-            if r is None: quit_seen = True
-            assert not (quit_seen and r is not None), c["name"] + ": once null (quit), stays null"
-    assert sp["exercise"] in EXERCISES, "exercise: " + "/".join(EXERCISES)
-    last = [c["reps"][-1] or 0 for c in sp["chars"]]
-    sp["_winner"] = sp.get("winner", last.index(max(last)))
-    sp["_dur"] = len(days) * T_PHASE + T_END
+        tot = c["totals"]; assert len(tot) == len(days), c["name"] + ": totals must have one entry per day"
+        assert tot[0] is not None, c["name"] + ": day 1 needs a number (use 0 for 'can't do one')"
+        prev, quit_seen = 0, False
+        for v in tot:
+            if v is None: quit_seen = True; continue
+            assert not quit_seen, c["name"] + ": once null (gave up), stays null"
+            assert v >= prev, c["name"] + ": totals are running totals, they never go down"
+            prev = v
+        assert tot[0] <= 40, c["name"] + ": day 1 is counted rep by rep, keep it 0-40"
+    segs, t = [("day", 0, 0.0, T_DAY1)], T_DAY1
+    for k in range(1, len(days)):
+        segs.append(("card", k, t, T_CARD)); t += T_CARD
+        segs.append(("day", k, t, T_DAY)); t += T_DAY
+    segs.append(("end", len(days) - 1, t, T_END)); t += T_END
+    last = [max(v for v in c["totals"] if v is not None) for c in sp["chars"]]
+    sp["_winner"] = sp.get("winner", last.index(max(last))); sp["_segs"] = segs; sp["_dur"] = t
     return sp
 
-def state_at(sp, i, t):
-    """(phase index, local time, reps count shown, figure pose, quit flag, quit-fade 0..1)"""
-    ex = EXERCISES[sp["exercise"]]; bar = BAR_Y
-    c = sp["chars"][i]; nph = len(sp["days"])
-    ph = min(nph - 1, int(t // T_PHASE)); lt = t - ph * T_PHASE
-    if t >= nph * T_PHASE: ph, lt = nph - 1, T_PHASE
-    reps = c["reps"][ph]
-    if reps is None:
-        prev_quit = ph > 0 and c["reps"][ph - 1] is None
-        k = 1.0 if prev_quit else ease((lt - 0.1) / 0.6)
-        return ph, lt, None, lerp_pose(ex(0.0, bar), pose_sit(), k), True, k
-    t0, t1 = 0.45, T_PHASE - 0.35
-    prog = max(0.0, min(1.0, (lt - t0) / (t1 - t0)))
-    seed = zlib.crc32((c["name"] + str(ph)).encode()) % 1000 / 1000
-    if reps == 0:   # hangs / struggles, never completes one
-        h = 0.10 + 0.08 * math.sin(lt * 9 + seed * 6) * (1 if lt > t0 else 0)
-        return ph, lt, 0, ex(max(0, h), bar), False, 0
-    cap = 5 if reps >= 5 else reps
-    cycles = prog * cap
-    h = 0.5 - 0.5 * math.cos(2 * math.pi * (cycles % 1)) if prog < 1 else 0.0
-    shown = int(math.floor(cycles + 0.5)) if reps <= cap else int(prog * reps)
-    shown = min(reps, shown)
-    return ph, lt, shown, ex(h, bar), False, 0
+def seg_at(sp, t):
+    for s in sp["_segs"]:
+        if t < s[2] + s[3]: return s[0], s[1], t - s[2]
+    s = sp["_segs"][-1]; return s[0], s[1], s[3]
+
+def last_total(c, ph):
+    v = [x for x in c["totals"][:ph + 1] if x is not None]; return v[-1] if v else 0
+
+def h_of(cyc): return 0.5 - 0.5 * math.cos(2 * math.pi * (cyc % 1))
+
+def state_at(sp, i, kind, ph, lt):
+    """-> (shown total, pose, gave_up flag, fade 0..1 for the drop-off)"""
+    ex = EXERCISES[sp["exercise"]]; c = sp["chars"][i]; days = sp["days"]; tot = c["totals"]
+    seed = zlib.crc32(c["name"].encode()) % 1000 / 1000
+    quits_after = ph + 1 < len(days) and tot[ph + 1] is None
+    if kind == "end": lt = T_DAY
+    if tot[ph] is None:                                   # gave up earlier: sitting, number frozen
+        return last_total(c, ph), pose_sit(), True, 1.0
+    if ph == 0:                                           # day 1: live count, one rep at a time
+        reps = tot[0]; t0 = 0.5; t1 = T_DAY1 - (2.6 if quits_after else 0.9)
+        if reps == 0:
+            h = max(0, 0.10 + 0.08 * math.sin(lt * 9 + seed * 6)) if lt > t0 else 0.0
+            pose, shown = ex(h), 0
+        else:
+            prog = max(0.0, min(1.0, (lt - t0) / (t1 - t0))); cyc = prog * reps
+            shown = min(reps, int(cyc + 0.5)); pose = ex(h_of(cyc) if prog < 1 else 0.0)
+        t_done = t1
+    else:                                                 # later days: total rolls up and settles
+        prev = last_total(c, ph - 1); v = tot[ph]
+        k = 1 - (1 - max(0.0, min(1.0, (lt - 0.15) / T_ROLL))) ** 3
+        shown = int(round(prev + (v - prev) * k))
+        rate = (v - prev) / max(1, days[ph] - days[ph - 1])          # reps per day in this stretch
+        top = max(1e-6, max(((x["totals"][ph] or 0) - last_total(x, ph - 1)) / max(1, days[ph] - days[ph - 1])
+                            for x in sp["chars"]))
+        speed = 0.9 + 2.1 * (rate / top)                               # faster grinder = faster reps
+        pose = ex(h_of(lt * speed + seed) if v > prev else 0.0); t_done = 0.15 + T_ROLL
+    if quits_after and kind != "end":
+        f = ease((lt - t_done) / 0.6)
+        if f > 0: return shown, lerp_pose(pose, pose_sit(), f), f >= 1, f
+    if quits_after and kind == "end": return shown, pose_sit(), True, 1.0
+    return shown, pose, False, 0.0
 
 BAR_Y = 560
 
@@ -231,59 +262,61 @@ class Renderer:
         if k not in self.bgs: self.bgs[k] = make_bg(self.sp, set(k))
         return self.bgs[k]
 
+    def card(self, ph, lt):
+        im = Image.new("RGB", (W, H), (0, 0, 0)); d = ImageDraw.Draw(im)
+        a = min(ease(lt / 0.2), ease((T_CARD - lt) / 0.2)); s = 1.0 + 0.06 * lt
+        col = mix((0, 0, 0), (245, 245, 248), a)
+        num = f"{self.sp['days'][ph]:,}"
+        text_c(d, (W / 2, 880), num, font(int(260 * s)), col)
+        d.line([(W / 2 - 150, 1030), (W / 2 + 150, 1030)], fill=mix((0, 0, 0), (110, 110, 118), a), width=4)
+        later = self.sp.get("later_label", "DAYS LATER")
+        text_c(d, (W / 2, 1100), later, fit_font(later, 84, W - 160), col)
+        return im
+
     def frame(self, t):
-        sp = self.sp; nph = len(sp["days"]); end = t >= nph * T_PHASE
-        states = [state_at(sp, i, t) for i in range(self.n)]
-        dim = {i for i, s in enumerate(states) if s[4] and s[5] >= 0.5}
-        if end and ease((t - nph * T_PHASE) / 0.5) > 0.5: dim = set(range(self.n)) - {sp["_winner"]}
-        im = self.bg(dim).copy()
-        core = ImageDraw.Draw(im)
+        sp = self.sp; kind, ph, lt = seg_at(sp, t)
+        if kind == "card": return self.card(ph, lt)
+        end = kind == "end"; ek = ease((lt - 0.2) / 0.6) if end else 0.0
+        states = [state_at(sp, i, kind, ph, lt) for i in range(self.n)]
+        reveal = [ph > 0 or end or lt >= 0.12 * i for i in range(self.n)]     # day 1: lights come on left to right
+        dim = {i for i, s in enumerate(states) if s[2] or s[3] >= 0.5} | {i for i in range(self.n) if not reveal[i]}
+        if end and ek > 0.5: dim = set(range(self.n)) - {sp["_winner"]}
+        im = self.bg(dim).copy(); core = ImageDraw.Draw(im)
         gl = Image.new("RGB", (W // 4, H // 4)); g = ImageDraw.Draw(gl)
-        for i, (ph, lt, shown, pose, quit, k) in enumerate(states):
-            col = hexrgb(sp["chars"][i]["color"])
+        for i, (shown, pose, quit, k) in enumerate(states):
             alpha = 1.0 - 0.6 * k
-            if end and i != sp["_winner"]: alpha = min(alpha, 1 - 0.55 * ease((t - nph * T_PHASE) / 0.5))
-            draw_figure(core, g, self.cxs[i], pose, col, alpha)
+            if end and i != sp["_winner"]: alpha = min(alpha, 1 - 0.55 * ek)
+            draw_figure(core, g, self.cxs[i], pose, hexrgb(sp["chars"][i]["color"]), alpha)
         gl = gl.filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BILINEAR)
         arr = np.asarray(im, np.int16) + (np.asarray(gl, np.int16) * 1.6).astype(np.int16)
+        if end and ek > 0: arr = arr * (1 - 0.35 * ek)
         im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
-        ph, lt = states[0][0], states[0][1]
-        # --- header: hook line + DAY N (punches in at each new day)
-        if sp.get("hook"):
+        if sp.get("hook") and not end:
             text_c(d, (W / 2, 128), sp["hook"], fit_font(sp["hook"], 44, W - 120), (170, 170, 180))
-        day_txt = sp.get("day_label", "DAY {}").format(sp["days"][ph])
+        day_txt = sp.get("day_label", "DAY {}").format(f"{sp['days'][ph]:,}")
         k = ease(lt / T_INTRO_TITLE) if not end else 1
-        size = int(150 * (1.35 - 0.35 * k)); f = fit_font(day_txt, size, W - 80)
-        fill = mix((255, 255, 255), (235, 235, 240), k)
-        text_c(d, (W / 2, 270), day_txt, f, fill)
+        text_c(d, (W / 2, 270), day_txt, fit_font(day_txt, int(150 * (1.3 - 0.3 * k)), W - 80), (240, 240, 244))
         d.line([(W / 2 - 70, 365), (W / 2 + 70, 365)], fill=(120, 120, 130), width=4)
-        # --- lane labels, counters
-        for i, (ph_i, lt_i, shown, pose, quit, kq) in enumerate(states):
+        unit = " ".join(sp.get("unit", UNIT_DEFAULT[sp["exercise"]]))
+        for i, (shown, pose, quit, kq) in enumerate(states):
             c = sp["chars"][i]; col = hexrgb(c["color"]); cx = self.cxs[i]
-            on = not (quit and kq >= 0.5)
-            if end: on = on and i == sp["_winner"]
-            lab_col = mix(col, (255, 255, 255), 0.65) if on else (85, 85, 92)
-            text_c(d, (cx, 448), c["name"], fit_font(c["name"], 40, self.lw - 22), lab_col)
+            on = reveal[i] and not (quit or kq >= 0.5)
+            if end: on = on and i == sp["_winner"] if ek > 0.5 else on
+            win = i == sp["_winner"]
+            lab_col = (mix(col, (255, 255, 255), 0.35) if win else (225, 225, 232)) if on else (85, 85, 92)
+            text_c(d, (cx, 448), c["name"], fit_font(c["name"], 38, self.lw - 22), lab_col)
             d.line([(cx - 30, 482), (cx + 30, 482)], fill=col if on else (60, 60, 66), width=4)
-            if quit:
-                q = sp.get("quit_label", "QUIT")
-                text_c(d, (cx, 1300), q, fit_font(q, 64, self.lw - 30), mix((90, 90, 96), (230, 70, 70), 0.6 * (1 - kq) + 0.4))
-            else:
-                text_c(d, (cx, 1295), str(shown), font(118), (240, 240, 245) if on else (110, 110, 118))
-                unit = sp.get("unit", UNIT_DEFAULT[sp["exercise"]])
-                text_c(d, (cx, 1382), " ".join(unit), fit_font(" ".join(unit), 28, self.lw - 30), (130, 130, 140))
-            note = (c.get("notes") or [None] * nph)[ph_i] if not end else None
-            if note and lt_i > 0.5:
-                text_c(d, (cx, 1440), note, fit_font(note, 30, self.lw - 24), mix((120, 120, 130), col, 0.5))
-        # --- end card
-        if end:
-            e = ease((t - nph * T_PHASE - 0.3) / 0.5)
-            if e > 0:
-                msg = sp.get("end", "WHICH ONE ARE YOU?")
-                ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
-                od.rounded_rectangle([70, 1480, W - 70, 1620], 30, fill=(0, 0, 0, int(200 * e)))
-                text_c(od, (W / 2, 1550), msg, fit_font(msg, 70, W - 200), (255, 255, 255, int(255 * e)))
-                im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
+            num_col = (mix(col, (255, 255, 255), 0.25) if win else (240, 240, 245)) if on else (110, 110, 118)
+            text_c(d, (cx, 1295), f"{shown:,}", fit_font(f"{shown:,}", 112, self.lw - 26), num_col)
+            text_c(d, (cx, 1380), unit, fit_font(unit, 26, self.lw - 30), (125, 125, 135))
+            note = (c.get("notes") or [None] * len(sp["days"]))[ph] if not end else None
+            if note:   # typed out letter by letter, like a thought
+                shown_note = note[:max(0, int((lt - 0.8) * 16))]
+                if shown_note:
+                    text_c(d, (cx, 1440), shown_note, fit_font(note, 28, self.lw - 20), mix((130, 130, 140), col, 0.55))
+        if end and ek > 0:   # dark veil goes under the text, so the winner's name and total stay bright
+            msg = sp.get("end", "WHICH ONE ARE YOU?")
+            text_c(d, (W / 2, 1530), msg, fit_font(msg, 84, W - 120), mix((0, 0, 0), (255, 255, 255), ek))
         return im
 
 # ---------------------------------------------------------------- music (generated, free to use)
@@ -319,11 +352,11 @@ def music(sp, path, sr=44100):
             bell = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2.76 * tt)) * np.exp(-tt * 3.5) * 0.08
             add(st, bell); add(st + beat * 0.75, bell * 0.4)       # simple echo
     # impact on every new DAY
-    for p in range(len(sp["days"])):
+    for st in [0.0] + [s[2] for s in sp["_segs"] if s[0] in ("card", "end")]:
         tt = np.arange(int(1.4 * sr)) / sr; f = 38 + 90 * np.exp(-tt * 12)
         hit = np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-tt * 2.5) * 0.6
         hit[:int(0.03 * sr)] += rng.standard_normal(int(0.03 * sr)) * 0.25
-        add(p * T_PHASE, hit)
+        add(st, hit)
     out *= np.clip(t / 0.05, 0, 1) * np.clip((dur - t) / 1.0, 0, 1)
     out = np.tanh(out * 1.4); out /= max(1e-6, np.abs(out).max()); x = np.int16(out * 0.85 * 32767)
     with wave.open(path, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(x.tobytes())

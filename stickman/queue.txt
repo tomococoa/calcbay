@@ -1,0 +1,11 @@
+# 予約する順番(上から)。新しい specs/<id>.json を作ったら下に足す。
+talent-hype-habit-hunger
+monday-jan1-mood-now
+excuses-wishes-plans-action
+snooze-nightowl-5am-anytime
+scrolling-watching-reading-doing
+100-50-10-onemore
+comfort-stress-boredom-purpose
+goals-dreams-systems-habits
+overthinker-planner-talker-doer
+confidence-ego-fear-courage

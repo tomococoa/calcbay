@@ -1,0 +1,86 @@
+{
+  "id": "overthinker-planner-talker-doer",
+  "exercise": "squat",
+  "hook": "WHO ACTUALLY DID IT?",
+  "days": [
+    1,
+    30,
+    100,
+    365
+  ],
+  "chars": [
+    {
+      "name": "OVERTHINKER",
+      "color": "#B48CFF",
+      "totals": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "notes": [
+        "WHAT IF...",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "TALKER",
+      "color": "#FF4FD8",
+      "totals": [
+        5,
+        60,
+        null,
+        null
+      ],
+      "notes": [
+        "TELLING EVERYONE",
+        "POSTED ABOUT IT",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "PLANNER",
+      "color": "#3FD0FF",
+      "totals": [
+        0,
+        850,
+        3300,
+        11800
+      ],
+      "notes": [
+        "SPREADSHEET FIRST",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "DOER",
+      "color": "#FFC23D",
+      "totals": [
+        12,
+        1600,
+        7300,
+        30100
+      ],
+      "notes": [
+        "ALREADY STARTED",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "end": "WHICH ONE ARE YOU?",
+  "title": "Overthinker vs Talker vs Planner vs Doer 🏁 Who actually did it?",
+  "description": "Day 1 to Day 365. Which one are you? Comment below 👇\n#shorts #motivation #discipline #mindset #squats",
+  "tags": [
+    "motivation",
+    "discipline",
+    "mindset",
+    "squats"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "scrolling-watching-reading-doing",
+  "exercise": "pullup",
+  "hook": "WHO GETS STRONGER BY DAY 365?",
+  "days": [
+    1,
+    30,
+    100,
+    365
+  ],
+  "chars": [
+    {
+      "name": "SCROLLING",
+      "color": "#FF5A5A",
+      "totals": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "notes": [
+        "ONE MORE REEL",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "WATCHING",
+      "color": "#FF4FD8",
+      "totals": [
+        2,
+        90,
+        null,
+        null
+      ],
+      "notes": [
+        "WATCHING TIPS",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "READING",
+      "color": "#3FD0FF",
+      "totals": [
+        1,
+        460,
+        1820,
+        7300
+      ],
+      "notes": [
+        "LEARNING FORM",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "DOING",
+      "color": "#FFC23D",
+      "totals": [
+        4,
+        1240,
+        6100,
+        24600
+      ],
+      "notes": [
+        "JUST PULL",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "end": "WHICH ONE ARE YOU?",
+  "title": "Scrolling vs Watching vs Reading vs Doing 📱 Who gets stronger?",
+  "description": "Day 1 to Day 365. Which one are you? Comment below 👇\n#shorts #motivation #discipline #selfimprovement #pullups",
+  "tags": [
+    "motivation",
+    "discipline",
+    "selfimprovement",
+    "pullups"
+  ]
+}
