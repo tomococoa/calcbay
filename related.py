@@ -26,7 +26,7 @@ RELATED = {
     "time-card-calculator": ["overtime-pay-calculator", "time-duration-calculator", "hourly-to-salary", "days-between-dates"],
     "date-calculator": ["days-between-dates", "age-calculator", "time-card-calculator", "savings-goal-calculator"],
     "fraction-calculator": ["percentage-calculator", "ratio-calculator", "discount-calculator", "grade-calculator"],
-    "fuel-cost-calculator": ["auto-loan-calculator", "loan-payment-calculator", "sales-tax-calculator", "percentage-calculator"],
+    "fuel-cost-calculator": ["auto-loan-calculator", "electricity-cost-calculator", "loan-payment-calculator", "sales-tax-calculator"],
     "retirement-savings-calculator": ["compound-interest-calculator", "savings-goal-calculator", "inflation-calculator", "raise-calculator"],
     "inflation-calculator": ["compound-interest-calculator", "raise-calculator", "retirement-savings-calculator", "savings-goal-calculator"],
     "bmi-calculator": ["calorie-calculator", "age-calculator", "percentage-calculator", "days-between-dates"],
@@ -34,8 +34,10 @@ RELATED = {
     "gpa-calculator": ["grade-calculator", "percentage-calculator", "fraction-calculator", "days-between-dates"],
     "time-duration-calculator": ["time-card-calculator", "overtime-pay-calculator", "days-between-dates", "hourly-to-salary"],
     "ratio-calculator": ["fraction-calculator", "percentage-calculator", "discount-calculator", "tip-calculator"],
-    "square-footage-calculator": ["paint-calculator", "sales-tax-calculator", "discount-calculator", "ratio-calculator"],
-    "paint-calculator": ["square-footage-calculator", "sales-tax-calculator", "discount-calculator", "fuel-cost-calculator"],
+    "square-footage-calculator": ["paint-calculator", "concrete-calculator", "sales-tax-calculator", "discount-calculator"],
+    "paint-calculator": ["square-footage-calculator", "concrete-calculator", "electricity-cost-calculator", "sales-tax-calculator"],
+    "concrete-calculator": ["square-footage-calculator", "paint-calculator", "electricity-cost-calculator", "sales-tax-calculator"],
+    "electricity-cost-calculator": ["fuel-cost-calculator", "concrete-calculator", "square-footage-calculator", "percentage-calculator"],
     "grade-calculator": ["gpa-calculator", "percentage-calculator", "fraction-calculator", "days-between-dates"],
 }
 

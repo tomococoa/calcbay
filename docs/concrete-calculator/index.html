@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-VL9S5NE377"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VL9S5NE377');</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concrete Calculator – Cubic Yards & Bags for a Slab</title><meta name="description" content="Estimate concrete for a slab, footing or round column. Get cubic feet, cubic yards, cubic meters, 80, 60 or 40 lb bags and an optional cost.">
+<link rel="canonical" href="https://tomococoa.github.io/calcbay/concrete-calculator/"><link rel="stylesheet" href="https://tomococoa.github.io/calcbay/assets/style.css">
+<meta property="og:title" content="Concrete Calculator – Cubic Yards & Bags for a Slab"><meta property="og:description" content="Estimate concrete for a slab, footing or round column. Get cubic feet, cubic yards, cubic meters, 80, 60 or 40 lb bags and an optional cost."><meta property="og:type" content="website"><meta property="og:url" content="https://tomococoa.github.io/calcbay/concrete-calculator/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6feb'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Concrete Calculator", "url": "https://tomococoa.github.io/calcbay/concrete-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many cubic yards are in a 10x10 slab 4 inches thick?", "acceptedAnswer": {"@type": "Answer", "text": "10 \u00d7 10 \u00d7 4 \u00f7 12 = 33.33 cubic feet, which is 1.23 cubic yards before any extra for waste."}}, {"@type": "Question", "name": "How many 80 lb bags of concrete make a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "A cubic yard is 27 cubic feet. At about 0.60 cu ft per bag that is 45 bags. Check the yield on your product's bag, as it can differ."}}, {"@type": "Question", "name": "How do I convert cubic feet to cubic yards?", "acceptedAnswer": {"@type": "Answer", "text": "Divide by 27, because a cubic yard is 3 ft \u00d7 3 ft \u00d7 3 ft. 44 cubic feet is 1.63 cubic yards."}}, {"@type": "Question", "name": "How much extra concrete should I order?", "acceptedAnswer": {"@type": "Answer", "text": "Many people add 5% to 10% to cover uneven ground and spills. Running short in the middle of a pour is harder to fix than having a little left over."}}]}</script><script src="https://tomococoa.github.io/calcbay/assets/app.js"></script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="https://tomococoa.github.io/calcbay/">Calc<span>Bay</span></a>
+<nav><a href="https://tomococoa.github.io/calcbay/#tools">All tools</a><a href="https://tomococoa.github.io/calcbay/about/">About</a></nav></div></header>
+<main class="wrap"><div class="crumb"><a href="https://tomococoa.github.io/calcbay/">Home</a> › Home & DIY</div>
+<h1>Concrete Calculator</h1><p class="lead">Pick the shape, enter its size, and see how much concrete to order in cubic yards or how many premix bags to buy.</p>
+<div class="card calc"><label for="sh">Shape</label><select id="sh"><option value="s">Slab, footing or wall (length × width × thickness)</option><option value="c">Round column or post hole (diameter × depth)</option></select>
+<div class="row"><div><label for="l">Length (ft)</label><input id="l" inputmode="decimal" value="10"></div>
+<div><label for="w">Width (ft)</label><input id="w" inputmode="decimal" value="12"></div>
+<div><label for="t">Thickness (in)</label><input id="t" inputmode="decimal" value="4"></div></div>
+<div class="row"><div><label for="d">Column diameter (in)</label><input id="d" inputmode="decimal" value="12"></div>
+<div><label for="h">Column depth / height (ft)</label><input id="h" inputmode="decimal" value="4"></div></div>
+<div class="row"><div><label for="q">How many</label><input id="q" inputmode="numeric" value="1"></div>
+<div><label for="x">Extra for waste (%)</label><input id="x" inputmode="decimal" value="10"></div>
+<div><label for="p">Price per cubic yard ($, optional)</label><input id="p" inputmode="decimal" value=""></div></div><div class="result" id="out"></div></div>
+<script>bind(()=>{const sh=$('sh').value,q=Math.max(1,Math.round(num('q')||1));let one=NaN;
+if(sh==='s'){const L=num('l'),W=num('w'),T=num('t');if(L>0&&W>0&&T>0)one=L*W*T/12}
+else{const D=num('d'),H=num('h');if(D>0&&H>0)one=Math.PI*(D/24)**2*H}
+if(!isFinite(one)){$('out').innerHTML='<div>Enter all the measurements for the shape you picked.</div>';return}
+const v=one*q,x=Math.max(0,num('x')||0),vt=v*(1+x/100),yd=vt/27,p=num('p'),bag=y=>Math.ceil(vt/y-1e-9);
+$('out').innerHTML=`<div>Concrete needed${x?` (with ${fmt(x,2)}% extra)`:''}</div><div class="big">${fmt(yd,2)} cubic yards</div><table>
+<tr><td>Volume${q>1?` (${q} × ${fmt(one,2)} cu ft)`:''}</td><td>${fmt(v,2)} cu ft</td></tr>
+${x?`<tr><td>With ${fmt(x,2)}% extra</td><td>${fmt(vt,2)} cu ft</td></tr>`:''}
+<tr><td>Cubic yards</td><td>${fmt(yd,3)} cu yd</td></tr>
+<tr><td>Cubic meters</td><td>${fmt(vt*0.028316846592,3)} m³</td></tr>
+<tr><td>80 lb bags (about 0.60 cu ft each)</td><td>${bag(0.6)}</td></tr>
+<tr><td>60 lb bags (about 0.45 cu ft each)</td><td>${bag(0.45)}</td></tr>
+<tr><td>40 lb bags (about 0.30 cu ft each)</td><td>${bag(0.3)}</td></tr>
+${p>0?`<tr><td>Ready-mix cost at ${money(p)}/cu yd</td><td>${money(yd*p)}</td></tr>`:''}</table>`})</script>
+<article class="prose"><h2>How to calculate concrete</h2>
+<p>Concrete is ordered by volume. Ready-mix trucks deliver it by the <b>cubic yard</b> (27 cubic feet), and premix bags list how many cubic feet each bag makes. The steps are:</p>
+<ol><li>Work out the volume in cubic feet. Thickness is usually measured in inches, so divide it by 12 first.</li>
+<li>Add a little extra for uneven ground, spills and form bulges.</li>
+<li>Divide by 27 for cubic yards, or by the bag yield for the number of bags.</li></ol>
+<ul><li><b>Slab, footing or wall:</b> <code>cubic feet = length × width × (thickness in inches ÷ 12)</code></li>
+<li><b>Round column or post hole:</b> <code>cubic feet = π × (diameter in inches ÷ 24)² × depth in feet</code></li></ul>
+<h3>Worked example: a 10 × 12 ft patio slab</h3><p>A slab 10 ft long, 12 ft wide and 4 in thick holds 10 × 12 × 4 ÷ 12 = <b>40 cubic feet</b>. Dividing by 27 gives 1.48 cubic yards (1.133 m³).</p>
+<p>With 10% extra the order becomes 44 cubic feet, or <b>1.63 cubic yards</b>. If you mix it yourself, that is 44 ÷ 0.60 = 73.3, so <b>74 bags</b> of 80 lb premix, or 98 bags of 60 lb premix, or 147 bags of 40 lb premix. If a supplier quoted $150 per cubic yard, 1.63 yards would cost about $244.44 before any delivery or short-load fees.</p>
+<h3>Worked example: fence post holes</h3><p>A hole 12 in across and 4 ft deep holds π × 0.5² × 4 = 3.14 cubic feet. Four of them need 12.57 cubic feet; with 10% extra that is 13.82 cubic feet, or 24 bags of 80 lb premix. In practice a post takes up some of the hole, so this is a slightly generous estimate.</p>
+<h3>About bag yields</h3><p>The bag counts use typical label yields of about 0.60 cu ft for an 80 lb bag, 0.45 cu ft for a 60 lb bag and 0.30 cu ft for a 40 lb bag. Products differ, so check the yield printed on the bag you plan to buy and divide the cubic feet shown above by it if it is different.</p>
+<h3>Tips</h3><ul><li>Measure the thickness of the form, not the nominal lumber size, and check several spots if the ground is uneven.</li><li>An extra 5% to 10% is a common allowance; rough or sloped subgrades may need more.</li><li>Ready-mix suppliers often have minimum orders and charge extra for small loads, so bags can make sense for small jobs and a truck for large ones.</li><li>Thickness, base, reinforcement and curing requirements depend on the project and local building codes; follow your plans and local rules.</li></ul>
+<p>Need the area first? Use the <a href="../square-footage-calculator/">square footage calculator</a>, then multiply by the thickness here.</p></article>
+<h2>Frequently asked questions</h2><div class="faq"><details><summary>How many cubic yards are in a 10x10 slab 4 inches thick?</summary><p>10 × 10 × 4 ÷ 12 = 33.33 cubic feet, which is 1.23 cubic yards before any extra for waste.</p></details><details><summary>How many 80 lb bags of concrete make a cubic yard?</summary><p>A cubic yard is 27 cubic feet. At about 0.60 cu ft per bag that is 45 bags. Check the yield on your product's bag, as it can differ.</p></details><details><summary>How do I convert cubic feet to cubic yards?</summary><p>Divide by 27, because a cubic yard is 3 ft × 3 ft × 3 ft. 44 cubic feet is 1.63 cubic yards.</p></details><details><summary>How much extra concrete should I order?</summary><p>Many people add 5% to 10% to cover uneven ground and spills. Running short in the middle of a pour is harder to fix than having a little left over.</p></details></div>
+<h2>Related calculators</h2><div class="grid related"><a class="tile" href="https://tomococoa.github.io/calcbay/square-footage-calculator/"><b>Square Footage Calculator</b><small>Area of rooms and shapes in sq ft, sq yd and m², with cost.</small></a><a class="tile" href="https://tomococoa.github.io/calcbay/paint-calculator/"><b>Paint Calculator</b><small>Gallons of paint for a room's walls and ceiling.</small></a><a class="tile" href="https://tomococoa.github.io/calcbay/electricity-cost-calculator/"><b>Electricity Cost Calculator</b><small>What an appliance costs to run per day, month and year.</small></a><a class="tile" href="https://tomococoa.github.io/calcbay/sales-tax-calculator/"><b>Sales Tax Calculator</b><small>Add sales tax to a price, or find the pre-tax price from a total.</small></a></div>
+<p class="more"><a href="https://tomococoa.github.io/calcbay/#home">More home &amp; diy calculators</a> · <a href="https://tomococoa.github.io/calcbay/#tools">All calculators</a></p>
+<p class="note">Last updated 2026-12-18.</p></main>
+<footer><div class="wrap"><a href="https://tomococoa.github.io/calcbay/about/">About</a><a href="https://tomococoa.github.io/calcbay/privacy/">Privacy Policy</a><a href="https://tomococoa.github.io/calcbay/terms/">Terms</a><a href="https://tomococoa.github.io/calcbay/contact/">Contact</a>
+<p>&copy; 2026 CalcBay. Free online calculators. Results are estimates for informational purposes only and are not financial, medical or legal advice.</p></div></footer>
+</body></html>

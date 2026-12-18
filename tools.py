@@ -235,3 +235,5 @@ from tools_more6 import MORE6
 TOOLS += MORE6
 from tools_more7 import MORE7
 TOOLS += MORE7
+from tools_more8 import MORE8
+TOOLS += MORE8
