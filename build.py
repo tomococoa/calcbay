@@ -4,7 +4,7 @@ import json, os, shutil, datetime
 from tools import TOOLS, CATEGORIES
 from related import related_for
 
-BASE = "https://tomococoa.github.io/calcbay"
+BASE = "https://calcbaytools.com"
 SITE = "CalcBay"
 OUT = os.path.join(os.path.dirname(__file__), "docs")
 INDEXNOW_KEY = "2f0afba8c598d6b9f68ed65d33ecaab9"
@@ -117,7 +117,7 @@ STATIC = {
 <h2>How we build our calculators</h2><p>Every calculator uses standard, published formulas (for example the standard amortization formula for loans and the compound interest formula A = P(1 + r/n)<sup>nt</sup>). Each page explains the formula, its assumptions and a worked example. When rules change, for example the number of work hours used in salary conversions, we update the explanation.</p>
 <h2>Limitations</h2><p>Results are estimates for general information. They are not financial, tax, legal or medical advice. For decisions that matter, confirm figures with a qualified professional or the relevant institution.</p></div>"""),
     "privacy": ("Privacy Policy – CalcBay", "CalcBay privacy policy: what data is collected, cookies and advertising.",
-                """<h1>Privacy Policy</h1><div class="prose"><p>This policy explains how CalcBay (tomococoa.github.io/calcbay) handles information.</p>
+                """<h1>Privacy Policy</h1><div class="prose"><p>This policy explains how CalcBay (calcbaytools.com) handles information.</p>
 <h2>Calculator inputs</h2><p>All calculations run in your browser. The values you enter are not transmitted to or stored by us.</p>
 <h2>Hosting and logs</h2><p>This site is hosted on GitHub Pages. GitHub may collect technical information such as IP addresses in server logs for security and operation. See GitHub's privacy statement for details.</p>
 <h2>Advertising and cookies</h2><p>We may use third-party advertising, including Google AdSense, to keep the site free. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" rel="nofollow">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" rel="nofollow">www.aboutads.info</a>.</p>
@@ -153,6 +153,9 @@ def main():
     write("sitemap.xml", sm)
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    # Custom domain for GitHub Pages (rmtree above deletes docs/, so write it every build)
+    with open(os.path.join(OUT, "CNAME"), "w") as f:
+        f.write(BASE.split("://", 1)[1] + "\n")
     # Google Search Console ownership file (keep)
     with open(os.path.join(OUT, "google69ba3af76edd0354.html"), "w") as f:
         f.write("google-site-verification: google69ba3af76edd0354.html")

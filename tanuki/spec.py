@@ -13,7 +13,7 @@ WB = os.path.join(HERE, "..", "shorts", "data", "wb")
 sys.path.insert(0, HERE)
 from topics import TOPICS
 
-SITE = "https://tomococoa.github.io/calcbay/"
+SITE = "https://calcbaytools.com/"
 RENAME = {"Korea, Rep.": "South Korea", "Korea, Dem. People's Rep.": "North Korea", "Russian Federation": "Russia",
  "Iran, Islamic Rep.": "Iran", "Egypt, Arab Rep.": "Egypt", "Hong Kong SAR, China": "Hong Kong", "Macao SAR, China": "Macao",
  "Venezuela, RB": "Venezuela", "Yemen, Rep.": "Yemen", "Congo, Dem. Rep.": "DR Congo", "Congo, Rep.": "Congo",

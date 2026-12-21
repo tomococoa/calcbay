@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://tomococoa.github.io/calcbay/sitemap.xml
+Sitemap: https://calcbaytools.com/sitemap.xml

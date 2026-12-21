@@ -19,7 +19,7 @@ jobs:
         with: {fetch-depth: 0}
       - run: python3 .github/indexnow.py
         env:
-          SITE_BASE: https://tomococoa.github.io/calcbay
+          SITE_BASE: https://calcbaytools.com
           SITE_DIR: docs
           INDEXNOW_KEY: 2f0afba8c598d6b9f68ed65d33ecaab9
           MODE: ${{ github.event_name == 'workflow_dispatch' && 'all' || 'changed' }}

@@ -1,7 +1,7 @@
 # Run from repo root after `python3 build.py`: python3 tests/run.py
 import asyncio,os
 from playwright.async_api import async_playwright
-BASE="https://tomococoa.github.io/calcbay"
+BASE="https://calcbaytools.com"
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch();pg=await b.new_page()

@@ -1,7 +1,7 @@
 # CalcBay Data (YouTube Shorts) – operations
 
 Goal: faceless, voiceless vertical "Top 10" ranking Shorts from public data. Revenue: description links to CalcBay
-(https://tomococoa.github.io/calcbay/) first; YouTube Partner Program only after eligibility
+(https://calcbaytools.com/) first; YouTube Partner Program only after eligibility
 (from 2027-02-01 new channels need 1,000 subs + 8,000 watch hours/yr, or 1,000 subs + 20M Shorts views in 90 days).
 Owner only does sign-ups that need personal info. Do not ask the owner questions.
 

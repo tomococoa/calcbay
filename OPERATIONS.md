@@ -1,6 +1,6 @@
 # CalcBay operations (read this first in every automated run)
 
-Site: https://tomococoa.github.io/calcbay/ (GitHub Pages, branch `main`, folder `/docs`)
+Site: https://calcbaytools.com/ (GitHub Pages, branch `main`, folder `/docs`)
 Owner rule: Claude does everything. The owner only does sign-ups that need personal info. Do not ask the owner questions.
 Goal: English-language free calculators for US/global users, monetized with Google AdSense (not yet applied).
 
@@ -62,8 +62,9 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - (when the queue runs low, add new ideas here: long-tail US calculators people search for, avoid duplicates)
 
 ## AdSense
-- IMPORTANT (2026-12-08): github.io is on the Public Suffix List, so AdSense would review all of tomococoa.github.io (other Japanese sites share it, root page is empty). Plan: move CalcBay to its own .com domain (Cloudflare Registrar, about $11/yr) BEFORE applying. The owner said to do the domain later. When the 20-tools + indexed condition is met, the 【要対応】 report must say: first buy the CalcBay domain (Claude sends candidates and steps), then apply to AdSense.
-- Status: not applied. Apply when the site has ≥ 20 tools and is indexed (check WebSearch `site:tomococoa.github.io/calcbay`), around late December 2026.
+- DONE (2026-12-21): CalcBay moved to its own domain https://calcbaytools.com (bought at onamae.com, DNS at onamae.com; docs/CNAME). Old github.io URLs redirect. Next: AdSense application on calcbaytools.com.
+- (history) IMPORTANT (2026-12-08): github.io is on the Public Suffix List, so AdSense would review all of tomococoa.github.io (other Japanese sites share it, root page is empty). Plan: move CalcBay to its own .com domain (Cloudflare Registrar, about $11/yr) BEFORE applying. The owner said to do the domain later. When the 20-tools + indexed condition is met, the 【要対応】 report must say: first buy the CalcBay domain (Claude sends candidates and steps), then apply to AdSense.
+- Status: not applied. Apply when the site has ≥ 20 tools and is indexed (check WebSearch `site:calcbaytools.com`), around late December 2026.
 - The application needs the owner's name, address and bank details: Claude does NOT enter these. When ready, report 【要対応】 asking the owner to start the AdSense application together with Claude in the Claude desktop app.
 - After approval: add the AdSense script to `page()` in build.py and an `ads.txt` in docs/ (via build.py).
 
