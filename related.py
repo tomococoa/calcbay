@@ -10,7 +10,7 @@ RELATED = {
     "salary-to-hourly": ["hourly-to-salary", "raise-calculator", "overtime-pay-calculator", "time-card-calculator"],
     "hourly-to-salary": ["salary-to-hourly", "overtime-pay-calculator", "time-card-calculator", "raise-calculator"],
     "loan-payment-calculator": ["mortgage-calculator", "auto-loan-calculator", "credit-card-payoff-calculator", "compound-interest-calculator"],
-    "compound-interest-calculator": ["savings-goal-calculator", "retirement-savings-calculator", "inflation-calculator", "loan-payment-calculator"],
+    "compound-interest-calculator": ["savings-goal-calculator", "apy-calculator", "cd-calculator", "retirement-savings-calculator"],
     "percentage-calculator": ["discount-calculator", "sales-tax-calculator", "fraction-calculator", "ratio-calculator"],
     "tip-calculator": ["percentage-calculator", "sales-tax-calculator", "discount-calculator", "fuel-cost-calculator"],
     "age-calculator": ["days-between-dates", "date-calculator", "retirement-savings-calculator", "bmi-calculator"],
@@ -18,7 +18,7 @@ RELATED = {
     "mortgage-calculator": ["loan-payment-calculator", "auto-loan-calculator", "savings-goal-calculator", "credit-card-payoff-calculator"],
     "auto-loan-calculator": ["loan-payment-calculator", "sales-tax-calculator", "fuel-cost-calculator", "mortgage-calculator"],
     "credit-card-payoff-calculator": ["loan-payment-calculator", "savings-goal-calculator", "compound-interest-calculator", "percentage-calculator"],
-    "savings-goal-calculator": ["compound-interest-calculator", "retirement-savings-calculator", "inflation-calculator", "credit-card-payoff-calculator"],
+    "savings-goal-calculator": ["compound-interest-calculator", "cd-calculator", "retirement-savings-calculator", "inflation-calculator"],
     "discount-calculator": ["percentage-calculator", "sales-tax-calculator", "tip-calculator", "paint-calculator"],
     "sales-tax-calculator": ["discount-calculator", "percentage-calculator", "auto-loan-calculator", "square-footage-calculator"],
     "overtime-pay-calculator": ["time-card-calculator", "time-duration-calculator", "hourly-to-salary", "raise-calculator"],
@@ -39,6 +39,8 @@ RELATED = {
     "concrete-calculator": ["square-footage-calculator", "paint-calculator", "electricity-cost-calculator", "sales-tax-calculator"],
     "electricity-cost-calculator": ["fuel-cost-calculator", "concrete-calculator", "square-footage-calculator", "percentage-calculator"],
     "grade-calculator": ["gpa-calculator", "percentage-calculator", "fraction-calculator", "days-between-dates"],
+    "cd-calculator": ["apy-calculator", "compound-interest-calculator", "savings-goal-calculator", "inflation-calculator"],
+    "apy-calculator": ["cd-calculator", "compound-interest-calculator", "savings-goal-calculator", "loan-payment-calculator"],
 }
 
 COUNT = 4

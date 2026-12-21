@@ -46,7 +46,8 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - [x] concrete-calculator (cubic yards, bags)
 - [x] fuel-cost-calculator (trip cost, mpg)
 - [x] electricity-cost-calculator (watts × hours × rate)
-- [ ] cd-calculator, apy-calculator, simple-interest-calculator
+- [x] cd-calculator, apy-calculator
+- [ ] simple-interest-calculator
 - [ ] rent-vs-buy-calculator, debt-to-income-calculator
 - [ ] break-even-calculator (units/sales to break even, contribution margin)
 - [ ] markup-calculator (markup vs margin, price from cost)
@@ -70,6 +71,7 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - Gmail: only `(from:google.com subject:(AdSense OR "Search Console")) newer_than:4d` and GitHub Pages build failures `from:github.com calcbay newer_than:4d`. Never read other mail. Never send, delete or label mail. Do not read verification-code mails.
 
 ## Run log (newest first, 1–3 lines each)
+- 2026-12-21: Added cd-calculator (APY or rate + compounding, term in months; cites CFPB Reg DD App. A and FDIC $250k) and apy-calculator (rate→APY, APY→rate, APY from interest/days; Reg DD example reproduces 6.18%) in tools_more9.py. Now 34 tools. Gmail: no AdSense/Search Console or build-failure mail in last 4 days. `site:` search still shows no CalcBay pages.
 - 2026-12-18: Added concrete-calculator (slab/column, cu yd + 80/60/40 lb bags, typical label yields) and electricity-cost-calculator (W × h × rate, day/month/year) in tools_more8.py. Now 32 tools. Added 10 ideas to the queue. Gmail: no AdSense/Search Console or build-failure mail in last 4 days. `site:` search still shows no CalcBay pages.
 - 2026-12-16: Added square-footage-calculator (4 areas: rectangle/circle/triangle, ft/in/yd/m, waste %, cost) and paint-calculator (walls minus openings, coats, label coverage, ceiling, gallons + quarts) in tools_more7.py; new "home" category (Home & DIY). Now 30 tools. Gmail: no AdSense/Search Console or build-failure mail in last 4 days. `site:` search still shows no CalcBay pages.
 - 2026-12-14: Added time-duration-calculator (H:MM + decimal hours, overnight, punch rounding; cites 29 CFR 785.48 on eCFR) and ratio-calculator (solve A:B=C:D, simplify, shares) in tools_more6.py. Now 28 tools. Gmail: no AdSense/Search Console or build-failure mail in last 4 days. `site:` search still shows no CalcBay pages.
