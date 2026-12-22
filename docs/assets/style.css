@@ -25,4 +25,6 @@ h1{font-size:30px;line-height:1.25;margin:28px 0 8px}h2{font-size:22px;margin:34
 footer{margin-top:50px;border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var(--mut);font-size:14px}footer a{color:var(--mut);margin-right:14px}
 .related .tile{margin:0}
 .more{font-size:15px;margin:12px 0 0}
+.prose .tw{overflow-x:auto;margin:10px 0 16px}.prose table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+.prose th,.prose td{border:1px solid var(--line);padding:7px 10px;text-align:right;white-space:nowrap}.prose th{background:#eef1f6}.prose th:first-child,.prose td:first-child{text-align:left}
 .note{font-size:13px;color:var(--mut);margin-top:10px}

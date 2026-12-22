@@ -10,6 +10,8 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - IndexNow: every push to main that changes `docs/` runs `.github/workflows/indexnow.yml`, which tells Bing and other IndexNow engines about the changed pages. The key file `docs/<INDEXNOW_KEY>.txt` is written by build.py; keep INDEXNOW_KEY in build.py and the workflow the same.
 - Each tool needs: slug, name, cat (money / math / time / health / school / home — add to CATEGORIES if new), short, title (≤ 60 chars, main keyword first), desc (120–155 chars), h1, lead, form, js, content (350–600 words: formula, worked example with real numbers, assumptions, tips), faq (4 Q&A), related (3 existing slugs).
 - Related links: every tool page shows 4 related tools as tiles (name + short) and a link to its category on the home page. Curated lists live in `related.py` (RELATED); add the new tool there with 4 slugs (and add it to 1–2 existing tools' lists). A tool missing from RELATED still gets 4 links automatically (its own `related`, then same category, then others).
+- `extra_content.py`: longer explanations and tables for the first 20 tools, appended to `content` by build.py. All figures in it are computed in code; keep it that way.
+- `page_dates.json`: build.py keeps a hash and the real last-changed date of every page there ("Last updated" and sitemap lastmod). Always commit it together with `docs/`. Never set dates by hand.
 - JS helpers in assets/app.js: `$`, `num`, `money`, `fmt`, `bind`. Output goes in `#out`.
 - Commit: `git -c user.name=tomococoa -c user.email=tomococoa@users.noreply.github.com commit`; push: `git -c push.negotiate=true push origin main`.
 
@@ -66,7 +68,8 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - (history) IMPORTANT (2026-12-08): github.io is on the Public Suffix List, so AdSense would review all of tomococoa.github.io (other Japanese sites share it, root page is empty). Plan: move CalcBay to its own .com domain (Cloudflare Registrar, about $11/yr) BEFORE applying. The owner said to do the domain later. When the 20-tools + indexed condition is met, the 【要対応】 report must say: first buy the CalcBay domain (Claude sends candidates and steps), then apply to AdSense.
 - Status: not applied. Apply when the site has ≥ 20 tools and is indexed (check WebSearch `site:calcbaytools.com`), around late December 2026.
 - The application needs the owner's name, address and bank details: Claude does NOT enter these. When ready, report 【要対応】 asking the owner to start the AdSense application together with Claude in the Claude desktop app.
-- After approval: add the AdSense script to `page()` in build.py and an `ads.txt` in docs/ (via build.py).
+- When the owner sends the publisher ID ("pub-" + 16 digits): put it in `ADSENSE_PUB` in build.py and rebuild. That adds the AdSense script to every page except 404 and writes `docs/ads.txt`. The owner then presses Verify and Request review in AdSense. Never guess or reuse an ID.
+- EEA/UK/Switzerland: build.py sets Google consent mode to "denied" by default there. After approval the owner turns on Google's European regulations message (AdSense > Privacy & messaging); do not remove the default.
 
 ## Email (read only)
 - Gmail: only `(from:google.com subject:(AdSense OR "Search Console")) newer_than:4d` and GitHub Pages build failures `from:github.com calcbay newer_than:4d`. Never read other mail. Never send, delete or label mail. Do not read verification-code mails.
