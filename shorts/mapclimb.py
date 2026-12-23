@@ -37,8 +37,9 @@ MAP_CY, BOX_W, BOX_H = 830, 760, 700
 
 # ---------- automatic path + tiers for the topics in specs.py ----------
 # Countries most viewers can place on a map. The path climbs through ~12 of them and always ends on the real #1.
-KNOWN = ("USA GBR CAN AUS IND DEU FRA ITA ESP JPN KOR CHN BRA MEX RUS TUR ZAF NGA EGY SAU ARG IDN PHL PAK POL SWE NOR NLD GRC UKR "
-         "VNM THA IRL PRT CHE COL KEN MAR IRN NZL FIN CHL").split()
+# Russia and Ukraine are left out on purpose: the map data has to pick a side on Crimea.
+KNOWN = ("USA GBR CAN AUS IND DEU FRA ITA ESP JPN KOR CHN BRA MEX TUR ZAF NGA EGY SAU ARG IDN PHL PAK POL SWE NOR NLD GRC "
+     "VNM THA IRL PRT CHE COL KEN MAR IRN NZL FIN CHL").split()
 AUTO_TIERS = [(1.01, "VERY LOW", (255, 84, 84)), (0.80, "LOW", (255, 140, 66)), (0.55, "AVERAGE", (255, 206, 84)),
               (0.40, "HIGH", (170, 230, 110)), (0.15, "VERY HIGH", (90, 205, 255)), (0.03, "TOP OF THE WORLD", (255, 205, 60))]
 ASC_NAMES = {"VERY LOW": "VERY HIGH", "LOW": "HIGH", "AVERAGE": "AVERAGE", "HIGH": "LOW", "VERY HIGH": "VERY LOW", "TOP OF THE WORLD": "LOWEST ON EARTH"}

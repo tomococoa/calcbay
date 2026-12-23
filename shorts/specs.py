@@ -63,7 +63,7 @@ SPECS = [
       title="More Phones Than People", sub="mobile subscriptions per 100 people", link="discount-calculator",
       cta="Buying a new phone? Check the real discount"),
  dict(id="highest-tax-revenue", hook="WHO COLLECTS THE MOST TAX?", label="TAX", yt="Which Country Collects the Most Tax? 🧾 Find yours", ind="GC.TAX.TOTL.GD.ZS", order="desc", min_pop=1e6, fmt="pct",
-      title="Highest Tax Revenue Countries", sub="tax revenue as % of GDP", link="sales-tax-calculator",
+      title="Highest Tax Revenue Countries", sub="central government tax as % of GDP", link="sales-tax-calculator",
       cta="Free sales tax calculator"),
  dict(id="women-in-workforce", hook="WHERE DO MOST WOMEN WORK?", label="WOMEN WORKING", yt="Where Do the Most Women Work? 👩‍💼 Find your country", ind="SL.TLF.CACT.FE.ZS", order="desc", min_pop=1e6, fmt="pct",
       title="Where the Most Women Work", sub="female labor force participation, ages 15+", link="salary-to-hourly",
