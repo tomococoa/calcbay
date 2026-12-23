@@ -1,4 +1,4 @@
-"""CalcBay Data – vertical ranking Short renderer.
+"""CalcBay Data – Short renderer. Default output is the map format (mapclimb.py); specs with layout="bars" use the old list below.
 Usage: python3 shorts/make.py --all | <id> [<id> ...]   -> shorts/out/<id>.mp4 + shorts/out/<id>.json (title/description/tags)
 Data: shorts/data/wb/<indicator>.json (refreshed monthly by .github/workflows/shorts-fetch.yml).
 """
@@ -220,4 +220,7 @@ def make(spec):
 if __name__ == "__main__":
     ids = sys.argv[1:]
     for s in SPECS:
-        if "--all" in ids or s["id"] in ids: make(s)
+        if "--all" in ids or s["id"] in ids:
+            # Map format is the default since 2026-12-23: the bar list (layout="bars") kept only 7.5% of viewers past the first second.
+            if s.get("layout") == "bars": make(s)
+            else: subprocess.run([sys.executable, f"{HERE}/mapclimb.py", s["id"]], check=True)

@@ -1,7 +1,8 @@
 """CalcBay Data – "map climb" Short: countries from lowest to highest, one map per beat.
 Each beat: camera flies to the country, the country is filled with its flag, a tier word at the top,
 the value + rank at the bottom, a progress scale. Ends on #1 and asks where the viewer's country lands.
-Usage: python3 shorts/mapclimb.py <id>   -> shorts/out/<id>.mp4 + <id>.json
+Usage: python3 shorts/mapclimb.py <id>   -> shorts/out/<id>.mp4 + <id>.json   (one frame: --at 0,1.2,9 -> <id>-0.png ...)
+Ids: SPECS below (hand-made path and tiers) or any id in specs.py (path and tiers chosen automatically, both orders).
 Map: Natural Earth 1:50m (public domain). Flags: flag-icons by Panayiotis Lipiridis (MIT). Data: World Bank WDI (CC BY 4.0).
 """
 import json, math, os, subprocess, sys, wave, zlib
@@ -10,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from make import font, F_BLACK, F_BOLD, F_REG, W, H, FPS, short_name, SITE, ease
+from make import font, F_BLACK, F_BOLD, F_REG, W, H, FPS, short_name, SITE, ease, fmt, big
 import cairosvg
 
 GEO = f"{HERE}/data/geo/ne50_min.json"
@@ -34,6 +35,31 @@ OCEAN1, OCEAN2 = (10, 26, 52), (18, 48, 86)
 LAND, BORDER = (52, 70, 58), (30, 42, 36)
 MAP_CY, BOX_W, BOX_H = 830, 760, 700
 
+# ---------- automatic path + tiers for the topics in specs.py ----------
+# Countries most viewers can place on a map. The path climbs through ~12 of them and always ends on the real #1.
+KNOWN = ("USA GBR CAN AUS IND DEU FRA ITA ESP JPN KOR CHN BRA MEX RUS TUR ZAF NGA EGY SAU ARG IDN PHL PAK POL SWE NOR NLD GRC UKR "
+         "VNM THA IRL PRT CHE COL KEN MAR IRN NZL FIN CHL").split()
+AUTO_TIERS = [(1.01, "VERY LOW", (255, 84, 84)), (0.80, "LOW", (255, 140, 66)), (0.55, "AVERAGE", (255, 206, 84)),
+              (0.40, "HIGH", (170, 230, 110)), (0.15, "VERY HIGH", (90, 205, 255)), (0.03, "TOP OF THE WORLD", (255, 205, 60))]
+ASC_NAMES = {"VERY LOW": "VERY HIGH", "LOW": "HIGH", "AVERAGE": "AVERAGE", "HIGH": "LOW", "VERY HIGH": "VERY LOW", "TOP OF THE WORLD": "LOWEST ON EARTH"}
+
+def auto_spec(s, n=12):
+    """s = one dict of specs.py. Optional keys there: hook (<= 26 chars), label (<= 18 chars), yt (YouTube title)."""
+    d = json.load(open(f"{HERE}/data/wb/{s['ind']}.json")); mp = s.get("min_pop", 1e6)
+    pop = {r["iso3"]: r["value"] for r in json.load(open(f"{HERE}/data/wb/SP.POP.TOTL.json"))["rows"]}
+    maxy = max(r["year"] for r in d["rows"]); geo = {f["a3"] for f in json.load(open(GEO))["features"]}
+    rows = [r for r in d["rows"] if r["year"] >= maxy - 2 and pop.get(r["iso3"], 0) >= mp]
+    rows.sort(key=lambda r: r["value"], reverse=s["order"] == "desc"); order = [r["iso3"] for r in rows]
+    if order[0] not in geo: raise SystemExit(f"{s['id']}: #1 {order[0]} is not on the map, use another topic")
+    pool = [a for a in order[1:] if a in KNOWN and a in geo]                      # best to worst
+    pick = sorted({round(i * (len(pool) - 1) / (n - 2)) for i in range(n - 1)}); path = [pool[i] for i in pick]
+    if "USA" in pool and "USA" not in path:                                       # viewers look for the US
+        j = min(range(1, len(path) - 1), key=lambda k: abs(order.index(path[k]) - order.index("USA"))); path[j] = "USA"
+    path = [order[0]] + sorted(set(path), key=order.index)
+    return dict(ind=s["ind"], min_pop=mp, order=s["order"], path=path[::-1], fmt=s["fmt"], unit=s.get("unit", ""), auto=True,
+                label=s.get("label", ""), hook=s.get("hook", s["title"].upper() + "?"), hook2="Find your country", sub=s.get("sub", ""), base=s["title"],
+                title=s.get("yt", f"{s['title']} 🌍 Where does yours land?"), link=s["link"], cta=s["cta"])
+
 # ---------- data ----------
 def load(spec):
     d = json.load(open(f"{HERE}/data/wb/{spec['ind']}.json"))
@@ -41,7 +67,8 @@ def load(spec):
     pop = {r["iso3"]: r["value"] for r in json.load(open(f"{HERE}/data/wb/SP.POP.TOTL.json"))["rows"]}
     maxy = max(r["year"] for r in d["rows"])
     rows = [r for r in d["rows"] if r["year"] >= maxy - 2 and pop.get(r["iso3"], 0) >= spec["min_pop"]]
-    rows.sort(key=lambda r: -r["value"])
+    asc = spec.get("order") == "asc"
+    rows.sort(key=lambda r: r["value"] if asc else -r["value"])
     rank = {r["iso3"]: i + 1 for i, r in enumerate(rows)}
     byc = {r["iso3"]: r for r in rows}
     seq = []
@@ -50,7 +77,7 @@ def load(spec):
         seq.append(dict(a3=a3, iso2=cc[a3]["iso2"].lower(), name=short_name(r["country"]), value=r["value"],
                         rank=rank[a3], year=r["year"]))
     vals = [s["value"] for s in seq]
-    assert vals == sorted(vals), "path must climb"
+    assert vals == sorted(vals, reverse=asc), "path must climb towards #1"
     return dict(seq=seq, total=len(rows), years=sorted({s["year"] for s in seq}), name=d["name"])
 
 # ---------- geometry ----------
@@ -192,7 +219,15 @@ def fit_font(d, txt, path, size, maxw):
     while size > 30 and d.textlength(txt, font=font(path, size)) > maxw: size -= 4
     return font(path, size)
 
-def tier(spec, v):
+def value_text(spec, v): return fmt(v, spec["fmt"], spec["unit"]) if spec.get("auto") else f"{v:.{spec['dec']}f}"
+
+def tier(spec, v, share=None):
+    """share = rank / number of countries (automatic tiers); hand-made specs use the value thresholds."""
+    if spec.get("auto"):
+        t = AUTO_TIERS[0]
+        for x in AUTO_TIERS:
+            if share <= x[0]: t = x
+        return (t[0], ASC_NAMES[t[1]] if spec["order"] == "asc" else t[1], t[2])
     t = spec["tiers"][0]
     for th, name, col in spec["tiers"]:
         if v >= th: t = (th, name, col)
@@ -209,19 +244,20 @@ def _centroid(q):
 def starts(n):
     return [0.0] + [B0 + (k - 1) * BEAT for k in range(1, n)]
 
-def render(spec, D, out):
+def render(spec, D, out, at=None):
     feats = load_geo(); fby = {f["a3"]: f for f in feats}
     seq = D["seq"]; n = len(seq)
     cams = [cam_for(fby[s["a3"]]) for s in seq]
     t_beats = starts(n)            # beat i starts; country shown from frame 0
     dur = t_beats[-1] + BEAT + OUTRO
-    vmin, vmax = seq[0]["value"] - 2, seq[-1]["value"] + 0.6
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+    auto = spec.get("auto"); span = seq[-1]["value"] - seq[0]["value"]
+    vmin, vmax = (seq[0]["value"] - span * 0.05, seq[-1]["value"] + span * 0.01) if auto else (seq[0]["value"] - 2, seq[-1]["value"] + 0.6)
+    p = None if at else subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                           "-r", str(FPS), "-i", "-", "-i", out + ".wav", "-c:v", "libx264", "-preset", "medium",
                           "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest",
                           "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     yr = D["years"]; ytxt = str(yr[-1]) if len(yr) == 1 else f"{yr[0]}–{yr[-1]}"
-    for fi in range(int(dur * FPS)):
+    for fi in ([int(a * FPS) for a in at] if at else range(int(dur * FPS))):
         t = fi / FPS
         i = max(j for j in range(n) if t_beats[j] <= t); lt = t - t_beats[i]
         end = t_beats[-1] + BEAT; outro = t >= end; ot = t - end
@@ -240,11 +276,17 @@ def render(spec, D, out):
         d = ImageDraw.Draw(im, "RGBA")
         # top band
         d.rectangle((0, 0, W, 360), fill=(0, 0, 0, 70))
-        th, tname, tcol = tier(spec, s["value"])
+        th, tname, tcol = tier(spec, s["value"], s["rank"] / D["total"])
         if t < HOOK_T:
             k = min(1, t / 0.15)
-            text_c(d, 130, spec["hook"], fit_font(d, spec["hook"], F_BLACK, 92, 860), (255, 255, 255, int(255 * k)))
-            text_c(d, 250, spec["hook2"] + " 👇" if False else spec["hook2"], font(F_BOLD, 52), (255, 214, 90, int(255 * k)))
+            k = 1 if auto else k                       # readable in the very first frame (92% swiped away in second 1)
+            if auto:
+                w_ = spec["hook"].split(); cut = min(range(1, len(w_)), key=lambda c: abs(len(" ".join(w_[:c])) - len(" ".join(w_[c:]))))
+                two = [" ".join(w_[:cut]), " ".join(w_[cut:])]; f = min((fit_font(d, x, F_BLACK, 128, 900) for x in two), key=lambda f: f.size)
+                text_c(d, 50, two[0], f, (255, 255, 255, 255), stroke=8); text_c(d, 50 + int(f.size * 1.08), two[1], f, (255, 214, 90, 255), stroke=8)
+            else:
+                text_c(d, 130, spec["hook"], fit_font(d, spec["hook"], F_BLACK, 92, 860), (255, 255, 255, int(255 * k)))
+                text_c(d, 250, spec["hook2"], font(F_BOLD, 52), (255, 214, 90, int(255 * k)))
         elif not outro:
             kk = ease((lt - (FLY if i else 0)) / 0.22) if lt >= (FLY if i else 0) else 0
             if i == 0: kk = ease((t - HOOK_T) / 0.22)
@@ -257,37 +299,42 @@ def render(spec, D, out):
             a = int(255 * ka)
             d.rectangle((0, 1290, W, 1600), fill=(0, 0, 0, int(95 * ka)))
             text_c(d, 1308, s["name"].upper(), fit_font(d, s["name"].upper(), F_BLACK, 84, 860), (255, 255, 255, a))
-            val = f"{s['value']:.{spec['dec']}f}"
-            line = f"{spec['label']}: {val}"
+            val = value_text(spec, s["value"])
+            line = f"{spec['label']}: {val}" if spec["label"] else val
             text_c(d, 1410, line, fit_font(d, line, F_BLACK, 62, 860), tcol + (a,))
             text_c(d, 1490, f"#{s['rank']} of {D['total']} countries", font(F_BOLD, 40), (220, 228, 245, a), stroke=4)
         # progress scale (always)
         x0, x1, yb = 90, 830, 1570
         d.rounded_rectangle((x0, yb, x1, yb + 14), radius=7, fill=(255, 255, 255, 60))
-        for th_, _, col_ in spec["tiers"]:
+        for th_, _, col_ in spec.get("tiers", []):
             if vmin < th_ < vmax:
                 xx = x0 + (th_ - vmin) / (vmax - vmin) * (x1 - x0); d.line((xx, yb - 4, xx, yb + 18), fill=col_ + (180,), width=3)
         cur = s["value"] if (outro or i == 0 or lt >= FLY) else seq[i - 1]["value"] + (s["value"] - seq[i - 1]["value"]) * ease(lt / FLY)
         xx = x0 + (cur - vmin) / (vmax - vmin) * (x1 - x0)
-        d.rounded_rectangle((x0, yb, xx, yb + 14), radius=7, fill=tier(spec, cur)[2] + (230,))
+        d.rounded_rectangle((x0, yb, xx, yb + 14), radius=7, fill=tier(spec, cur, s["rank"] / D["total"])[2] + (230,))
         d.ellipse((xx - 15, yb - 8, xx + 15, yb + 22), fill=(255, 255, 255, 255), outline=(0, 0, 0, 160), width=3)
-        d.text((x0, yb + 26), f"{vmin + 2:.0f}", font=font(F_BOLD, 28), fill=(200, 210, 230, 200))
-        lw = d.textlength(f"{seq[-1]['value']:.0f}", font=font(F_BOLD, 28))
-        d.text((x1 - lw, yb + 26), f"{seq[-1]['value']:.0f}", font=font(F_BOLD, 28), fill=(200, 210, 230, 200))
+        lo, hi = (value_text(spec, seq[0]["value"]), value_text(spec, seq[-1]["value"])) if auto else (f"{vmin + 2:.0f}", f"{seq[-1]['value']:.0f}")
+        d.text((x0, yb + 26), lo, font=font(F_BOLD, 28), fill=(200, 210, 230, 200))
+        lw = d.textlength(hi, font=font(F_BOLD, 28))
+        d.text((x1 - lw, yb + 26), hi, font=font(F_BOLD, 28), fill=(200, 210, 230, 200))
         # small credits
         d.text((40, 372), f"CALCBAY DATA · World Bank WDI {ytxt} (CC BY 4.0)", font=font(F_REG, 26), fill=(220, 230, 250, 170))
+        if spec.get("sub"): d.text((40, 406), spec["sub"], font=font(F_BOLD, 30), fill=(235, 240, 255, 215))
         if outro:
             k = ease(ot / 0.4)
             d.rectangle((0, 0, W, H), fill=(0, 0, 0, int(80 * k)))
             text_c(d, 140, "#1 IN THE WORLD", font(F_BLACK, 96), (255, 205, 60, int(255 * k)), stroke=8)
             text_c(d, 1300, s["name"].upper(), fit_font(d, s["name"].upper(), F_BLACK, 96, 860), (255, 255, 255, int(255 * k)))
-            text_c(d, 1415, f"{s['value']:.{spec['dec']}f}{spec['unit']}", font(F_BLACK, 80), (255, 205, 60, int(255 * k)))
+            vt = value_text(spec, s["value"]) if auto else f"{s['value']:.{spec['dec']}f}{spec['unit']}"
+            text_c(d, 1415, vt, font(F_BLACK, 80), (255, 205, 60, int(255 * k)))
             if ot > 0.9:
                 k2 = ease((ot - 0.9) / 0.4)
-                text_c(d, 1505, "Where does YOUR country land?", fit_font(d, "Where does YOUR country land?", F_BLACK, 52, 860),
+                text_c(d, 1498, "Where does YOUR country land?", fit_font(d, "Where does YOUR country land?", F_BLACK, 48, 860),
                        (255, 255, 255, int(255 * k2)), stroke=5)
+        if at: im.save(out.replace(".mp4", f"-{fi / FPS:g}.png")); continue
         p.stdin.write(im.tobytes())
         if fi % 60 == 0: print(f"  frame {fi}/{int(dur*FPS)}", flush=True)
+    if at: return
     p.stdin.close(); p.wait()
     return t_beats, dur
 
@@ -327,6 +374,16 @@ def audio(path, t_beats, dur, seed):
 def meta(sid, spec, D):
     yr = D["years"]; ytxt = str(yr[-1]) if len(yr) == 1 else f"{yr[0]}–{yr[-1]}"
     seq = D["seq"]
+    if spec.get("auto"):
+        what = spec["base"] + (f" ({spec['sub']})" if spec["sub"] else "")
+        desc = [f"{what}: {len(seq)} well-known countries climbing to the #1 in the world (World Bank, {ytxt}). "
+                f"Ranks are out of {D['total']} countries. Where does yours land? Tell us in the comments.", ""]
+        desc += [f"#{s['rank']} {s['name']} – {value_text(spec, s['value'])}" for s in reversed(seq)]
+        desc += ["", f"🧮 {spec['cta']}: {SITE}{spec['link']}/", f"More free calculators: {SITE}", "",
+                 f"Data: World Bank, World Development Indicators – “{D['name']}”, CC BY 4.0 (data.worldbank.org). "
+                 + (f"Countries with fewer than {big(spec['min_pop'])} people are excluded. " if spec["min_pop"] else "") + "Latest available year per country; figures rounded.",
+                 "Map: Natural Earth (public domain). Flags: flag-icons by Panayiotis Lipiridis (MIT License).", "", "#countries #geography #data #ranking #shorts"]
+        return dict(id=sid, title=spec["title"][:100], description="\n".join(desc), tags=["countries", "geography", "data", "ranking", "world bank", "map"], link=spec["link"])
     lines = [f"#{s['rank']} {s['name']} – {s['value']:.{spec['dec']}f}{spec['unit']}" for s in reversed(seq)]
     desc = [f"{len(seq)} countries, from the shortest to the longest life expectancy (World Bank, {ytxt}). "
             f"Ranks are out of {D['total']} countries with 1M+ people. Where does yours land? Tell us in the comments.", ""] + lines + ["",
@@ -338,9 +395,16 @@ def meta(sid, spec, D):
     tags = ["life expectancy", "countries", "geography", "data", "ranking", "world bank", "map"]
     return dict(id=sid, title=spec["title"], description="\n".join(desc), tags=tags, link=spec["link"])
 
-def make(sid):
-    spec = SPECS[sid]; os.makedirs(f"{HERE}/out", exist_ok=True); D = load(spec)
+def make(sid, at=None):
+    if sid in SPECS: spec = SPECS[sid]
+    else:
+        from specs import SPECS as TOPICS
+        spec = auto_spec(next(t for t in TOPICS if t["id"] == sid))
+    os.makedirs(f"{HERE}/out", exist_ok=True); D = load(spec)
     out = f"{HERE}/out/{sid}.mp4"
+    miss = [s["iso2"] for s in D["seq"] if not os.path.exists(f"{FLAGS}/{s['iso2']}.svg")]
+    if miss: raise SystemExit(f"{sid}: flags missing: {miss}. Copy them from the npm package flag-icons (flags/4x3, MIT) into shorts/data/flags/")
+    if at: return render(spec, D, out, at)
     n = len(D["seq"]); t_beats = starts(n); dur = t_beats[-1] + BEAT + OUTRO
     audio(out + ".wav", t_beats, dur, seed=zlib.crc32(sid.encode()))
     render(spec, D, out); os.remove(out + ".wav")
@@ -351,4 +415,6 @@ OCEAN_ARR = ocean_base()
 LAND_ARR = land_texture()
 
 if __name__ == "__main__":
-    for sid in sys.argv[1:]: make(sid)
+    a = sys.argv[1:]; at = None
+    if "--at" in a: k = a.index("--at"); at = [float(v) for v in a[k + 1].split(",")]; a = a[:k]
+    for sid in a: make(sid, at)

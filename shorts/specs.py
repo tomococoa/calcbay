@@ -1,6 +1,8 @@
 # One dict = one Short. Add new ones at the end; render with: python3 shorts/make.py <id> (or --all)
 # order: "desc" = highest first, "asc" = lowest first. min_pop filters out micro-states (people).
 # fmt: usd, usd_big, pct, years, dec1, dec2, int, big, per1000
+# Optional for the map format (mapclimb.py, the default since 2026-12-23): hook = question at the top (<= 26 chars, capitals),
+#   label = word before the value (<= 14 chars), yt = YouTube title (a question, <= 70 chars). layout="bars" = old bar list.
 # link: CalcBay slug promoted in the description.
 SPECS = [
  dict(id="richest-gdp-per-capita", ind="NY.GDP.PCAP.CD", order="desc", min_pop=1e6, fmt="usd",
@@ -36,7 +38,7 @@ SPECS = [
  dict(id="military-share-of-gdp", ind="MS.MIL.XPND.GD.ZS", order="desc", min_pop=1e6, fmt="pct",
       title="Most Militarized Economies", sub="military spending as % of GDP", link="percentage-calculator",
       cta="Free percentage calculator"),
- dict(id="most-forested", ind="AG.LND.FRST.ZS", order="desc", min_pop=1e6, fmt="pct",
+ dict(id="most-forested", hook="WHO HAS THE MOST FOREST?", label="FOREST", yt="Which Country Is Almost ALL Forest? 🌲 Find yours", ind="AG.LND.FRST.ZS", order="desc", min_pop=1e6, fmt="pct",
       title="Most Forested Countries", sub="forest as % of land area", link="percentage-calculator",
       cta="Free percentage calculator"),
  dict(id="most-renewable-energy", ind="EG.FEC.RNEW.ZS", order="desc", min_pop=1e6, fmt="pct",
@@ -60,10 +62,10 @@ SPECS = [
  dict(id="most-phones-per-person", ind="IT.CEL.SETS.P2", order="desc", min_pop=1e6, fmt="int", unit=" per 100",
       title="More Phones Than People", sub="mobile subscriptions per 100 people", link="discount-calculator",
       cta="Buying a new phone? Check the real discount"),
- dict(id="highest-tax-revenue", ind="GC.TAX.TOTL.GD.ZS", order="desc", min_pop=1e6, fmt="pct",
+ dict(id="highest-tax-revenue", hook="WHO COLLECTS THE MOST TAX?", label="TAX", yt="Which Country Collects the Most Tax? 🧾 Find yours", ind="GC.TAX.TOTL.GD.ZS", order="desc", min_pop=1e6, fmt="pct",
       title="Highest Tax Revenue Countries", sub="tax revenue as % of GDP", link="sales-tax-calculator",
       cta="Free sales tax calculator"),
- dict(id="women-in-workforce", ind="SL.TLF.CACT.FE.ZS", order="desc", min_pop=1e6, fmt="pct",
+ dict(id="women-in-workforce", hook="WHERE DO MOST WOMEN WORK?", label="WOMEN WORKING", yt="Where Do the Most Women Work? 👩‍💼 Find your country", ind="SL.TLF.CACT.FE.ZS", order="desc", min_pop=1e6, fmt="pct",
       title="Where the Most Women Work", sub="female labor force participation, ages 15+", link="salary-to-hourly",
       cta="Convert any salary to hourly pay"),
  dict(id="largest-countries-by-area", ind="AG.LND.TOTL.K2", order="desc", fmt="big", unit=" km²",
@@ -75,13 +77,13 @@ SPECS = [
  dict(id="most-doctors", ind="SH.MED.PHYS.ZS", order="desc", min_pop=1e6, fmt="dec1", unit=" per 1k",
       title="Countries With the Most Doctors", sub="physicians per 1,000 people", link="age-calculator",
       cta="Free age calculator"),
- dict(id="most-electricity-use", ind="EG.USE.ELEC.KH.PC", order="desc", min_pop=1e6, fmt="int", unit=" kWh",
+ dict(id="most-electricity-use", hook="WHO USES THE MOST POWER?", label="PER PERSON", yt="Who Uses the Most Electricity per Person? ⚡ Find your country", ind="EG.USE.ELEC.KH.PC", order="desc", min_pop=1e6, fmt="int", unit=" kWh",
       title="Highest Electricity Use per Person", sub="kWh per person per year", link="percentage-calculator",
       cta="Free percentage calculator"),
  dict(id="highest-loan-rates", ind="FR.INR.LEND", order="desc", min_pop=1e6, fmt="pct",
       title="Highest Interest Rates on Loans", sub="bank lending rate", link="loan-payment-calculator",
       cta="What would your loan payment be? Check free"),
- dict(id="biggest-savers", ind="NY.GNS.ICTR.ZS", order="desc", min_pop=1e6, fmt="pct",
+ dict(id="biggest-savers", hook="WHO SAVES THE MOST?", label="SAVINGS", yt="Which Country Saves the Most Money? 💰 Find yours", ind="NY.GNS.ICTR.ZS", order="desc", min_pop=1e6, fmt="pct",
       title="Countries That Save the Most", sub="gross savings as % of GDP", link="savings-goal-calculator",
       cta="How much should you save each month?"),
  dict(id="highest-youth-unemployment", ind="SL.UEM.1524.ZS", order="desc", min_pop=1e6, fmt="pct",

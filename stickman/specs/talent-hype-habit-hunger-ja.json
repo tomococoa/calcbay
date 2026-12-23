@@ -1,0 +1,91 @@
+{
+ "id": "talent-hype-habit-hunger-ja",
+ "exercise": "pullup",
+ "hook": "365日後、残ってるのは誰?",
+ "days": [
+  1,
+  30,
+  100,
+  365
+ ],
+ "chars": [
+  {
+   "name": "才能",
+   "color": "#3FD0FF",
+   "totals": [
+    12,
+    310,
+    null,
+    null
+   ],
+   "notes": [
+    "余裕でしょ",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "ノリ",
+   "color": "#FF4FD8",
+   "totals": [
+    9,
+    null,
+    null,
+    null
+   ],
+   "notes": [
+    "いくぞー!!",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "習慣",
+   "color": "#7CFF6B",
+   "totals": [
+    3,
+    1180,
+    4600,
+    17250
+   ],
+   "notes": [
+    "今日は3回だけ",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "執念",
+   "color": "#FFC23D",
+   "totals": [
+    1,
+    1620,
+    7900,
+    31400
+   ],
+   "notes": [
+    "1回が限界…",
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "end": "あなたはどれ?",
+ "title": "才能・ノリ・習慣・執念 365日後に残るのは誰? 🔥",
+ "description": "1日目から365日目までの合計回数。あなたはどれ? コメントで教えて",
+ "tags": [
+  "筋トレ",
+  "習慣化",
+  "継続は力なり",
+  "モチベーション",
+  "懸垂"
+ ],
+ "day_label": "{}日目",
+ "later_label": "日後",
+ "unit": "回",
+ "lang": "ja"
+}

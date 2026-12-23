@@ -21,7 +21,7 @@ FONT_CANDIDATES = [os.path.join(HERE, "fonts", "InterDisplay-Black.otf"),
                    "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf",
                    "C:/Windows/Fonts/ariblk.ttf", "C:/Windows/Fonts/arialbd.ttf",
                    "/System/Library/Fonts/Supplemental/Arial Black.ttf", "DejaVuSans-Bold.ttf"]
-JP_FONT_CANDIDATES = ["/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf", "C:/Windows/Fonts/meiryob.ttc",
+JP_FONT_CANDIDATES = ["/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf", "C:/Windows/Fonts/meiryob.ttc",
                       "C:/Windows/Fonts/YuGothB.ttc", "/System/Library/Fonts/ヒラギノ角ゴシック W8.ttc"]
 _fc = {}
 
@@ -297,7 +297,7 @@ class Renderer:
         k = ease(lt / T_INTRO_TITLE) if not end else 1
         text_c(d, (W / 2, 270), day_txt, fit_font(day_txt, int(150 * (1.3 - 0.3 * k)), W - 80), (240, 240, 244))
         d.line([(W / 2 - 70, 365), (W / 2 + 70, 365)], fill=(120, 120, 130), width=4)
-        unit = " ".join(sp.get("unit", UNIT_DEFAULT[sp["exercise"]]))
+        unit = sp["unit"] if is_jp(sp.get("unit", "")) else " ".join(sp.get("unit", UNIT_DEFAULT[sp["exercise"]]))
         for i, (shown, pose, quit, kq) in enumerate(states):
             c = sp["chars"][i]; col = hexrgb(c["color"]); cx = self.cxs[i]
             on = reveal[i] and not (quit or kq >= 0.5)

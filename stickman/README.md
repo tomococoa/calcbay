@@ -40,10 +40,14 @@ python3 stickman/render.py stickman/specs/<id>.json /tmp/check.png --at 12     #
 - 色はかぶらないように。よく使う色: シアン #3FD0FF、ピンク #FF4FD8、緑 #7CFF6B、金 #FFC23D、赤 #FF5A5A、紫 #B48CFF。
 - 回数は作り話(実データではない)。説明欄にも next.py が「Reps are a story, not real data.」を自動で入れる。
 
+## 日本語版
+- `specs/<id>-ja.json`(`"lang": "ja"`、`day_label` "{}日目"、`later_label` "日後"、`unit` "回")を作り、`ready/<id>-ja.mp4` に書き出す。必要なフォントは fonts-noto-cjk。
+- `queue.txt` には英語の id だけを書く。日本語版を出すかどうかは `tanuki/settings.json` を見て next.py が決める。
+
 ## 予約(ランキングと1日おき、2026-12-27 から)
 - 予約順は `stickman/queue.txt`(上から)。新しい spec を作ったら下に足し、mp4 を `ready/` に書き出してコミットする。
 - `python3 stickman/next.py youtube 5`(または `tiktok`)で、次の空き日ごとに「棒人間かランキングか」と、棒人間の日は
-  アップするファイル・YouTube のタイトルと説明・TikTok のキャプションが出る。ランキングの日は今までどおり tanuki/spec.py で作る。
+  アップするファイル・YouTube のタイトルと説明・TikTok のキャプションが出る。ランキングの日は3択クイズの完成品が出る(tanuki/OPERATIONS.md の「いまの型」)。
 
 ## 伸ばすためのルール
 - 1秒目から全員が動いていて、横並びの差が一目で分かること(暗い文字だけの画面から始めない)。

@@ -1,0 +1,91 @@
+{
+ "id": "monday-jan1-mood-now-ja",
+ "exercise": "squat",
+ "hook": "いつ始めた人が勝つ?",
+ "days": [
+  1,
+  30,
+  100,
+  365
+ ],
+ "chars": [
+  {
+   "name": "月曜から",
+   "color": "#FF5A5A",
+   "totals": [
+    0,
+    null,
+    null,
+    null
+   ],
+   "notes": [
+    "月曜からやる",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "元日から",
+   "color": "#B48CFF",
+   "totals": [
+    30,
+    640,
+    null,
+    null
+   ],
+   "notes": [
+    "今年こそ!!",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "気分次第",
+   "color": "#3FD0FF",
+   "totals": [
+    15,
+    410,
+    1350,
+    2900
+   ],
+   "notes": [
+    "気が向いた",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "今すぐ",
+   "color": "#FFC23D",
+   "totals": [
+    6,
+    1450,
+    6200,
+    24800
+   ],
+   "notes": [
+    "とりあえず1回",
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "end": "あなたはどれ?",
+ "title": "月曜から・元日から・気分次第・今すぐ 365日後に勝つのは? 🏋️",
+ "description": "1日目から365日目までの合計回数。あなたはどれ? コメントで教えて",
+ "tags": [
+  "筋トレ",
+  "習慣化",
+  "新年の抱負",
+  "スクワット",
+  "モチベーション"
+ ],
+ "day_label": "{}日目",
+ "later_label": "日後",
+ "unit": "回",
+ "lang": "ja"
+}
