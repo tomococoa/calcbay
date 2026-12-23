@@ -67,3 +67,61 @@ def related_for(tool, tools):
     for t in tools:
         add(t["slug"])
     return [by_slug[s] for s in picks]
+
+
+# Next-step cards right under the result: what the reader can work out next, by target tool.
+# A tool that is missing here shows its short description instead.
+NEXT_TEXT = {
+    "salary-to-hourly": "See what a salary pays per hour",
+    "hourly-to-salary": "Turn an hourly wage into yearly pay",
+    "raise-calculator": "See what a raise adds to each check",
+    "overtime-pay-calculator": "Add overtime to the week",
+    "time-card-calculator": "Total the hours on a time card",
+    "time-duration-calculator": "Count the hours between two times",
+    "loan-payment-calculator": "Work out any loan payment",
+    "mortgage-calculator": "Price out a monthly house payment",
+    "auto-loan-calculator": "Price out a car payment",
+    "credit-card-payoff-calculator": "Plan a way out of card debt",
+    "compound-interest-calculator": "See how savings grow over time",
+    "simple-interest-calculator": "Check a simple interest charge",
+    "savings-goal-calculator": "Find the monthly amount to save",
+    "retirement-savings-calculator": "Project a 401(k) balance",
+    "inflation-calculator": "Adjust an amount for inflation",
+    "cd-calculator": "See what a CD would pay",
+    "apy-calculator": "Compare rates by APY",
+    "rent-vs-buy-calculator": "Compare renting with buying",
+    "percentage-calculator": "Work out any percentage",
+    "discount-calculator": "Find a sale price",
+    "sales-tax-calculator": "Add or remove sales tax",
+    "tip-calculator": "Split a bill with tip",
+    "fraction-calculator": "Add or multiply fractions",
+    "ratio-calculator": "Scale a ratio up or down",
+    "age-calculator": "Work out an exact age",
+    "days-between-dates": "Count the days between dates",
+    "date-calculator": "Find a date days or weeks away",
+    "bmi-calculator": "Check an adult BMI",
+    "calorie-calculator": "Estimate daily energy use",
+    "gpa-calculator": "Work out a semester GPA",
+    "grade-calculator": "Find the final exam score needed",
+    "square-footage-calculator": "Measure the area first",
+    "paint-calculator": "Estimate gallons of paint",
+    "concrete-calculator": "Estimate bags of concrete",
+    "electricity-cost-calculator": "See what a device costs to run",
+    "fuel-cost-calculator": "Estimate gas for a trip",
+}
+
+
+def next_for(tool, tools):
+    """The 3 tools on the next-step cards (the first 3 of related_for)."""
+    return related_for(tool, tools)[:3]
+
+
+def more_for(tool, tools):
+    """4 other tools for the bottom of the page: the rest of the curated list, then the same category, then others."""
+    shown = {tool["slug"], *(t["slug"] for t in next_for(tool, tools))}
+    pool = related_for(tool, tools)[3:] + [t for t in tools if t["cat"] == tool["cat"]] + tools
+    out = []
+    for t in pool:
+        if t["slug"] not in shown and t not in out:
+            out.append(t)
+    return out[:4]

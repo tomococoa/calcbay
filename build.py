@@ -2,8 +2,12 @@
 """CalcBay static site generator. Run: python3 build.py  -> writes ./docs"""
 import json, os, re, shutil, datetime, hashlib
 from tools import TOOLS, CATEGORIES
-from related import related_for
+from related import related_for, next_for, more_for, NEXT_TEXT
 from extra_content import EXTRA
+from theme import CSS, JS, CHARTS, HOME_JS
+from theme_art import ICONS, ART, sprite, icon_id, art_for
+from viz import VIZ
+from offers import offers_for, offer_card, ad_slot
 
 BASE = "https://calcbaytools.com"
 SITE = "CalcBay"
@@ -39,46 +43,69 @@ def content(t):
 def tool_date(t):
     return updated(t["slug"], t["title"], t["desc"], t["h1"], t["lead"], t["form"], t["js"], content(t), json.dumps(t["faq"]))
 
-CSS = """
-:root{--bg:#f7f8fa;--card:#fff;--ink:#1d2433;--mut:#5b6577;--line:#e3e7ee;--acc:#1f6feb;--acc2:#e8f0fe;--ok:#0f7b4f}
-*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-a{color:var(--acc)}header.top{background:#fff;border-bottom:1px solid var(--line)}
-.wrap{max-width:880px;margin:0 auto;padding:0 18px}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-.logo{font-weight:800;font-size:20px;text-decoration:none;color:var(--ink)}.logo span{color:var(--acc)}
-nav a{margin-left:16px;text-decoration:none;color:var(--mut);font-size:15px}
-h1{font-size:30px;line-height:1.25;margin:28px 0 8px}h2{font-size:22px;margin:34px 0 10px}h3{font-size:18px;margin:22px 0 6px}
-.lead{color:var(--mut);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
-.calc label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
-.calc input,.calc select{width:100%;padding:11px 12px;font-size:17px;border:1px solid var(--line);border-radius:9px;background:#fff}
-.calc input:focus,.calc select:focus{outline:2px solid var(--acc2);border-color:var(--acc)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.row{grid-template-columns:1fr}h1{font-size:25px}}
-.result{margin-top:18px;background:var(--acc2);border-radius:11px;padding:16px 18px}
-.result .big{font-size:30px;font-weight:800;color:var(--acc)}
-.result table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
-.result td{padding:5px 0;border-bottom:1px solid rgba(31,111,235,.12)}.result td:last-child{text-align:right;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.tile{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
-.tile:hover{border-color:var(--acc)}.tile b{display:block;margin-bottom:4px}.tile small{color:var(--mut)}
-.prose p,.prose li{color:#2b3345}.prose code{background:#eef1f6;padding:2px 6px;border-radius:5px}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}.faq summary{font-weight:600;cursor:pointer}
-.crumb{font-size:14px;color:var(--mut);margin-top:18px}.crumb a{color:var(--mut)}
-footer{margin-top:50px;border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var(--mut);font-size:14px}footer a{color:var(--mut);margin-right:14px}
-.related .tile{margin:0}
-.more{font-size:15px;margin:12px 0 0}
-.prose .tw{overflow-x:auto;margin:10px 0 16px}.prose table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
-.prose th,.prose td{border:1px solid var(--line);padding:7px 10px;text-align:right;white-space:nowrap}.prose th{background:#eef1f6}.prose th:first-child,.prose td:first-child{text-align:left}
-.note{font-size:13px;color:var(--mut);margin-top:10px}
-"""
+ROOT = os.path.dirname(os.path.abspath(__file__))
+# Changes whenever the design files change, so browsers never mix an old style sheet with a new page.
+VERSION = hashlib.sha256("".join([CSS, JS, CHARTS, HOME_JS, repr(ICONS), repr(ART)]).encode()).hexdigest()[:8]
+NAV = [("money", "Money"), ("home", "Home & DIY"), ("math", "Math"), ("time", "Dates"), ("school", "School"), ("health", "Health")]
+SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>'
+LOGO = '<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#07364a"/><circle cx="17" cy="14" r="6.5" fill="#ffc145"/><path fill="#00918f" d="M0 20c5-3.5 9-3.5 14 0s9 3.5 14 0c2-1.4 4-2.2 6-2.400V25a9 9 0 0 1-9 9H9a9 9 0 0 1-9-9z"/><path stroke="#fff" stroke-width="2.4" stroke-linecap="round" d="M11 28h12"/></svg>'
+FAVICON = "data:image/svg+xml," + LOGO.replace("<svg ", "<svg xmlns='http://www.w3.org/2000/svg' ").replace('"', "'").replace("#", "%23").replace("<", "%3C").replace(">", "%3E")
 
-JS = """
-window.$=id=>document.getElementById(id);
-window.num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isFinite(v)?v:NaN};
-window.money=v=>isFinite(v)?v.toLocaleString('en-US',{style:'currency',currency:'USD'}):'—';
-window.fmt=(v,d=2)=>isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d}):'—';
-window.bind=(fn)=>{document.querySelectorAll('.calc input,.calc select').forEach(e=>{e.addEventListener('input',fn);e.addEventListener('change',fn)});fn()};
-"""
+
+def icon(name):
+    return f'<svg class="ic" aria-hidden="true"><use href="{BASE}/assets/icons.svg?v={VERSION}#{name}"></use></svg>'
+
+
+def find_box(id_, text):
+    return (f'<div class="find">{SEARCH_ICON}<form role="search" onsubmit="return false"><label class="sr" for="{id_}">Search calculators</label>'
+            f'<input id="{id_}" type="search" placeholder="{text}" autocomplete="off" spellcheck="false"></form></div>')
+
+
+def app_js():
+    """Search words also cover the page title, so "gas" or "401k" finds the right tool."""
+    rows = [[t["slug"], t["name"], t["short"], t["cat"], icon_id(t), re.sub(r"[^a-z0-9 ]", "", (t["title"] + " " + t["desc"] + " " + t["slug"].replace("-", " ")).lower())] for t in TOOLS]
+    return JS.replace("__TOOLS__", json.dumps(rows, ensure_ascii=False, separators=(",", ":"))).replace("__BASE__", BASE).replace("__V__", VERSION)
+
+
+UNITS = {"ft": "ft", "in": "in", "miles": "miles", "mpg": "mpg", "minutes": "min", "watts": "watts", "months": "months", "years": "years"}
+
+
+def dress_form(form):
+    """Put the unit in the field ($ in front, % or ft behind). The label keeps the full wording for screen readers."""
+    def fix(m):
+        label, unit, tag, attrs = m[2], m[3], m[1], m[4]
+        head = re.split(r"[ ,]", unit)[0]
+        rest = unit[len(head):].strip(" ,")
+        if unit.startswith("$") or unit.startswith("%"):
+            cls, mark = ("pre", '<i class="a" aria-hidden="true">$</i>') if head == "$" else ("suf", '<i class="z" aria-hidden="true">%</i>')
+            shown = f'{label}<span class="sr"> {head}</span>' + (f" ({rest})" if rest else "")
+        elif unit in UNITS:
+            cls, mark = ("suf w" if len(UNITS[unit]) > 3 else "suf"), f'<i class="z" aria-hidden="true">{UNITS[unit]}</i>'
+            shown = f'{label}<span class="sr"> ({unit})</span>'
+        else:
+            return m[0]
+        return f'<label for="{tag}">{shown}</label><span class="f {cls}">{mark}<input id="{tag}" {attrs}></span>'
+    return re.sub(r'<label for="(\w+)">([^<(]+?) \(([^()]*)\)</label><input id="\1" ([^>]*)>', fix, form)
+
+
+def with_ids(html):
+    """Give every h2/h3 an id and return (html, [(id, text, level)]) for the table of contents."""
+    seen, heads = set(), []
+
+    def fix(m):
+        text = re.sub(r"<[^>]+>", "", m[2]).strip()
+        base = re.sub(r"[^a-z0-9]+", "-", re.sub(r"&\w+;", "", text.lower())).strip("-") or "part"
+        i, n = base, 2
+        while i in seen:
+            i, n = f"{base}-{n}", n + 1
+        seen.add(i)
+        heads.append((i, text, m[1]))
+        return f'<h{m[1]} id="{i}">{m[2]}</h{m[1]}>'
+    return re.sub(r"<h([23])>(.*?)</h\1>", fix, html, flags=re.S), heads
+
+
+def wrap_tables(html):
+    return re.sub(r'(?<!<div class="tw">)(<table>.*?</table>)', r'<div class="tw">\1</div>', html, flags=re.S)
 
 
 def head_scripts(ads):
@@ -92,77 +119,166 @@ def head_scripts(ads):
     return out
 
 
-def page(title, desc, path, body, jsonld=None, ads=True):
+def tile(t):
+    return f'<a class="tile" data-c="{t["cat"]}" href="{BASE}/{t["slug"]}/">{icon(icon_id(t))}<span><b>{t["name"]}</b><small>{t["short"]}</small></span></a>'
+
+
+def footer():
+    def group(key):
+        items = [t for t in TOOLS if t["cat"] == key]
+        links = "".join(f'<li><a href="{BASE}/{t["slug"]}/">{short_name(t)}</a></li>' for t in items[:12])
+        if len(items) > 12:
+            links += f'<li><a href="{BASE}/#{key}">All {len(items)} money calculators</a></li>'
+        return f'<div{" class=wide" if len(items) > 8 else ""}><b>{esc(CATEGORIES[key])}</b><ul>{links}</ul></div>'
+    cols = "".join(group(k) for k in ("money", "math", "time", "home"))
+    cols += "".join(group(k) for k in CATEGORIES if k not in ("money", "math", "time", "home"))
+    return f"""<footer class="foot"><div class="wrap"><div class="cols">{cols}</div>
+<div class="legal"><a href="{BASE}/about/">About</a><a href="{BASE}/about/#how-the-site-is-paid-for">How the site is paid for</a><a href="{BASE}/privacy/">Privacy Policy</a><a href="{BASE}/terms/">Terms</a><a href="{BASE}/contact/">Contact</a>
+<p>&copy; {datetime.date.today().year} {SITE}. Free online calculators. Results are estimates for informational purposes only and are not financial, medical or legal advice.</p></div></div></footer>"""
+
+
+def esc(x):
+    return x.replace("&", "&amp;")
+
+
+def short_name(t):
+    return t["name"].replace(" Calculator", "")
+
+
+def page(title, desc, path, body, jsonld=None, ads=True, scripts="", head=""):
     canon = f"{BASE}/{path}"
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j)}</script>' for j in (jsonld or []))
+    nav = "".join(f'<a href="{BASE}/#{k}">{esc(n)}</a>' for k, n in NAV)
+    menu = "".join(f'<a data-c="{k}" href="{BASE}/#{k}">{icon("cat-" + k)}{esc(CATEGORIES[k])}</a>' for k, n in NAV)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">{head_scripts(ads)}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
-<link rel="canonical" href="{canon}"><link rel="stylesheet" href="{BASE}/assets/style.css">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6feb'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>">
-{ld}<script src="{BASE}/assets/app.js"></script></head><body>
-<header class="top"><div class="wrap"><a class="logo" href="{BASE}/">Calc<span>Bay</span></a>
-<nav><a href="{BASE}/#tools">All tools</a><a href="{BASE}/about/">About</a></nav></div></header>
-<main class="wrap">{body}</main>
-<footer><div class="wrap"><a href="{BASE}/about/">About</a><a href="{BASE}/privacy/">Privacy Policy</a><a href="{BASE}/terms/">Terms</a><a href="{BASE}/contact/">Contact</a>
-<p>&copy; {datetime.date.today().year} {SITE}. Free online calculators. Results are estimates for informational purposes only and are not financial, medical or legal advice.</p></div></footer>
+<link rel="canonical" href="{canon}"><link rel="preload" href="{BASE}/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{BASE}/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{BASE}/assets/style.css?v={VERSION}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:site_name" content="{SITE}"><meta name="theme-color" content="#07364a">
+<link rel="icon" href="{FAVICON}">
+{ld}<script src="{BASE}/assets/app.js?v={VERSION}"></script>{head}</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="logo" href="{BASE}/">{LOGO}<span>Calc<span>Bay</span></span></a>
+<nav class="nav" aria-label="Categories">{nav}</nav>
+<button class="ib fbtn" type="button" aria-label="Search calculators">{SEARCH_ICON}</button>{find_box("find-top", "Find a calculator")}
+<details class="menu"><summary class="ib" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Categories menu">{menu}</nav></details></div></header>
+<main id="main">{body}</main>
+{footer()}{scripts}
 </body></html>"""
 
 
 def write(path, html):
-    full = os.path.join(OUT, path, "index.html") if not path.endswith((".xml", ".txt", ".css", ".js")) else os.path.join(OUT, path)
+    full = os.path.join(OUT, path, "index.html") if not path.endswith((".xml", ".txt", ".css", ".js", ".svg")) else os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(html)
 
 
 def tool_page(t):
+    text, heads = with_ids(wrap_tables(content(t)))
+    toc = "".join(f'<li><a href="#{i}">{x}</a></li>' for i, x, _ in heads) + '<li><a href="#faq">Common questions</a></li>'
     faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t["faq"])
-    rel = related_for(t, TOOLS)
-    rel_html = "".join(f'<a class="tile" href="{BASE}/{x["slug"]}/"><b>{x["name"]}</b><small>{x["short"]}</small></a>' for x in rel)
-    body = f"""<div class="crumb"><a href="{BASE}/">Home</a> › {CATEGORIES[t['cat']]}</div>
-<h1>{t['h1']}</h1><p class="lead">{t['lead']}</p>
-<div class="card calc">{t['form']}<div class="result" id="out"></div></div>
-<script>{t['js']}</script>
-<article class="prose">{content(t)}</article>
-<h2>Frequently asked questions</h2><div class="faq">{faq_html}</div>
-<h2>Related calculators</h2><div class="grid related">{rel_html}</div>
-<p class="more"><a href="{BASE}/#{t['cat']}">More {CATEGORIES[t['cat']].lower().replace('&', '&amp;')} calculators</a> · <a href="{BASE}/#tools">All calculators</a></p>
-<p class="note">Last updated {tool_date(t)}.</p>"""
+    steps = "".join(f'<a data-c="{x["cat"]}" data-next="{x["slug"]}" href="{BASE}/{x["slug"]}/">{icon(icon_id(x))}<span><b>{NEXT_TEXT.get(x["slug"], x["short"].rstrip("."))}</b><small>{x["name"]}</small></span></a>' for x in next_for(t, TOOLS))
+    offer = "".join(offer_card(o, BASE, VERSION) for o in offers_for(t["slug"]))
+    more = "".join(tile(x) for x in more_for(t, TOOLS))
+    side_ad = ad_slot("side", ADSENSE_PUB)
+    cat = esc(CATEGORIES[t["cat"]])
+    chart = f"<script>viz(()=>{VIZ[t['slug']]})</script>" if t["slug"] in VIZ else ""
+    body = f"""<div class="band" data-c="{t['cat']}"><div class="wrap"><div class="crumb"><a href="{BASE}/">Home</a> › <a href="{BASE}/#{t['cat']}">{cat}</a></div>
+<h1>{t['h1']}</h1><p class="lead">{t['lead']}</p><span class="big-ic">{icon(icon_id(t))}</span></div></div>
+<div class="wrap"><div class="calcbox"><div class="calc"><h2>Your numbers</h2><form autocomplete="off" onsubmit="return false">{dress_form(t['form'])}</form>
+<div class="acts"><button type="button" class="reset">Reset</button><button type="button" class="copy">Copy result</button><button type="button" class="print">Print</button></div></div>
+<div class="out"><div class="result" id="out"></div><div class="viz" id="viz"></div></div></div>
+<button class="mini" type="button" aria-label="Go to the result"></button><div class="sr" id="say" role="status"></div>
+<script>{t['js']}</script>{chart}
+<section class="next" aria-labelledby="next-steps">{offer}<h2 id="next-steps">What to work out next</h2><div class="steps">{steps}</div></section>{ad_slot("below_steps", ADSENSE_PUB)}
+<div class="body"><div><article class="prose">{text}</article>{ad_slot("article", ADSENSE_PUB)}
+<section class="faq"><h2 id="faq">Frequently asked questions</h2>{faq_html}</section>
+<p class="note">Last updated {tool_date(t)}. Results are estimates.</p></div>
+<aside class="side"><details class="toc" open><summary>On this page</summary><ul>{toc}</ul></details>{side_ad}</aside></div>
+<section class="rel"><h2>More calculators</h2><div class="grid">{more}</div>
+<p class="more"><a href="{BASE}/#{t['cat']}">All {cat.lower()} calculators</a></p></section></div>"""
     ld = [
         {"@context": "https://schema.org", "@type": "WebApplication", "name": t["name"], "url": f"{BASE}/{t['slug']}/",
          "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE}/"},
+            {"@type": "ListItem", "position": 2, "name": t["name"], "item": f"{BASE}/{t['slug']}/"}]},
     ]
-    return page(t["title"], t["desc"], f"{t['slug']}/", body, ld)
+    return page(t["title"], t["desc"], f"{t['slug']}/", body, ld, head=f'<script src="{BASE}/assets/charts.js?v={VERSION}"></script>')
+
+
+# Sub-headings inside the big money section. A money tool that is not listed lands in the last group.
+MONEY_GROUPS = [
+    ("Pay and work", ["salary-to-hourly", "hourly-to-salary", "overtime-pay-calculator", "raise-calculator"]),
+    ("Loans and home buying", ["mortgage-calculator", "rent-vs-buy-calculator", "auto-loan-calculator", "loan-payment-calculator", "credit-card-payoff-calculator"]),
+    ("Saving and retirement", ["savings-goal-calculator", "compound-interest-calculator", "retirement-savings-calculator", "cd-calculator", "apy-calculator", "simple-interest-calculator"]),
+    ("Everyday spending and prices", []),
+]
+# Picture cards on the home page: (slug, heading, one line)
+FEATURED = [
+    ("mortgage-calculator", "What would the house cost each month?", "Principal, interest, property tax, insurance and PMI in one payment."),
+    ("compound-interest-calculator", "What could my savings grow into?", "Add monthly deposits and see how much of the balance is interest."),
+    ("salary-to-hourly", "What does my salary pay per hour?", "Hourly, daily, weekly and per paycheck, for your own schedule."),
+    ("auto-loan-calculator", "Can I afford the car payment?", "Includes the down payment, trade-in and sales tax."),
+    ("credit-card-payoff-calculator", "When will the card be paid off?", "Compare your current payment with a debt-free date."),
+    ("paint-calculator", "How much paint do I need?", "Gallons for the walls and ceiling, minus doors and windows."),
+]
 
 
 def home():
+    by = {t["slug"]: t for t in TOOLS}
+    count = {k: sum(t["cat"] == k for t in TOOLS) for k in CATEGORIES}
+    cats = "".join(f'<a data-c="{k}" href="#{k}">{icon("cat-" + k)}<span>{esc(CATEGORIES[k])}</span><small>{count[k]} calculators</small></a>' for k, _ in NAV if count.get(k))
+    feat = "".join(f'<a href="{BASE}/{s}/"><img src="{BASE}/assets/art/{art_for(by[s])}.svg?v={VERSION}" alt="" width="320" height="180" loading="lazy"><div><h3>{h}</h3><p>{p}</p><span>{by[s]["name"]}</span></div></a>' for s, h, p in FEATURED if s in by)
     sections = ""
-    for key, label in CATEGORIES.items():
-        tiles = "".join(f'<a class="tile" href="{BASE}/{t["slug"]}/"><b>{t["name"]}</b><small>{t["short"]}</small></a>' for t in TOOLS if t["cat"] == key)
-        if tiles:
-            sections += f"<h2 id=\"{key}\">{label}</h2><div class=\"grid\">{tiles}</div>"
-    body = f"""<h1>Free online calculators that just work</h1>
-<p class="lead">Fast, private, no sign-up. Every calculation runs in your browser, nothing is sent to a server. Clear formulas and worked examples on every page.</p>
-<div id="tools">{sections}</div>
+    for key in [k for k, _ in NAV] + [k for k in CATEGORIES if k not in dict(NAV)]:
+        tools = [t for t in TOOLS if t["cat"] == key]
+        if not tools:
+            continue
+        if key == "money":
+            listed = {x for _, g in MONEY_GROUPS for x in g}
+            grids = ""
+            for name, slugs in MONEY_GROUPS:
+                group = [by[x] for x in slugs if x in by] or [t for t in tools if t["slug"] not in listed]
+                grids += f'<h4>{name}</h4><div class="grid">{"".join(map(tile, group))}</div>'
+        else:
+            grids = f'<div class="grid">{"".join(map(tile, tools))}</div>'
+        sections += f'<section class="cat" id="{key}" data-c="{key}"><h3>{icon("cat-" + key)}{esc(CATEGORIES[key])}</h3>{grids}</section>'
+    body = f"""<div class="hero"><div class="wrap"><div><h1>Free calculators for pay, loans and everyday math</h1>
+<p class="lead">Type your numbers and the answer updates right away, with the formula and a worked example underneath. No sign-up.</p>
+{find_box("find-home", "Try: mortgage, tip, dates")}
+<p class="try">Start with<a href="{BASE}/mortgage-calculator/">Mortgage</a><a href="{BASE}/salary-to-hourly/">Salary to hourly</a><a href="{BASE}/percentage-calculator/">Percentage</a></p></div>
+<div class="demo"><div class="tabs" role="tablist" aria-label="Quick calculators"><button type="button" role="tab" aria-selected="true" data-k="loan">Loan</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-k="save">Savings</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-k="pay">Pay</button></div>
+<div class="k" id="dm-k">Monthly payment</div><div class="v" id="dm-v" aria-live="polite">$500.95</div><div id="dm-bar"></div><div id="dm-in"></div>
+<a class="btn sun" href="{BASE}/loan-payment-calculator/">Open the full loan calculator</a></div></div>
+<svg class="shore" viewBox="0 0 1440 74" preserveAspectRatio="none" aria-hidden="true"><path fill="#0b4d66" d="M0 30c180-34 360-34 540 0s360 34 540 0 270-28 360-14v58H0z"/><path fill="#f4f8f9" d="M0 52c200-26 380-26 580 0s380 22 560-4c120-16 220-12 300 0v26H0z"/></svg></div>
+<div class="wrap"><nav class="cats" aria-label="Browse by topic">{cats}</nav>
+<section class="sec"><h2>Start with your question</h2><div class="feat">{feat}</div></section>
+<section class="sec" id="tools"><h2>All {len(TOOLS)} calculators</h2>{sections}</section></div>
 {HOME_TEXT}"""
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": f"{BASE}/"}]
-    return page(f"{SITE} – Free Online Calculators (Salary, Loan, Interest, Dates)", "Free, fast online calculators: salary to hourly, loan payment, compound interest, percentage, tip, age and date calculators. No sign-up, works on any device.", "", body, ld)
+    return page(f"{SITE} – Free Online Calculators (Salary, Loan, Interest, Dates)", "Free, fast online calculators: salary to hourly, loan payment, compound interest, percentage, tip, age and date calculators. No sign-up, works on any device.", "", body, ld,
+                scripts=f'<script src="{BASE}/assets/home.js?v={VERSION}"></script>')
 
 
-HOME_TEXT = f"""<div class="prose"><h2>How to use CalcBay</h2>
+HOME_TEXT = f"""<section class="guide"><div class="wrap sec"><h2>Which calculator do I need?</h2><div class="cols">
+<div data-c="money"><h3>Comparing job offers or pay</h3><p>Start with <a href="{BASE}/salary-to-hourly/">salary to hourly</a>, then add extra hours with <a href="{BASE}/overtime-pay-calculator/">overtime pay</a>.</p></div>
+<div data-c="time"><h3>Borrowing money</h3><p>Use the <a href="{BASE}/mortgage-calculator/">mortgage</a> or <a href="{BASE}/auto-loan-calculator/">auto loan</a> calculator for a home or car, and <a href="{BASE}/loan-payment-calculator/">loan payment</a> for other fixed-rate loans.</p></div>
+<div data-c="health"><h3>Getting out of card debt</h3><p><a href="{BASE}/credit-card-payoff-calculator/">Credit card payoff</a> shows how long a payment will take and what it costs in interest.</p></div>
+<div data-c="home"><h3>Saving</h3><p><a href="{BASE}/savings-goal-calculator/">Savings goal</a> starts from a target amount, and <a href="{BASE}/compound-interest-calculator/">compound interest</a> starts from what you can deposit.</p></div>
+<div data-c="math"><h3>Planning around dates</h3><p><a href="{BASE}/days-between-dates/">Days between dates</a> measures a gap, and <a href="{BASE}/date-calculator/">add or subtract days</a> finds a deadline.</p></div>
+<div data-c="school"><h3>Home projects</h3><p>Measure the room with <a href="{BASE}/square-footage-calculator/">square footage</a> before you estimate <a href="{BASE}/paint-calculator/">paint</a> or <a href="{BASE}/concrete-calculator/">concrete</a>.</p></div>
+</div></div></section>
+<div class="wrap"><section class="sec how"><div><h2>How to use CalcBay</h2>
 <p>Pick a calculator, type your own numbers and read the answer: it updates as you type, so there is no button to press. Each calculator opens with sample values, so you can see what a finished calculation looks like before you change anything.</p>
-<p>Below every calculator you will find the formula in plain words, an example worked through step by step, the assumptions behind the result and answers to common questions. If you only want the number, stop at the top. If you want to check it or explain it to someone else, keep reading.</p>
-<h2>Which calculator do I need?</h2>
-<ul><li><b>Comparing job offers or pay:</b> start with <a href="{BASE}/salary-to-hourly/">salary to hourly</a>, then add extra hours with <a href="{BASE}/overtime-pay-calculator/">overtime pay</a>.</li>
-<li><b>Borrowing money:</b> use the <a href="{BASE}/mortgage-calculator/">mortgage</a> or <a href="{BASE}/auto-loan-calculator/">auto loan</a> calculator for a home or car, and <a href="{BASE}/loan-payment-calculator/">loan payment</a> for other fixed-rate loans.</li>
-<li><b>Getting out of card debt:</b> <a href="{BASE}/credit-card-payoff-calculator/">credit card payoff</a> shows how long a payment will take and what it costs in interest.</li>
-<li><b>Saving:</b> <a href="{BASE}/savings-goal-calculator/">savings goal</a> starts from a target amount, and <a href="{BASE}/compound-interest-calculator/">compound interest</a> starts from what you can deposit.</li>
-<li><b>Planning around dates:</b> <a href="{BASE}/days-between-dates/">days between dates</a> measures a gap, and <a href="{BASE}/date-calculator/">add or subtract days</a> finds a deadline.</li>
-<li><b>Home projects:</b> measure the room with <a href="{BASE}/square-footage-calculator/">square footage</a> before you estimate <a href="{BASE}/paint-calculator/">paint</a> or <a href="{BASE}/concrete-calculator/">concrete</a>.</li></ul></div>"""
+<p>Below every calculator you will find the formula in plain words, an example worked through step by step, the assumptions behind the result and answers to common questions. If you only want the number, stop at the top. If you want to check it or explain it to someone else, keep reading.</p></div>
+<ul class="proof"><li data-c="math">{icon("cat-math")}<span><b>The formula is on the page</b>Every calculator shows how the number was worked out, with an example you can follow.</span></li>
+<li data-c="money">{icon("credit-card-payoff-calculator")}<span><b>Your numbers stay with you</b>The math runs in your browser. What you type is not sent to us.</span></li>
+<li data-c="time">{icon("loan-payment-calculator")}<span><b>Official sources where rules apply</b>Pages that rely on a rule or data set link to the agency behind it, such as the IRS, BLS or CDC.</span></li></ul></section></div>"""
 
 STATIC = {
     "about": ("About CalcBay", "About CalcBay, a collection of free, fast online calculators.",
@@ -170,7 +286,7 @@ STATIC = {
 <p>All calculations run locally in your browser. We do not ask you to sign up, and the numbers you type are not sent to or stored on our servers.</p>
 <h2>How we build our calculators</h2><p>Every calculator uses standard, published formulas (for example the standard amortization formula for loans and the compound interest formula A = P(1 + r/n)<sup>nt</sup>). Each page explains the formula, its assumptions and a worked example. When rules change, for example the number of work hours used in salary conversions, we update the explanation.</p>
 <p>The figures in our examples and tables are computed with the same formulas the calculators use. Where a page relies on an official rule or data set, such as federal overtime rules, IRS contribution limits or the Consumer Price Index, it links to the agency that publishes it. The date at the bottom of each calculator page shows when that page last changed.</p>
-<h2>How the site is paid for</h2><p>CalcBay is free to use. We plan to cover its costs with advertising. Advertisers have no say in how the calculators work or what the explanations say. Our <a href="https://calcbaytools.com/privacy/">privacy policy</a> explains how advertising and analytics use cookies.</p>
+<h2>How the site is paid for</h2><p>CalcBay is free to use. We plan to cover its costs with advertising and with affiliate links, which can earn us a commission when a reader buys through them at no extra cost. Ads and affiliate offers are always labeled, sit apart from the results, and never change a calculation. Advertisers and partners have no say in how the calculators work or what the explanations say. Our <a href="https://calcbaytools.com/privacy/">privacy policy</a> explains how advertising and analytics use cookies.</p>
 <h2>Corrections</h2><p>If a result looks wrong, please tell us through the <a href="https://calcbaytools.com/contact/">contact page</a>, with the calculator's name and the numbers you entered if they are not private.</p>
 <h2>Limitations</h2><p>Results are estimates for general information. They are not financial, tax, legal or medical advice. For decisions that matter, confirm figures with a qualified professional or the relevant institution.</p></div>"""),
     "privacy": ("Privacy Policy – CalcBay", "CalcBay privacy policy: what data is collected, cookies and advertising.",
@@ -202,7 +318,13 @@ def main():
     if os.path.isdir("shorts/upload"):
         shutil.copytree("shorts/upload", os.path.join(OUT, "v"))
     write("assets/style.css", CSS.strip())
-    write("assets/app.js", JS.strip())
+    write("assets/app.js", app_js().strip())
+    write("assets/charts.js", CHARTS.strip())
+    write("assets/home.js", HOME_JS.strip())
+    write("assets/icons.svg", sprite(TOOLS, CATEGORIES))
+    for name, svg in ART.items():
+        write(f"assets/art/{name}.svg", svg)
+    shutil.copytree(os.path.join(ROOT, "static", "fonts"), os.path.join(OUT, "assets", "fonts"))
     write("", home())
     old = dict(DATES)
     urls = [(f"{BASE}/", updated("home", re.sub(r"<head>.*?</head>", "", home(), flags=re.S)))]
@@ -211,7 +333,7 @@ def main():
         urls.append((f"{BASE}/{t['slug']}/", tool_date(t)))
     for slug, (title, desc, body) in STATIC.items():
         date = updated(slug, title, desc, body)
-        write(f"{slug}/", page(title, desc, f"{slug}/", body.replace("{DATE}", date)))
+        write(f"{slug}/", page(title, desc, f"{slug}/", f'<div class="wrap plain">{with_ids(body.replace("{DATE}", date))[0]}</div>'))
         urls.append((f"{BASE}/{slug}/", date))
     for gone in set(old) - {"home", *STATIC, *(t["slug"] for t in TOOLS)}:
         DATES.pop(gone, None)
@@ -235,7 +357,7 @@ def main():
     with open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w") as f:
         f.write(INDEXNOW_KEY)
     with open(os.path.join(OUT, "404.html"), "w") as f:
-        f.write(page("Page not found – CalcBay", "Page not found.", "404.html", f'<h1>Page not found</h1><p><a href="{BASE}/">Go to all calculators</a></p>', ads=False))
+        f.write(page("Page not found – CalcBay", "Page not found.", "404.html", f'<div class="wrap plain"><h1>Page not found</h1><p>That address does not match a CalcBay page. Search above, or <a href="{BASE}/">see all calculators</a>.</p></div>', ads=False))
     print(f"built {len(urls)} pages")
 
 

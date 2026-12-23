@@ -13,6 +13,19 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - `extra_content.py`: longer explanations and tables for the first 20 tools, appended to `content` by build.py. All figures in it are computed in code; keep it that way.
 - `page_dates.json`: build.py keeps a hash and the real last-changed date of every page there ("Last updated" and sitemap lastmod). Always commit it together with `docs/`. Never set dates by hand.
 - JS helpers in assets/app.js: `$`, `num`, `money`, `fmt`, `bind`. Output goes in `#out`.
+
+## Design (rebuilt 2026-12-24; keep it when adding tools)
+- `theme.py` = all CSS and shared JS (search, reset/copy/print, unit switch, phone answer bar, charts, home page quick calculator). `theme_art.py` = icons and illustrations, all drawn for this site. `viz.py` = chart under each result. `offers.py` = partner cards and ad slots. `static/fonts/` = self-hosted fonts (OFL). Do not add a second stylesheet or inline styles; change `theme.py`.
+- A new tool works without extra steps: it gets its category icon, 3 next-step cards and 4 more tools automatically. For the full look also add: an icon in `theme_art.py`, a one-line action in `related.NEXT_TEXT`, a home section in `MONEY_GROUPS` (build.py, money tools only; missing ones are still listed), and a chart in `viz.py` if the result has parts, a trend or a comparison. Charts read the result table, so they never do their own rates or rules.
+- Result markup expected in `#out`: a label `<div>`, a `<div class="big">` answer, then a table of label/value rows.
+- Field labels: write units in the label as `Home price ($)`, `APR (%)`, `Term (months)`; the build moves them into the field. Mark unit-system fields `(US)` / `(metric)` and use `<select id="u">` with `us` / `m`.
+- Never use these ids for a tool field: `find-top`, `find-home`, `out`, `viz`, `say`, `main`, `faq`, `next-steps`.
+- Check pages at 375 px wide: no sideways scrolling. Wide tables are wrapped by the build.
+
+## Earning places (offers.py)
+- Partner cards sit directly under the result. Add a dict to `OFFERS` (id, partner, url, tools, art, title, text, button). Only use links the owner has been issued by a programme they joined. Nothing is shown while the list is empty.
+- The build adds the "Sponsored" tag, the disclosure line, `rel="sponsored nofollow noopener"` and the `affiliate_click` event. Never remove them. Only claims stated on the partner's own site; no "best", no fake urgency, no buttons that look like part of the calculator.
+- Ad slots appear only when `ADSENSE_PUB` and the slot id are both set. Never add an empty ad box, never place ads next to inputs or buttons, never add arrows or text asking for clicks.
 - Commit: `git -c user.name=tomococoa -c user.email=tomococoa@users.noreply.github.com commit`; push: `git -c push.negotiate=true push origin main`.
 
 ## Quality rules (AdSense approval depends on these)
@@ -76,6 +89,7 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - Gmail: only `(from:google.com subject:(AdSense OR "Search Console")) newer_than:4d` and GitHub Pages build failures `from:github.com calcbay newer_than:4d`. Never read other mail. Never send, delete or label mail. Do not read verification-code mails.
 
 ## Run log (newest first, 1–3 lines each)
+- 2026-12-24: Site-wide redesign on the owner's request (home page, tool pages, charts, next steps, partner card slot). Calculations, URLs, titles, analytics and structured data unchanged; all 36 tools compared old vs new. No tools added, no partner links yet. See "Design" and "Earning places".
 - 2026-12-23: Added simple-interest-calculator (solve I/P/r/t, years/months/days, 365/360 basis) and rent-vs-buy-calculator (equal-spending net worth comparison, break-even year; taxes/PMI excluded) in tools_more10.py. Now 36 tools. Live on calcbaytools.com.
   Gmail: only the calcbaytools.com Search Console verification mail (12/22), no build failures. `site:calcbaytools.com` still shows no CalcBay pages.
 - 2026-12-21: Added cd-calculator (APY or rate + compounding, term in months; cites CFPB Reg DD App. A and FDIC $250k) and apy-calculator (rate→APY, APY→rate, APY from interest/days; Reg DD example reproduces 6.18%) in tools_more9.py. Now 34 tools. Gmail: no AdSense/Search Console or build-failure mail in last 4 days. `site:` search still shows no CalcBay pages.

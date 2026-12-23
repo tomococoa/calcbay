@@ -1,3 +1,10 @@
+"""Look and shared behaviour of CalcBay: CSS (assets/style.css) and JS (assets/app.js, assets/charts.js).
+
+Colours: --bay (deep blue-green) for the hero, result panel and footer; --acc for links and buttons; --sun for the
+one highlight per screen. Chart colours S1..S5 were checked for colour-blind separation; keep their order.
+"""
+
+CSS = """
 @font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
 :root{--bg:#f4f8f9;--card:#fff;--ink:#0d2b3a;--mut:#4d6572;--line:#d7e3e7;--bay:#07364a;--bay2:#0b4d66;--acc:#00707a;--acc2:#e0f1f2;--sun:#ffc145;--sun2:#fff3d6;
@@ -122,3 +129,112 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--c1);cursor:
 .foot .cols{grid-template-columns:1fr 1fr}.offer{grid-template-columns:1fr}.offer img{height:130px;min-height:0;object-position:50% 60%}.offer>div{padding:14px 18px}}
 @media(max-width:339px){.row{grid-template-columns:1fr}.row>div>label+.row{grid-template-columns:1fr 1fr}}
 @media print{.top,.foot,.next,.side,.rel,.acts,.mini,.ad,.faq{display:none!important}.calcbox{margin-top:0;box-shadow:none}.result>div:first-child,.result>.big{background:#fff;color:#000}.body{display:block}}
+"""
+
+JS = """
+window.$=id=>document.getElementById(id);
+window.num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isFinite(v)?v:NaN};
+window.money=v=>isFinite(v)?v.toLocaleString('en-US',{style:'currency',currency:'USD'}):'—';
+window.fmt=(v,d=2)=>isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d}):'—';
+(()=>{const after=[];
+// A chart or extra must never stop the calculator itself, so errors in these are swallowed.
+const extras=()=>after.forEach(f=>{try{f()}catch(e){}});
+window.afterCalc=f=>{after.push(f);try{f()}catch(e){}};
+window.bind=fn=>{const run=()=>{fn();extras()};document.querySelectorAll('.calc input,.calc select').forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});window.recalc=run;run()};
+const T=__TOOLS__,B='__BASE__',q=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const ic=id=>`<svg class="ic" aria-hidden="true"><use href="${B}/assets/icons.svg?v=__V__#${id}"></use></svg>`;
+const track=(n,p)=>{if(window.gtag)gtag('event',n,p)};
+function search(box){const inp=q('input',box),ul=document.createElement('ul');ul.className='hits';ul.id=inp.id+'-hits';ul.setAttribute('role','listbox');ul.hidden=true;box.append(ul);
+inp.setAttribute('role','combobox');inp.setAttribute('aria-autocomplete','list');inp.setAttribute('aria-controls',ul.id);inp.setAttribute('aria-expanded','false');let at=-1,hits=[];
+const mark=()=>{qa('li',ul).forEach((l,i)=>l.setAttribute('aria-selected',i===at));at>=0?inp.setAttribute('aria-activedescendant',ul.id+at):inp.removeAttribute('aria-activedescendant')};
+const show=on=>{ul.hidden=!on;inp.setAttribute('aria-expanded',on)};
+const run=()=>{const w=inp.value.toLowerCase().trim().split(/\\s+/).filter(Boolean);at=-1;if(!w.length){show(false);return}
+hits=T.map(t=>{const n=t[1].toLowerCase(),a=(n+' '+t[2]+' '+t[5]).toLowerCase();if(!w.every(x=>a.includes(x)))return null;return[t,w.reduce((s,x)=>s+(n.startsWith(x)?4:n.includes(' '+x)?3:n.includes(x)?2:1),0)]}).filter(Boolean).sort((a,b)=>b[1]-a[1]).slice(0,7).map(x=>x[0]);
+ul.innerHTML=hits.length?hits.map((t,i)=>`<li role="option" id="${ul.id+i}" data-c="${t[3]}"><a tabindex="-1" href="${B}/${t[0]}/"><span style="font-size:34px;color:var(--k)">${ic(t[4])}</span><span>${t[1]}<small>${t[2]}</small></span></a></li>`).join(''):'<li class="none">No calculator matches that yet. Try a shorter word, such as "loan" or "date".</li>';show(true);mark()};
+inp.addEventListener('input',run);inp.addEventListener('focus',()=>inp.value&&run());
+inp.addEventListener('keydown',e=>{if(e.key==='Escape')show(false);else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&hits.length&&!ul.hidden){e.preventDefault();at=(at+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;mark()}});
+q('form',box)?.addEventListener('submit',e=>{e.preventDefault();if(inp.value.trim()&&hits.length)location.href=B+'/'+hits[Math.max(0,at)][0]+'/'});
+document.addEventListener('click',e=>{if(!box.contains(e.target))show(false)})}
+const group=e=>{const v=e.value.replace(/,/g,'').trim();if(/^\\d{4,}(\\.\\d+)?$/.test(v)){const[a,b]=v.split('.');e.value=a.replace(/\\B(?=(\\d{3})+$)/g,',')+(b!==undefined?'.'+b:'')}};
+document.addEventListener('DOMContentLoaded',()=>{qa('.find').forEach(search);
+q('.fbtn')?.addEventListener('click',()=>{const h=q('.top');h.classList.toggle('s');if(h.classList.contains('s'))q('.top .find input').focus()});
+const menu=q('.menu');if(menu)document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('nav a'))menu.open=false});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-offer]');if(a)track('affiliate_click',{offer:a.dataset.offer,placement:a.dataset.place});const n=e.target.closest('[data-next]');if(n)track('next_step_click',{to:n.dataset.next})});
+const toc=q('.toc');if(toc&&window.matchMedia('(max-width:980px)').matches)toc.open=false;
+const out=$('out'),box=q('.calcbox');if(!out||!box)return;
+qa('.f.pre input').forEach(e=>{group(e);e.addEventListener('blur',()=>group(e))});
+qa('.calc input:not([type=date]):not([type=time])').forEach(e=>e.addEventListener('focus',()=>setTimeout(()=>{try{e.select()}catch(x){}},0)));
+// Show only the fields of the chosen unit system (labels marked "(US)" / "(metric)").
+const u=$('u');if(u&&[...u.options].some(o=>o.value==='us')){const swap=()=>{qa('.calc label').forEach(l=>{const us=/\\(US\\)/.test(l.textContent),me=/\\(metric\\)/i.test(l.textContent);if(!us&&!me)return;const off=us?u.value!=='us':u.value==='us',f=$(l.htmlFor),p=l.parentElement;if(p.parentElement.classList.contains('row'))p.hidden=off;else{l.hidden=off;(f.closest('.f')||f).hidden=off}})};u.addEventListener('change',swap);swap()}
+const big=()=>q('.big',out),lab=()=>{const f=out.firstElementChild;return f&&f.tagName==='DIV'&&!f.classList.contains('big')?f.textContent:''};
+afterCalc(()=>out.classList.toggle('txt',!out.firstElementChild));
+const first=qa('.calc input,.calc select').map(e=>[e,e.value]);
+q('.reset')?.addEventListener('click',()=>{first.forEach(([e,v])=>e.value=v);if(u)u.dispatchEvent(new Event('change'));recalc()});
+q('.print')?.addEventListener('click',()=>window.print());
+q('.copy')?.addEventListener('click',async e=>{const rows=qa('tr',out).map(r=>qa('th,td',r).map(c=>c.textContent.trim()).join('\\t'));const t=[document.querySelector('h1').textContent,[lab(),big()?.textContent].filter(Boolean).join(': '),...rows].filter(Boolean).join('\\n');const b=e.currentTarget,o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(x){b.textContent='Copy failed'}setTimeout(()=>b.textContent=o,1600)});
+const say=$('say');let tm;afterCalc(()=>{clearTimeout(tm);tm=setTimeout(()=>{say.textContent=big()?lab()+' '+big().textContent:''},900)});
+// Small screens: keep the answer in sight while the inputs are being edited.
+const mini=q('.mini');if(mini&&'IntersectionObserver'in window){let o=true,i=false;const upd=()=>mini.classList.toggle('on',i&&!o&&!!big());afterCalc(()=>{if(big())mini.innerHTML='<span>'+lab()+'</span><b>'+big().textContent+'</b>';upd()});
+new IntersectionObserver(x=>{o=x[0].isIntersecting;upd()},{threshold:0,rootMargin:'0px 0px -70px 0px'}).observe(out);new IntersectionObserver(x=>{i=x[0].isIntersecting;upd()}).observe(q('.calc'));mini.addEventListener('click',()=>out.scrollIntoView({block:'center'}))}
+})})();
+"""
+
+CHARTS = """
+// Charts for result panels. They read the numbers the calculator already shows, so chart and table always agree.
+(()=>{const C=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
+const val=s=>{const m=String(s).replace(/[,$]/g,'').replace(/[−–]/,'-').match(/-?\\d+(\\.\\d+)?/);return m?parseFloat(m[0]):NaN};
+const V=window.V={};
+V.row=(k,col=1)=>{for(const r of document.querySelectorAll('#out tr'))if(r.cells[0].textContent.trim().startsWith(k))return val(r.cells[col].textContent);return NaN};
+V.big=()=>{const b=document.querySelector('#out .big');return b?val(b.textContent):NaN};
+const short=v=>{const a=Math.abs(v);return'$'+(a>=1e6?+(v/1e6).toFixed(a>=1e7?0:1)+'M':a>=1e4?Math.round(v/1e3)+'K':fmt(v,0))};
+const whole=v=>'$'+fmt(v,0);
+// Parts of one total: stacked bar plus a legend that carries every value.
+V.split=(title,parts,f=money)=>{parts=parts.map((p,i)=>[...p,C[i]]).filter(p=>p[1]>0);const s=parts.reduce((a,p)=>a+p[1],0);if(!(s>0)||parts.length<2)return'';
+return`<figure><figcaption>${title}</figcaption><div class="bar" aria-hidden="true">${parts.map(p=>`<i style="flex:${p[1]/s} 1 0;background:${p[2]}" title="${p[0]}: ${f(p[1])}"></i>`).join('')}</div><ul class="key">${parts.map(p=>`<li><i style="background:${p[2]}"></i>${p[0]}<b>${f(p[1])}</b><small>${fmt(p[1]/s*100,1)}%</small></li>`).join('')}</ul></figure>`};
+V.bars=(title,rows,f=money)=>{const m=Math.max(...rows.map(r=>r[1]));if(!(m>0))return'';return`<figure><figcaption>${title}</figcaption><div class="hb">${rows.map(r=>`<span>${r[0]}</span><span><i class="${r[2]?'on':''}" style="width:${Math.max(0,r[1]/m*100)}%"></i></span><b>${f(r[1])}</b>`).join('')}</div></figure>`};
+V.day=(title,a,b)=>{const p=v=>v/14.4,seg=b>=1440?[[a,1440],[0,b-1440]]:[[a,b]];return b-a>1440?'':`<figure><figcaption>${title}</figcaption><div class="day" aria-hidden="true">${seg.map(s=>`<i style="left:${p(s[0])}%;width:${p(s[1]-s[0])}%"></i>`).join('')}</div><div class="ticks" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div></figure>`};
+V.range=(title,lo,hi,bands,v)=>{const x=Math.min(hi,Math.max(lo,v));let p=lo;const on=bands.findIndex(b=>v<b[0]),k=on<0?bands.length-1:on;return`<figure><figcaption>${title}</figcaption><div class="rng" aria-hidden="true">${bands.map((b,i)=>{const w=(b[0]-p)/(hi-lo);p=b[0];return`<i class="${i===k?'on':''}" style="flex:${w} 1 0"></i>`}).join('')}<u style="left:${(x-lo)/(hi-lo)*100}%">${fmt(v,1)}</u></div><div class="ticks">${bands.slice(0,-1).map(b=>`<span style="left:${(b[0]-lo)/(hi-lo)*100}%">${b[0]}</span>`).join('')}</div><p>${bands[k][1]}: ${k?bands[k-1][0]+(k<bands.length-1?' to under ':' and above'):'under '}${k<bands.length-1?bands[k][0]:''}</p></figure>`};
+// Lines over time. series: [name, values]; xs: matching x values; xl: how to write an x value.
+let live=[];
+V.lines=(title,xs,series,xl,f=whole)=>{if(series.some(s=>s[1].some(v=>!(v>=0))))return'';const id='pl'+live.length;live.push([id,xs,series,xl,f]);return`<figure><figcaption>${title}</figcaption>${series.length>1?`<ul class="key in">${series.map((s,i)=>`<li><i style="background:${C[i]}"></i>${s[0]}</li>`).join('')}</ul>`:''}<div class="plot" id="${id}"></div></figure>`};
+const nice=m=>{const e=Math.pow(10,Math.floor(Math.log10(m))),r=m/e;return(r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*e};
+const draw=([id,xs,series,xl,f])=>{const el=$(id);if(!el)return;const W=Math.max(260,el.clientWidth||500),H=200,l=54,r=14,t=10,b=26,all=series.flatMap(s=>s[1]),max=Math.max(...all),step=nice(max/3.2),top=Math.ceil(max/step-1e-9)*step,x0=xs[0],x1=xs[xs.length-1];
+const X=v=>l+(v-x0)/(x1-x0)*(W-l-r),Y=v=>t+(1-v/top)*(H-t-b);let g='';for(let v=0;v<=top+1e-6;v+=step)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dde7ea"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${short(v)}</text>`;
+const n=Math.min(5,Math.max(1,Math.floor(W/90))),span=x1-x0,xs2=[];const st=Math.max(1,Math.round(nice(span/n)));for(let v=x0;v<=x1+1e-6;v+=st)xs2.push(v);
+g+=xs2.map((v,i)=>`<text x="${X(v)}" y="${H-6}" text-anchor="${i===0?'start':X(v)>W-r-22?'end':'middle'}">${xl(v)}</text>`).join('');
+const path=a=>a.map((v,i)=>(i?'L':'M')+X(xs[i]).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+series.forEach((s,i)=>{if(series.length===1||i===0)g+=`<path d="${path(s[1])}L${X(x1)} ${Y(0)}L${X(x0)} ${Y(0)}Z" fill="${C[i]}" opacity=".1"/>`});
+series.forEach((s,i)=>{g+=`<path d="${path(s[1])}" fill="none" stroke="${C[i]}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(x1)}" cy="${Y(s[1][s[1].length-1])}" r="4.5" fill="${C[i]}" stroke="#f8fbfb" stroke-width="2"/>`});
+el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${series.map(s=>s[0]+' from '+f(s[1][0])+' to '+f(s[1][s[1].length-1])).join('; ')}">${g}<g class="cur"></g></svg><div class="tip" hidden></div>`;
+const svg=el.firstChild,tip=el.lastChild,cur=svg.querySelector('.cur');
+svg.onpointermove=e=>{const k=svg.getBoundingClientRect(),px=(e.clientX-k.left)/k.width*W;let j=0,d=1e9;xs.forEach((x,i)=>{const q=Math.abs(X(x)-px);if(q<d){d=q;j=i}});
+cur.innerHTML=`<line x1="${X(xs[j])}" x2="${X(xs[j])}" y1="${t}" y2="${H-b}" stroke="#4d6572"/>`+series.map((s,i)=>`<circle cx="${X(xs[j])}" cy="${Y(s[1][j])}" r="4.5" fill="${C[i]}" stroke="#fff" stroke-width="2"/>`).join('');
+tip.hidden=false;tip.innerHTML=xl(xs[j],1)+'<br>'+series.map(s=>s[0]+' <b>'+f(s[1][j])+'</b>').join('<br>');const w=tip.offsetWidth,c=X(xs[j])/W*k.width;tip.style.left=Math.max(0,Math.min(k.width-w,c>k.width/2?c-w-12:c+12))+'px'};
+svg.onpointerleave=()=>{cur.innerHTML='';tip.hidden=true}};
+V.yr=(v,long)=>long?(v<1?fmt(v*12,0)+' months':'Year '+fmt(v,1)):v===0?'Now':fmt(v,1)+' yr';
+V.mo=(v,long)=>long?'Month '+v:v===0?'Now':v+' mo';
+const pick=(n)=>{const k=Math.max(1,Math.ceil(n/72)),a=[];for(let i=0;i<n;i+=k)a.push(i);a.push(n);return a};
+// Balance left on a fixed-rate loan. r = monthly rate.
+V.owe=(title,L,r,n)=>{if(!(L>0&&n>1&&n<=600))return'';const p=r?L*r/(1-Math.pow(1+r,-n)):L/n,a=[L];for(let i=1;i<=n;i++)a.push(Math.max(0,a[i-1]*(1+r)-p));const m=pick(n);return n>=24?V.lines(title,m.map(i=>i/12),[['Balance',m.map(i=>a[i])]],V.yr):V.lines(title,m,[['Balance',m.map(i=>a[i])]],V.mo)};
+// Savings with a deposit at the end of every month. r = monthly rate.
+V.grow=(title,P,r,D,n)=>{if(!(n>1&&n<=1200))return'';const a=[P],d=[P];for(let i=1;i<=n;i++){a.push(a[i-1]*(1+r)+D);d.push(P+D*i)}const m=pick(n);return V.lines(title,m.map(i=>i/12),[['Balance',m.map(i=>a[i])],['Money you put in',m.map(i=>d[i])]],V.yr)};
+window.viz=fn=>{const el=$('viz');const run=()=>{live=[];let h='';try{h=fn()||''}catch(e){}el.innerHTML=/NaN|Infinity/.test(h)?'':h;if(el.innerHTML)live.forEach(draw)};afterCalc(run);let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;live.forEach(draw)}});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>live.forEach(draw))};
+})();
+"""
+
+HOME_JS = """
+(()=>{const f=v=>'$'+Math.round(v).toLocaleString('en-US'),y=v=>v+(v==1?' year':' years'),p=v=>(+v).toFixed(1)+'%';
+const M={loan:{k:'Monthly payment',u:'loan-payment-calculator',b:'Open the full loan calculator',s:[['Loan amount',1000,80000,500,25000,f],['Interest rate (APR)',0,30,.1,7.5,p],['Loan term',1,10,1,5,y]],
+c:(a,r,n)=>{r/=1200;n*=12;const m=r?a*r/(1-Math.pow(1+r,-n)):a/n;return[money(m),[['Amount borrowed',a],['Interest',m*n-a]]]}},
+save:{k:'Balance at the end',u:'compound-interest-calculator',b:'Open the full savings calculator',s:[['Monthly deposit',25,2000,25,200,f],['Yearly return',0,12,.1,4.5,p],['Time',1,40,1,10,y]],
+c:(d,r,n)=>{r/=1200;n*=12;const b=r?d*(Math.pow(1+r,n)-1)/r:d*n;return[f(b),[['You put in',d*n],['Interest',b-d*n]]]}},
+pay:{k:'Hourly wage',u:'salary-to-hourly',b:'Open the full salary calculator',s:[['Yearly salary',15000,250000,1000,60000,f],['Hours per week',10,60,1,40,v=>v+' hours']],
+c:(s,h)=>[money(s/(h*52)),[]]}};
+const d=document.querySelector('.demo');if(!d)return;const ins=$('dm-in'),val=$('dm-v'),bar=$('dm-bar'),btn=d.querySelector('.btn');
+const go=k=>{const m=M[k];$('dm-k').textContent=m.k;btn.textContent=m.b;btn.href=btn.href.replace(/[^/]+\\/$/,m.u+'/');
+ins.innerHTML=m.s.map((s,i)=>`<label for="dm${i}">${s[0]}<output for="dm${i}"></output></label><input type="range" id="dm${i}" min="${s[1]}" max="${s[2]}" step="${s[3]}" value="${s[4]}">`).join('');
+const r=[...ins.querySelectorAll('input')],o=[...ins.querySelectorAll('output')],run=()=>{const v=r.map(e=>+e.value);v.forEach((x,i)=>{o[i].textContent=m.s[i][5](x);r[i].setAttribute('aria-valuetext',o[i].textContent)});const[a,parts]=m.c(...v);val.textContent=a;const t=parts.reduce((s,q)=>s+q[1],0);
+bar.innerHTML=parts.length?`<div class="bar" aria-hidden="true">${parts.map((q,i)=>`<i style="flex:${q[1]/t} 1 0;background:var(--c${i+1})"></i>`).join('')}</div><ul class="key in" style="margin:8px 0 0">${parts.map((q,i)=>`<li><i style="background:var(--c${i+1})"></i>${q[0]} ${f(q[1])}</li>`).join('')}</ul>`:''};
+r.forEach(e=>e.addEventListener('input',run));run()};
+const tabs=[...d.querySelectorAll('[role=tab]')];tabs.forEach((t,i)=>{t.onclick=()=>{tabs.forEach(x=>{x.setAttribute('aria-selected',x===t);x.tabIndex=x===t?0:-1});go(t.dataset.k)};t.onkeydown=e=>{const s=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(s){const n=tabs[(i+s+tabs.length)%tabs.length];n.focus();n.click()}}});go('loan')})();
+"""
