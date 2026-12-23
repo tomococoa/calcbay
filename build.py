@@ -251,7 +251,7 @@ def home():
     body = f"""<div class="hero"><div class="wrap"><div><h1>Free calculators for pay, loans and everyday math</h1>
 <p class="lead">Type your numbers and the answer updates right away, with the formula and a worked example underneath. No sign-up.</p>
 {find_box("find-home", "Try: mortgage, tip, dates")}
-<p class="try">Start with<a href="{BASE}/mortgage-calculator/">Mortgage</a><a href="{BASE}/salary-to-hourly/">Salary to hourly</a><a href="{BASE}/percentage-calculator/">Percentage</a></p></div>
+<p class="try">Start&nbsp;with<a href="{BASE}/mortgage-calculator/">Mortgage</a><a href="{BASE}/salary-to-hourly/">Salary to hourly</a><a href="{BASE}/percentage-calculator/">Percentage</a></p></div>
 <div class="demo"><div class="tabs" role="tablist" aria-label="Quick calculators"><button type="button" role="tab" aria-selected="true" data-k="loan">Loan</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-k="save">Savings</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-k="pay">Pay</button></div>
 <div class="k" id="dm-k">Monthly payment</div><div class="v" id="dm-v" aria-live="polite">$500.95</div><div id="dm-bar"></div><div id="dm-in"></div>
 <a class="btn sun" href="{BASE}/loan-payment-calculator/">Open the full loan calculator</a></div></div>
@@ -266,7 +266,7 @@ def home():
 
 
 HOME_TEXT = f"""<section class="guide"><div class="wrap sec"><h2>Which calculator do I need?</h2><div class="cols">
-<div data-c="money"><h3>Comparing job offers or pay</h3><p>Start&nbsp;with <a href="{BASE}/salary-to-hourly/">salary to hourly</a>, then add extra hours with <a href="{BASE}/overtime-pay-calculator/">overtime pay</a>.</p></div>
+<div data-c="money"><h3>Comparing job offers or pay</h3><p>Start with <a href="{BASE}/salary-to-hourly/">salary to hourly</a>, then add extra hours with <a href="{BASE}/overtime-pay-calculator/">overtime pay</a>.</p></div>
 <div data-c="time"><h3>Borrowing money</h3><p>Use the <a href="{BASE}/mortgage-calculator/">mortgage</a> or <a href="{BASE}/auto-loan-calculator/">auto loan</a> calculator for a home or car, and <a href="{BASE}/loan-payment-calculator/">loan payment</a> for other fixed-rate loans.</p></div>
 <div data-c="health"><h3>Getting out of card debt</h3><p><a href="{BASE}/credit-card-payoff-calculator/">Credit card payoff</a> shows how long a payment will take and what it costs in interest.</p></div>
 <div data-c="home"><h3>Saving</h3><p><a href="{BASE}/savings-goal-calculator/">Savings goal</a> starts from a target amount, and <a href="{BASE}/compound-interest-calculator/">compound interest</a> starts from what you can deposit.</p></div>
