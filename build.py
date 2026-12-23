@@ -266,7 +266,7 @@ def home():
 
 
 HOME_TEXT = f"""<section class="guide"><div class="wrap sec"><h2>Which calculator do I need?</h2><div class="cols">
-<div data-c="money"><h3>Comparing job offers or pay</h3><p>Start with <a href="{BASE}/salary-to-hourly/">salary to hourly</a>, then add extra hours with <a href="{BASE}/overtime-pay-calculator/">overtime pay</a>.</p></div>
+<div data-c="money"><h3>Comparing job offers or pay</h3><p>Start&nbsp;with <a href="{BASE}/salary-to-hourly/">salary to hourly</a>, then add extra hours with <a href="{BASE}/overtime-pay-calculator/">overtime pay</a>.</p></div>
 <div data-c="time"><h3>Borrowing money</h3><p>Use the <a href="{BASE}/mortgage-calculator/">mortgage</a> or <a href="{BASE}/auto-loan-calculator/">auto loan</a> calculator for a home or car, and <a href="{BASE}/loan-payment-calculator/">loan payment</a> for other fixed-rate loans.</p></div>
 <div data-c="health"><h3>Getting out of card debt</h3><p><a href="{BASE}/credit-card-payoff-calculator/">Credit card payoff</a> shows how long a payment will take and what it costs in interest.</p></div>
 <div data-c="home"><h3>Saving</h3><p><a href="{BASE}/savings-goal-calculator/">Savings goal</a> starts from a target amount, and <a href="{BASE}/compound-interest-calculator/">compound interest</a> starts from what you can deposit.</p></div>
