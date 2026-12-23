@@ -2,7 +2,7 @@
 "code": "EG.USE.ELEC.KH.PC",
 "name": "Electric power consumption (kWh per capita)",
 "source": "World Bank, World Development Indicators (CC BY 4.0)",
-"fetched": "2026-12-07",
+"fetched": "2026-12-23",
 "rows": [
 {
 "iso3": "ALB",
@@ -32,19 +32,19 @@
 "iso3": "ARM",
 "country": "Armenia",
 "year": 2024,
-"value": 2477.66606230427
+"value": 2477.5027194515
 },
 {
 "iso3": "AUS",
 "country": "Australia",
 "year": 2025,
-"value": 9794.70465620288
+"value": 9795.90544733832
 },
 {
 "iso3": "AUT",
 "country": "Austria",
 "year": 2025,
-"value": 8050.13985960066
+"value": 8051.51964599252
 },
 {
 "iso3": "AZE",
@@ -74,7 +74,7 @@
 "iso3": "BEL",
 "country": "Belgium",
 "year": 2025,
-"value": 6963.11546828735
+"value": 6976.1889061213
 },
 {
 "iso3": "BEN",
@@ -194,7 +194,7 @@
 "iso3": "HRV",
 "country": "Croatia",
 "year": 2024,
-"value": 4630.38642594796
+"value": 4630.3469035622
 },
 {
 "iso3": "CUB",
@@ -218,7 +218,7 @@
 "iso3": "CZE",
 "country": "Czechia",
 "year": 2025,
-"value": 6041.86066933055
+"value": 6027.58078453761
 },
 {
 "iso3": "DNK",
@@ -266,7 +266,7 @@
 "iso3": "EST",
 "country": "Estonia",
 "year": 2025,
-"value": 6161.10796026272
+"value": 6166.09417227565
 },
 {
 "iso3": "SWZ",
@@ -284,13 +284,13 @@
 "iso3": "FIN",
 "country": "Finland",
 "year": 2025,
-"value": 15056.931487402
+"value": 15062.2933137931
 },
 {
 "iso3": "FRA",
 "country": "France",
 "year": 2025,
-"value": 6536.42021575069
+"value": 6510.16765763317
 },
 {
 "iso3": "GAB",
@@ -302,13 +302,13 @@
 "iso3": "GEO",
 "country": "Georgia",
 "year": 2024,
-"value": 3485.88518139455
+"value": 3396.65578918959
 },
 {
 "iso3": "DEU",
 "country": "Germany",
 "year": 2025,
-"value": 6060.06025853081
+"value": 6057.81971865205
 },
 {
 "iso3": "GHA",
@@ -326,7 +326,7 @@
 "iso3": "GRC",
 "country": "Greece",
 "year": 2025,
-"value": 4782.23369741507
+"value": 4802.75686460463
 },
 {
 "iso3": "GTM",
@@ -356,13 +356,13 @@
 "iso3": "HUN",
 "country": "Hungary",
 "year": 2025,
-"value": 4824.65724311877
+"value": 4824.80227749419
 },
 {
 "iso3": "ISL",
 "country": "Iceland",
 "year": 2025,
-"value": 47509.709381148
+"value": 47572.7511202295
 },
 {
 "iso3": "IND",
@@ -392,7 +392,7 @@
 "iso3": "IRL",
 "country": "Ireland",
 "year": 2025,
-"value": 6497.01232612624
+"value": 6507.62626150094
 },
 {
 "iso3": "ISR",
@@ -404,7 +404,7 @@
 "iso3": "ITA",
 "country": "Italy",
 "year": 2025,
-"value": 5177.84271128204
+"value": 5175.42786060316
 },
 {
 "iso3": "JAM",
@@ -476,7 +476,7 @@
 "iso3": "LVA",
 "country": "Latvia",
 "year": 2025,
-"value": 4037.8074288946
+"value": 4026.81086402376
 },
 {
 "iso3": "LBN",
@@ -494,13 +494,13 @@
 "iso3": "LTU",
 "country": "Lithuania",
 "year": 2025,
-"value": 4397.36718760277
+"value": 4396.82838558901
 },
 {
 "iso3": "LUX",
 "country": "Luxembourg",
 "year": 2025,
-"value": 10208.5971730934
+"value": 10216.0922755096
 },
 {
 "iso3": "MDG",
@@ -536,13 +536,13 @@
 "iso3": "MDA",
 "country": "Moldova",
 "year": 2024,
-"value": 2550.04982712444
+"value": 2550.31098307286
 },
 {
 "iso3": "MNG",
 "country": "Mongolia",
 "year": 2024,
-"value": 2968.97288574519
+"value": 2960.81231222608
 },
 {
 "iso3": "MNE",
@@ -584,7 +584,7 @@
 "iso3": "NLD",
 "country": "Netherlands",
 "year": 2025,
-"value": 6446.72522933211
+"value": 6446.90878889605
 },
 {
 "iso3": "NZL",
@@ -662,25 +662,25 @@
 "iso3": "POL",
 "country": "Poland",
 "year": 2025,
-"value": 4565.47465695953
+"value": 4568.07376494331
 },
 {
 "iso3": "PRT",
 "country": "Portugal",
 "year": 2025,
-"value": 5460.03742201087
+"value": 5172.44689835991
 },
 {
 "iso3": "QAT",
 "country": "Qatar",
 "year": 2024,
-"value": 19312.9593095721
+"value": 17557.8679881698
 },
 {
 "iso3": "ROU",
 "country": "Romania",
 "year": 2024,
-"value": 2682.05572553654
+"value": 2681.55465306252
 },
 {
 "iso3": "RUS",
@@ -722,13 +722,13 @@
 "iso3": "SVK",
 "country": "Slovak Republic",
 "year": 2025,
-"value": 4713.49860070896
+"value": 4712.96234561391
 },
 {
 "iso3": "SVN",
 "country": "Slovenia",
 "year": 2025,
-"value": 6416.74792795448
+"value": 6410.75228588748
 },
 {
 "iso3": "ZAF",
@@ -746,7 +746,7 @@
 "iso3": "ESP",
 "country": "Spain",
 "year": 2025,
-"value": 5336.60696718071
+"value": 5336.16854957814
 },
 {
 "iso3": "LKA",
@@ -776,13 +776,13 @@
 "iso3": "CHE",
 "country": "Switzerland",
 "year": 2025,
-"value": 7111.18560526574
+"value": 7114.92365635638
 },
 {
 "iso3": "SYR",
 "country": "Syrian Arab Republic",
 "year": 2024,
-"value": 660.323368767823
+"value": 661.280120929999
 },
 {
 "iso3": "TJK",
@@ -854,7 +854,7 @@
 "iso3": "GBR",
 "country": "United Kingdom",
 "year": 2025,
-"value": 4207.69352540763
+"value": 4206.78541624701
 },
 {
 "iso3": "USA",

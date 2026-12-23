@@ -1,0 +1,1130 @@
+{
+"code": "SL.AGR.EMPL.ZS",
+"name": "Employment in agriculture (% of total employment) (modeled ILO estimate)",
+"source": "World Bank, World Development Indicators (CC BY 4.0)",
+"fetched": "2026-12-23",
+"rows": [
+{
+"iso3": "AFG",
+"country": "Afghanistan",
+"year": 2025,
+"value": 51.6289897399565
+},
+{
+"iso3": "ALB",
+"country": "Albania",
+"year": 2025,
+"value": 30.7722832445964
+},
+{
+"iso3": "DZA",
+"country": "Algeria",
+"year": 2025,
+"value": 9.48460293195362
+},
+{
+"iso3": "AGO",
+"country": "Angola",
+"year": 2025,
+"value": 51.94938948899
+},
+{
+"iso3": "ARG",
+"country": "Argentina",
+"year": 2025,
+"value": 7.0009415978768
+},
+{
+"iso3": "ARM",
+"country": "Armenia",
+"year": 2025,
+"value": 26.9715605307322
+},
+{
+"iso3": "AUS",
+"country": "Australia",
+"year": 2025,
+"value": 2.17612034588263
+},
+{
+"iso3": "AUT",
+"country": "Austria",
+"year": 2025,
+"value": 2.76647307328961
+},
+{
+"iso3": "AZE",
+"country": "Azerbaijan",
+"year": 2025,
+"value": 34.2268398727574
+},
+{
+"iso3": "BHS",
+"country": "Bahamas, The",
+"year": 2025,
+"value": 0.7749709105122
+},
+{
+"iso3": "BHR",
+"country": "Bahrain",
+"year": 2025,
+"value": 0.834352490634819
+},
+{
+"iso3": "BGD",
+"country": "Bangladesh",
+"year": 2025,
+"value": 44.2601251126533
+},
+{
+"iso3": "BRB",
+"country": "Barbados",
+"year": 2025,
+"value": 1.24533440580262
+},
+{
+"iso3": "BLR",
+"country": "Belarus",
+"year": 2025,
+"value": 9.47837477332961
+},
+{
+"iso3": "BEL",
+"country": "Belgium",
+"year": 2025,
+"value": 0.984722440079227
+},
+{
+"iso3": "BLZ",
+"country": "Belize",
+"year": 2025,
+"value": 16.1329308733263
+},
+{
+"iso3": "BEN",
+"country": "Benin",
+"year": 2025,
+"value": 40.2410451099361
+},
+{
+"iso3": "BTN",
+"country": "Bhutan",
+"year": 2025,
+"value": 42.369985477168
+},
+{
+"iso3": "BOL",
+"country": "Bolivia",
+"year": 2025,
+"value": 24.7143896755516
+},
+{
+"iso3": "BIH",
+"country": "Bosnia and Herzegovina",
+"year": 2025,
+"value": 16.7089925708187
+},
+{
+"iso3": "BWA",
+"country": "Botswana",
+"year": 2025,
+"value": 18.0285048740906
+},
+{
+"iso3": "BRA",
+"country": "Brazil",
+"year": 2025,
+"value": 7.62782592703127
+},
+{
+"iso3": "BRN",
+"country": "Brunei Darussalam",
+"year": 2025,
+"value": 1.20105852995764
+},
+{
+"iso3": "BGR",
+"country": "Bulgaria",
+"year": 2025,
+"value": 4.68922155611638
+},
+{
+"iso3": "BFA",
+"country": "Burkina Faso",
+"year": 2025,
+"value": 51.7754423010249
+},
+{
+"iso3": "BDI",
+"country": "Burundi",
+"year": 2025,
+"value": 85.3410580900747
+},
+{
+"iso3": "CPV",
+"country": "Cabo Verde",
+"year": 2025,
+"value": 9.24518083164504
+},
+{
+"iso3": "KHM",
+"country": "Cambodia",
+"year": 2025,
+"value": 33.4047460215625
+},
+{
+"iso3": "CMR",
+"country": "Cameroon",
+"year": 2025,
+"value": 41.8539758640678
+},
+{
+"iso3": "CAN",
+"country": "Canada",
+"year": 2025,
+"value": 1.10470724220992
+},
+{
+"iso3": "CAF",
+"country": "Central African Republic",
+"year": 2025,
+"value": 66.0601029284997
+},
+{
+"iso3": "TCD",
+"country": "Chad",
+"year": 2025,
+"value": 71.7359655462114
+},
+{
+"iso3": "CHI",
+"country": "Channel Islands",
+"year": 2025,
+"value": 2.0609894726437
+},
+{
+"iso3": "CHL",
+"country": "Chile",
+"year": 2025,
+"value": 6.06552449974121
+},
+{
+"iso3": "CHN",
+"country": "China",
+"year": 2025,
+"value": 21.6768623336956
+},
+{
+"iso3": "COL",
+"country": "Colombia",
+"year": 2025,
+"value": 14.1575818404901
+},
+{
+"iso3": "COM",
+"country": "Comoros",
+"year": 2025,
+"value": 33.5566541348354
+},
+{
+"iso3": "COD",
+"country": "Congo, Dem. Rep.",
+"year": 2025,
+"value": 58.5244697326526
+},
+{
+"iso3": "COG",
+"country": "Congo, Rep.",
+"year": 2025,
+"value": 36.3523519266662
+},
+{
+"iso3": "CRI",
+"country": "Costa Rica",
+"year": 2025,
+"value": 11.4892745659806
+},
+{
+"iso3": "CIV",
+"country": "Cote d'Ivoire",
+"year": 2025,
+"value": 45.3665059778073
+},
+{
+"iso3": "HRV",
+"country": "Croatia",
+"year": 2025,
+"value": 4.32773351894687
+},
+{
+"iso3": "CUB",
+"country": "Cuba",
+"year": 2025,
+"value": 15.5279603346471
+},
+{
+"iso3": "CYP",
+"country": "Cyprus",
+"year": 2025,
+"value": 2.15460914852042
+},
+{
+"iso3": "CZE",
+"country": "Czechia",
+"year": 2025,
+"value": 2.70894317746628
+},
+{
+"iso3": "DNK",
+"country": "Denmark",
+"year": 2025,
+"value": 1.62047541964826
+},
+{
+"iso3": "DJI",
+"country": "Djibouti",
+"year": 2025,
+"value": 1.15106823576948
+},
+{
+"iso3": "DOM",
+"country": "Dominican Republic",
+"year": 2025,
+"value": 7.00888333168325
+},
+{
+"iso3": "ECU",
+"country": "Ecuador",
+"year": 2025,
+"value": 32.4812231898717
+},
+{
+"iso3": "EGY",
+"country": "Egypt, Arab Rep.",
+"year": 2025,
+"value": 17.5246443528294
+},
+{
+"iso3": "SLV",
+"country": "El Salvador",
+"year": 2025,
+"value": 13.8525526754496
+},
+{
+"iso3": "GNQ",
+"country": "Equatorial Guinea",
+"year": 2025,
+"value": 55.3234642801179
+},
+{
+"iso3": "ERI",
+"country": "Eritrea",
+"year": 2025,
+"value": 55.4760411515685
+},
+{
+"iso3": "EST",
+"country": "Estonia",
+"year": 2025,
+"value": 2.95684105766531
+},
+{
+"iso3": "SWZ",
+"country": "Eswatini",
+"year": 2025,
+"value": 14.5468333891818
+},
+{
+"iso3": "ETH",
+"country": "Ethiopia",
+"year": 2025,
+"value": 60.1432419652977
+},
+{
+"iso3": "FJI",
+"country": "Fiji",
+"year": 2025,
+"value": 35.6391099561475
+},
+{
+"iso3": "FIN",
+"country": "Finland",
+"year": 2025,
+"value": 3.4933781512605
+},
+{
+"iso3": "FRA",
+"country": "France",
+"year": 2025,
+"value": 2.33412938549967
+},
+{
+"iso3": "PYF",
+"country": "French Polynesia",
+"year": 2025,
+"value": 1.91815016750969
+},
+{
+"iso3": "GAB",
+"country": "Gabon",
+"year": 2025,
+"value": 28.8656979487195
+},
+{
+"iso3": "GMB",
+"country": "Gambia, The",
+"year": 2025,
+"value": 27.554119667543
+},
+{
+"iso3": "GEO",
+"country": "Georgia",
+"year": 2025,
+"value": 33.9512428320628
+},
+{
+"iso3": "DEU",
+"country": "Germany",
+"year": 2025,
+"value": 1.07104516806735
+},
+{
+"iso3": "GHA",
+"country": "Ghana",
+"year": 2025,
+"value": 34.5735834374172
+},
+{
+"iso3": "GRC",
+"country": "Greece",
+"year": 2025,
+"value": 10.6777890345794
+},
+{
+"iso3": "GUM",
+"country": "Guam",
+"year": 2025,
+"value": 1.56118487143982
+},
+{
+"iso3": "GTM",
+"country": "Guatemala",
+"year": 2025,
+"value": 29.052772050081
+},
+{
+"iso3": "GIN",
+"country": "Guinea",
+"year": 2025,
+"value": 47.3583729943351
+},
+{
+"iso3": "GNB",
+"country": "Guinea-Bissau",
+"year": 2025,
+"value": 61.0725985308216
+},
+{
+"iso3": "GUY",
+"country": "Guyana",
+"year": 2025,
+"value": 12.2137112617045
+},
+{
+"iso3": "HTI",
+"country": "Haiti",
+"year": 2025,
+"value": 46.6145273090021
+},
+{
+"iso3": "HND",
+"country": "Honduras",
+"year": 2025,
+"value": 22.4237635603666
+},
+{
+"iso3": "HKG",
+"country": "Hong Kong SAR, China",
+"year": 2025,
+"value": 0.182377495822408
+},
+{
+"iso3": "HUN",
+"country": "Hungary",
+"year": 2025,
+"value": 4.11368257895561
+},
+{
+"iso3": "ISL",
+"country": "Iceland",
+"year": 2025,
+"value": 3.60655461263791
+},
+{
+"iso3": "IND",
+"country": "India",
+"year": 2025,
+"value": 41.6251280877573
+},
+{
+"iso3": "IDN",
+"country": "Indonesia",
+"year": 2025,
+"value": 27.2969124578361
+},
+{
+"iso3": "IRN",
+"country": "Iran, Islamic Rep.",
+"year": 2025,
+"value": 13.6239047350303
+},
+{
+"iso3": "IRQ",
+"country": "Iraq",
+"year": 2025,
+"value": 8.16872836237607
+},
+{
+"iso3": "IRL",
+"country": "Ireland",
+"year": 2025,
+"value": 3.85320090845589
+},
+{
+"iso3": "ISR",
+"country": "Israel",
+"year": 2025,
+"value": 0.75971191888372
+},
+{
+"iso3": "ITA",
+"country": "Italy",
+"year": 2025,
+"value": 3.34721738534004
+},
+{
+"iso3": "JAM",
+"country": "Jamaica",
+"year": 2025,
+"value": 13.9407748671765
+},
+{
+"iso3": "JPN",
+"country": "Japan",
+"year": 2025,
+"value": 2.81371149789044
+},
+{
+"iso3": "JOR",
+"country": "Jordan",
+"year": 2025,
+"value": 3.11571927652762
+},
+{
+"iso3": "KAZ",
+"country": "Kazakhstan",
+"year": 2025,
+"value": 11.3195866944431
+},
+{
+"iso3": "KEN",
+"country": "Kenya",
+"year": 2025,
+"value": 45.7884267176803
+},
+{
+"iso3": "PRK",
+"country": "Korea, Dem. People's Rep.",
+"year": 2025,
+"value": 54.0792644304348
+},
+{
+"iso3": "KOR",
+"country": "Korea, Rep.",
+"year": 2025,
+"value": 5.10382768921025
+},
+{
+"iso3": "KWT",
+"country": "Kuwait",
+"year": 2025,
+"value": 1.8912691752225
+},
+{
+"iso3": "KGZ",
+"country": "Kyrgyz Republic",
+"year": 2025,
+"value": 15.4453856526596
+},
+{
+"iso3": "LAO",
+"country": "Lao PDR",
+"year": 2025,
+"value": 68.5969890231444
+},
+{
+"iso3": "LVA",
+"country": "Latvia",
+"year": 2025,
+"value": 6.66365174505463
+},
+{
+"iso3": "LBN",
+"country": "Lebanon",
+"year": 2023,
+"value": 3.51300056008433
+},
+{
+"iso3": "LSO",
+"country": "Lesotho",
+"year": 2025,
+"value": 30.8762248152198
+},
+{
+"iso3": "LBR",
+"country": "Liberia",
+"year": 2025,
+"value": 41.1209018295306
+},
+{
+"iso3": "LBY",
+"country": "Libya",
+"year": 2025,
+"value": 9.99748359042259
+},
+{
+"iso3": "LTU",
+"country": "Lithuania",
+"year": 2025,
+"value": 4.66290773768441
+},
+{
+"iso3": "LUX",
+"country": "Luxembourg",
+"year": 2025,
+"value": 0.878170498316335
+},
+{
+"iso3": "MAC",
+"country": "Macao SAR, China",
+"year": 2025,
+"value": 0.373797814869546
+},
+{
+"iso3": "MDG",
+"country": "Madagascar",
+"year": 2025,
+"value": 69.2089003209287
+},
+{
+"iso3": "MWI",
+"country": "Malawi",
+"year": 2025,
+"value": 64.9775164281121
+},
+{
+"iso3": "MYS",
+"country": "Malaysia",
+"year": 2025,
+"value": 9.18230248992663
+},
+{
+"iso3": "MDV",
+"country": "Maldives",
+"year": 2025,
+"value": 11.305066820498
+},
+{
+"iso3": "MLI",
+"country": "Mali",
+"year": 2025,
+"value": 63.0137141803861
+},
+{
+"iso3": "MLT",
+"country": "Malta",
+"year": 2025,
+"value": 0.876548020397445
+},
+{
+"iso3": "MRT",
+"country": "Mauritania",
+"year": 2025,
+"value": 32.1227244148495
+},
+{
+"iso3": "MUS",
+"country": "Mauritius",
+"year": 2025,
+"value": 4.71100587289368
+},
+{
+"iso3": "MEX",
+"country": "Mexico",
+"year": 2025,
+"value": 11.4004255375265
+},
+{
+"iso3": "MDA",
+"country": "Moldova",
+"year": 2025,
+"value": 50.5020476881222
+},
+{
+"iso3": "MNG",
+"country": "Mongolia",
+"year": 2025,
+"value": 27.0038543570098
+},
+{
+"iso3": "MNE",
+"country": "Montenegro",
+"year": 2025,
+"value": 4.1927094337883
+},
+{
+"iso3": "MAR",
+"country": "Morocco",
+"year": 2025,
+"value": 27.8922171629209
+},
+{
+"iso3": "MOZ",
+"country": "Mozambique",
+"year": 2025,
+"value": 73.0060812164895
+},
+{
+"iso3": "MMR",
+"country": "Myanmar",
+"year": 2025,
+"value": 44.9546145963458
+},
+{
+"iso3": "NAM",
+"country": "Namibia",
+"year": 2025,
+"value": 22.3382039197562
+},
+{
+"iso3": "NPL",
+"country": "Nepal",
+"year": 2025,
+"value": 22.9119744042875
+},
+{
+"iso3": "NLD",
+"country": "Netherlands",
+"year": 2025,
+"value": 1.70416434849209
+},
+{
+"iso3": "NCL",
+"country": "New Caledonia",
+"year": 2025,
+"value": 1.78173910065413
+},
+{
+"iso3": "NZL",
+"country": "New Zealand",
+"year": 2025,
+"value": 5.41826375579813
+},
+{
+"iso3": "NIC",
+"country": "Nicaragua",
+"year": 2025,
+"value": 30.4723373460185
+},
+{
+"iso3": "NER",
+"country": "Niger",
+"year": 2025,
+"value": 72.9925082692836
+},
+{
+"iso3": "NGA",
+"country": "Nigeria",
+"year": 2025,
+"value": 33.5336954038865
+},
+{
+"iso3": "MKD",
+"country": "North Macedonia",
+"year": 2025,
+"value": 8.50272495361781
+},
+{
+"iso3": "NOR",
+"country": "Norway",
+"year": 2025,
+"value": 2.50061616929661
+},
+{
+"iso3": "OMN",
+"country": "Oman",
+"year": 2025,
+"value": 5.94780282197014
+},
+{
+"iso3": "PAK",
+"country": "Pakistan",
+"year": 2025,
+"value": 36.2295491854662
+},
+{
+"iso3": "PAN",
+"country": "Panama",
+"year": 2025,
+"value": 16.0402330789945
+},
+{
+"iso3": "PNG",
+"country": "Papua New Guinea",
+"year": 2025,
+"value": 36.86247684461
+},
+{
+"iso3": "PRY",
+"country": "Paraguay",
+"year": 2025,
+"value": 15.9653736870385
+},
+{
+"iso3": "PER",
+"country": "Peru",
+"year": 2025,
+"value": 23.1345727852088
+},
+{
+"iso3": "PHL",
+"country": "Philippines",
+"year": 2025,
+"value": 20.4878884895503
+},
+{
+"iso3": "POL",
+"country": "Poland",
+"year": 2025,
+"value": 6.22256646634498
+},
+{
+"iso3": "PRT",
+"country": "Portugal",
+"year": 2025,
+"value": 2.77622589812165
+},
+{
+"iso3": "PRI",
+"country": "Puerto Rico (US)",
+"year": 2025,
+"value": 1.13900561709703
+},
+{
+"iso3": "QAT",
+"country": "Qatar",
+"year": 2025,
+"value": 1.62035055673617
+},
+{
+"iso3": "ROU",
+"country": "Romania",
+"year": 2025,
+"value": 10.9455166058844
+},
+{
+"iso3": "RUS",
+"country": "Russian Federation",
+"year": 2025,
+"value": 5.10897725869351
+},
+{
+"iso3": "RWA",
+"country": "Rwanda",
+"year": 2025,
+"value": 35.0513644642127
+},
+{
+"iso3": "WSM",
+"country": "Samoa",
+"year": 2025,
+"value": 26.8773911459282
+},
+{
+"iso3": "STP",
+"country": "Sao Tome and Principe",
+"year": 2025,
+"value": 12.0607429718875
+},
+{
+"iso3": "SAU",
+"country": "Saudi Arabia",
+"year": 2025,
+"value": 2.49866168091677
+},
+{
+"iso3": "SEN",
+"country": "Senegal",
+"year": 2025,
+"value": 29.5764060033702
+},
+{
+"iso3": "SRB",
+"country": "Serbia",
+"year": 2025,
+"value": 18.0274369688682
+},
+{
+"iso3": "SLE",
+"country": "Sierra Leone",
+"year": 2025,
+"value": 44.4935124877838
+},
+{
+"iso3": "SGP",
+"country": "Singapore",
+"year": 2025,
+"value": 0.0954026681981231
+},
+{
+"iso3": "SVK",
+"country": "Slovak Republic",
+"year": 2025,
+"value": 2.16304803036499
+},
+{
+"iso3": "SVN",
+"country": "Slovenia",
+"year": 2025,
+"value": 3.65722292857291
+},
+{
+"iso3": "SLB",
+"country": "Solomon Islands",
+"year": 2025,
+"value": 42.4665559783027
+},
+{
+"iso3": "SOM",
+"country": "Somalia, Fed. Rep.",
+"year": 2025,
+"value": 30.0285519563712
+},
+{
+"iso3": "ZAF",
+"country": "South Africa",
+"year": 2025,
+"value": 5.40709733328508
+},
+{
+"iso3": "SSD",
+"country": "South Sudan",
+"year": 2023,
+"value": 63.7605031614144
+},
+{
+"iso3": "ESP",
+"country": "Spain",
+"year": 2025,
+"value": 3.37439783451485
+},
+{
+"iso3": "LKA",
+"country": "Sri Lanka",
+"year": 2025,
+"value": 25.8567580565536
+},
+{
+"iso3": "LCA",
+"country": "St. Lucia",
+"year": 2025,
+"value": 7.47352200711867
+},
+{
+"iso3": "VCT",
+"country": "St. Vincent and the Grenadines",
+"year": 2025,
+"value": 9.07480180814574
+},
+{
+"iso3": "SDN",
+"country": "Sudan",
+"year": 2022,
+"value": 39.7749624655953
+},
+{
+"iso3": "SUR",
+"country": "Suriname",
+"year": 2025,
+"value": 6.97515444080613
+},
+{
+"iso3": "SWE",
+"country": "Sweden",
+"year": 2025,
+"value": 1.76684695457337
+},
+{
+"iso3": "CHE",
+"country": "Switzerland",
+"year": 2025,
+"value": 2.24176495349087
+},
+{
+"iso3": "SYR",
+"country": "Syrian Arab Republic",
+"year": 2025,
+"value": 16.2968257372617
+},
+{
+"iso3": "TJK",
+"country": "Tajikistan",
+"year": 2025,
+"value": 43.2727474884624
+},
+{
+"iso3": "TZA",
+"country": "Tanzania",
+"year": 2025,
+"value": 64.571791454879
+},
+{
+"iso3": "THA",
+"country": "Thailand",
+"year": 2025,
+"value": 28.5567111694664
+},
+{
+"iso3": "TLS",
+"country": "Timor-Leste",
+"year": 2025,
+"value": 46.0185778910624
+},
+{
+"iso3": "TGO",
+"country": "Togo",
+"year": 2025,
+"value": 37.5921529780437
+},
+{
+"iso3": "TON",
+"country": "Tonga",
+"year": 2025,
+"value": 23.6093830607228
+},
+{
+"iso3": "TTO",
+"country": "Trinidad and Tobago",
+"year": 2025,
+"value": 4.49480655681181
+},
+{
+"iso3": "TUN",
+"country": "Tunisia",
+"year": 2025,
+"value": 12.4585272316917
+},
+{
+"iso3": "TUR",
+"country": "Turkiye",
+"year": 2025,
+"value": 14.2199829949572
+},
+{
+"iso3": "TKM",
+"country": "Turkmenistan",
+"year": 2025,
+"value": 21.9331854636199
+},
+{
+"iso3": "UGA",
+"country": "Uganda",
+"year": 2025,
+"value": 64.8536445563912
+},
+{
+"iso3": "UKR",
+"country": "Ukraine",
+"year": 2021,
+"value": 14.116201474496
+},
+{
+"iso3": "ARE",
+"country": "United Arab Emirates",
+"year": 2025,
+"value": 1.43785178348385
+},
+{
+"iso3": "GBR",
+"country": "United Kingdom",
+"year": 2025,
+"value": 0.851258697821586
+},
+{
+"iso3": "USA",
+"country": "United States",
+"year": 2025,
+"value": 1.52494439217106
+},
+{
+"iso3": "URY",
+"country": "Uruguay",
+"year": 2025,
+"value": 8.07077350824949
+},
+{
+"iso3": "UZB",
+"country": "Uzbekistan",
+"year": 2025,
+"value": 25.1978529929594
+},
+{
+"iso3": "VUT",
+"country": "Vanuatu",
+"year": 2025,
+"value": 44.5275583686422
+},
+{
+"iso3": "VEN",
+"country": "Venezuela, RB",
+"year": 2025,
+"value": 8.87472626253569
+},
+{
+"iso3": "VNM",
+"country": "Viet Nam",
+"year": 2025,
+"value": 25.0433926775449
+},
+{
+"iso3": "VIR",
+"country": "Virgin Islands (U.S.)",
+"year": 2025,
+"value": 1.58711393527412
+},
+{
+"iso3": "PSE",
+"country": "West Bank and Gaza",
+"year": 2022,
+"value": 6.34335105421142
+},
+{
+"iso3": "YEM",
+"country": "Yemen, Rep.",
+"year": 2025,
+"value": 31.6169333772096
+},
+{
+"iso3": "ZMB",
+"country": "Zambia",
+"year": 2025,
+"value": 54.5286060377699
+},
+{
+"iso3": "ZWE",
+"country": "Zimbabwe",
+"year": 2025,
+"value": 54.3115427595032
+}
+]
+}

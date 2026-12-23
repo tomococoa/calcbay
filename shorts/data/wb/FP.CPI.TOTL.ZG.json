@@ -2,7 +2,7 @@
 "code": "FP.CPI.TOTL.ZG",
 "name": "Inflation, consumer prices (annual %)",
 "source": "World Bank, World Development Indicators (CC BY 4.0)",
-"fetched": "2026-12-07",
+"fetched": "2026-12-23",
 "rows": [
 {
 "iso3": "AFG",
@@ -152,7 +152,7 @@
 "iso3": "BRN",
 "country": "Brunei Darussalam",
 "year": 2025,
-"value": -0.302994414446814
+"value": -0.302994414446761
 },
 {
 "iso3": "BGR",
@@ -206,7 +206,7 @@
 "iso3": "CAF",
 "country": "Central African Republic",
 "year": 2025,
-"value": 1.00198012768088
+"value": 1.00454995557559
 },
 {
 "iso3": "TCD",
@@ -254,7 +254,7 @@
 "iso3": "CRI",
 "country": "Costa Rica",
 "year": 2025,
-"value": -0.073671440596217
+"value": -0.0736714405962868
 },
 {
 "iso3": "CIV",
@@ -314,7 +314,7 @@
 "iso3": "ECU",
 "country": "Ecuador",
 "year": 2025,
-"value": 0.710469324989076
+"value": 0.710469324989001
 },
 {
 "iso3": "EGY",
@@ -331,8 +331,8 @@
 {
 "iso3": "GNQ",
 "country": "Equatorial Guinea",
-"year": 2024,
-"value": 2.92140227309103
+"year": 2025,
+"value": 2.36669518106645
 },
 {
 "iso3": "EST",
@@ -578,7 +578,7 @@
 "iso3": "LVA",
 "country": "Latvia",
 "year": 2025,
-"value": 3.74577316751945
+"value": 3.74577296511152
 },
 {
 "iso3": "LBN",
@@ -601,8 +601,8 @@
 {
 "iso3": "LBY",
 "country": "Libya",
-"year": 2025,
-"value": 1.84166666666702
+"year": 2024,
+"value": 2.12615766885025
 },
 {
 "iso3": "LTU",
@@ -614,7 +614,7 @@
 "iso3": "LUX",
 "country": "Luxembourg",
 "year": 2025,
-"value": 2.25723817871725
+"value": 2.25558784181066
 },
 {
 "iso3": "MAC",
@@ -686,7 +686,7 @@
 "iso3": "MDA",
 "country": "Moldova",
 "year": 2025,
-"value": 7.75904124001158
+"value": 7.75904124001151
 },
 {
 "iso3": "MNG",
@@ -733,8 +733,8 @@
 {
 "iso3": "NPL",
 "country": "Nepal",
-"year": 2025,
-"value": 2.65334269811436
+"year": 2016,
+"value": 8.7903433200464
 },
 {
 "iso3": "NLD",
@@ -878,7 +878,7 @@
 "iso3": "SMR",
 "country": "San Marino",
 "year": 2025,
-"value": 2.29519525025037
+"value": 2.29519525025029
 },
 {
 "iso3": "STP",
@@ -1010,7 +1010,7 @@
 "iso3": "CHE",
 "country": "Switzerland",
 "year": 2025,
-"value": 0.154376978290185
+"value": 0.154399231062563
 },
 {
 "iso3": "SYR",
@@ -1129,8 +1129,8 @@
 {
 "iso3": "VEN",
 "country": "Venezuela, RB",
-"year": 2016,
-"value": 254.948534781816
+"year": 2025,
+"value": 252.040194942073
 },
 {
 "iso3": "VNM",

@@ -2,7 +2,7 @@
 "code": "IT.NET.USER.ZS",
 "name": "Individuals using the Internet (% of population)",
 "source": "World Bank, World Development Indicators (CC BY 4.0)",
-"fetched": "2026-12-07",
+"fetched": "2026-12-23",
 "rows": [
 {
 "iso3": "AFG",
@@ -56,7 +56,7 @@
 "iso3": "ARM",
 "country": "Armenia",
 "year": 2024,
-"value": 81.33930206
+"value": 83.42620684
 },
 {
 "iso3": "ABW",
@@ -109,14 +109,14 @@
 {
 "iso3": "BLR",
 "country": "Belarus",
-"year": 2024,
-"value": 94.26182128
+"year": 2025,
+"value": 95.5295344
 },
 {
 "iso3": "BEL",
 "country": "Belgium",
-"year": 2024,
-"value": 95.77579144
+"year": 2025,
+"value": 96.46077578
 },
 {
 "iso3": "BLZ",
@@ -151,8 +151,8 @@
 {
 "iso3": "BIH",
 "country": "Bosnia and Herzegovina",
-"year": 2024,
-"value": 86.10091103
+"year": 2025,
+"value": 90.10842515
 },
 {
 "iso3": "BWA",
@@ -163,14 +163,14 @@
 {
 "iso3": "BRA",
 "country": "Brazil",
-"year": 2024,
-"value": 84.46347227
+"year": 2025,
+"value": 84.92315026
 },
 {
 "iso3": "VGB",
 "country": "British Virgin Islands",
 "year": 2017,
-"value": 77.7042682926829
+"value": 77.7042682927
 },
 {
 "iso3": "BRN",
@@ -181,8 +181,8 @@
 {
 "iso3": "BGR",
 "country": "Bulgaria",
-"year": 2024,
-"value": 82.438955
+"year": 2025,
+"value": 79.68352221
 },
 {
 "iso3": "BFA",
@@ -224,7 +224,7 @@
 "iso3": "CYM",
 "country": "Cayman Islands",
 "year": 2017,
-"value": 81.0676932508161
+"value": 81.0676932508
 },
 {
 "iso3": "CAF",
@@ -248,7 +248,7 @@
 "iso3": "CHN",
 "country": "China",
 "year": 2025,
-"value": 91.6
+"value": 91.8
 },
 {
 "iso3": "COL",
@@ -277,8 +277,8 @@
 {
 "iso3": "CRI",
 "country": "Costa Rica",
-"year": 2024,
-"value": 87.17019653
+"year": 2025,
+"value": 89.95280918
 },
 {
 "iso3": "CIV",
@@ -289,8 +289,8 @@
 {
 "iso3": "HRV",
 "country": "Croatia",
-"year": 2024,
-"value": 83.63240029
+"year": 2025,
+"value": 85.90072913
 },
 {
 "iso3": "CUB",
@@ -302,7 +302,7 @@
 "iso3": "CUW",
 "country": "Curacao",
 "year": 2017,
-"value": 68.1272162511339
+"value": 68.1272162511
 },
 {
 "iso3": "CYP",
@@ -313,8 +313,8 @@
 {
 "iso3": "CZE",
 "country": "Czechia",
-"year": 2024,
-"value": 87.68776014
+"year": 2025,
+"value": 88.46604907
 },
 {
 "iso3": "DNK",
@@ -343,8 +343,8 @@
 {
 "iso3": "ECU",
 "country": "Ecuador",
-"year": 2024,
-"value": 77.17273115
+"year": 2025,
+"value": 80.07074816
 },
 {
 "iso3": "EGY",
@@ -355,8 +355,8 @@
 {
 "iso3": "SLV",
 "country": "El Salvador",
-"year": 2024,
-"value": 66.47769928
+"year": 2025,
+"value": 82.24387
 },
 {
 "iso3": "GNQ",
@@ -392,7 +392,7 @@
 "iso3": "FRO",
 "country": "Faroe Islands",
 "year": 2017,
-"value": 97.5819589384468
+"value": 97.5819589384
 },
 {
 "iso3": "FJI",
@@ -403,20 +403,20 @@
 {
 "iso3": "FIN",
 "country": "Finland",
-"year": 2024,
-"value": 93.72405196
+"year": 2025,
+"value": 94.12793151
 },
 {
 "iso3": "FRA",
 "country": "France",
-"year": 2024,
-"value": 88.65381638
+"year": 2025,
+"value": 89.58614784
 },
 {
 "iso3": "PYF",
 "country": "French Polynesia",
 "year": 2017,
-"value": 72.7038953132942
+"value": 72.7038953133
 },
 {
 "iso3": "GAB",
@@ -428,7 +428,7 @@
 "iso3": "GMB",
 "country": "Gambia, The",
 "year": 2024,
-"value": 49.49430084
+"value": 57.1003917
 },
 {
 "iso3": "GEO",
@@ -439,8 +439,8 @@
 {
 "iso3": "DEU",
 "country": "Germany",
-"year": 2024,
-"value": 93.49999579
+"year": 2025,
+"value": 94.58132765
 },
 {
 "iso3": "GHA",
@@ -452,19 +452,19 @@
 "iso3": "GIB",
 "country": "Gibraltar",
 "year": 2016,
-"value": 94.4444715818151
+"value": 94.4444715818
 },
 {
 "iso3": "GRC",
 "country": "Greece",
-"year": 2024,
-"value": 86.26968886
+"year": 2025,
+"value": 89.15316116
 },
 {
 "iso3": "GRL",
 "country": "Greenland",
 "year": 2017,
-"value": 69.4824617821988
+"value": 69.4824617822
 },
 {
 "iso3": "GRD",
@@ -476,7 +476,7 @@
 "iso3": "GUM",
 "country": "Guam",
 "year": 2017,
-"value": 80.5054655600831
+"value": 80.5054655601
 },
 {
 "iso3": "GTM",
@@ -523,8 +523,8 @@
 {
 "iso3": "HUN",
 "country": "Hungary",
-"year": 2024,
-"value": 93.77898628
+"year": 2025,
+"value": 92.80462302
 },
 {
 "iso3": "ISL",
@@ -541,8 +541,8 @@
 {
 "iso3": "IDN",
 "country": "Indonesia",
-"year": 2024,
-"value": 72.78075544
+"year": 2025,
+"value": 77.63236222
 },
 {
 "iso3": "IRN",
@@ -571,8 +571,8 @@
 {
 "iso3": "ITA",
 "country": "Italy",
-"year": 2024,
-"value": 89.2207202
+"year": 2025,
+"value": 90.31610826
 },
 {
 "iso3": "JAM",
@@ -619,14 +619,14 @@
 {
 "iso3": "KOR",
 "country": "Korea, Rep.",
-"year": 2024,
-"value": 97.89563777
+"year": 2025,
+"value": 96.09182149
 },
 {
 "iso3": "XKX",
 "country": "Kosovo",
 "year": 2018,
-"value": 89.4430319734879
+"value": 89.4430319735
 },
 {
 "iso3": "KWT",
@@ -649,8 +649,8 @@
 {
 "iso3": "LVA",
 "country": "Latvia",
-"year": 2024,
-"value": 92.70757011
+"year": 2025,
+"value": 94.42774547
 },
 {
 "iso3": "LBN",
@@ -715,8 +715,8 @@
 {
 "iso3": "MYS",
 "country": "Malaysia",
-"year": 2024,
-"value": 98.0206059
+"year": 2025,
+"value": 98.28006046
 },
 {
 "iso3": "MDV",
@@ -787,14 +787,14 @@
 {
 "iso3": "MNE",
 "country": "Montenegro",
-"year": 2024,
-"value": 88.88258428
+"year": 2025,
+"value": 94.10788648
 },
 {
 "iso3": "MAR",
 "country": "Morocco",
 "year": 2024,
-"value": 91.2
+"value": 91.18130964
 },
 {
 "iso3": "MOZ",
@@ -836,7 +836,7 @@
 "iso3": "NCL",
 "country": "New Caledonia",
 "year": 2017,
-"value": 82.0058408035186
+"value": 82.0058408035
 },
 {
 "iso3": "NZL",
@@ -853,8 +853,8 @@
 {
 "iso3": "NER",
 "country": "Niger",
-"year": 2024,
-"value": 15.55760002
+"year": 2025,
+"value": 39.46909388
 },
 {
 "iso3": "NGA",
@@ -890,7 +890,7 @@
 "iso3": "PAK",
 "country": "Pakistan",
 "year": 2024,
-"value": 57.253
+"value": 57.25275059
 },
 {
 "iso3": "PLW",
@@ -913,8 +913,8 @@
 {
 "iso3": "PRY",
 "country": "Paraguay",
-"year": 2024,
-"value": 81.57806793
+"year": 2025,
+"value": 85.35536962
 },
 {
 "iso3": "PER",
@@ -931,14 +931,14 @@
 {
 "iso3": "POL",
 "country": "Poland",
-"year": 2024,
-"value": 88.58496367
+"year": 2025,
+"value": 89.65309231
 },
 {
 "iso3": "PRT",
 "country": "Portugal",
-"year": 2024,
-"value": 88.48704454
+"year": 2025,
+"value": 89.45162427
 },
 {
 "iso3": "PRI",
@@ -955,14 +955,14 @@
 {
 "iso3": "ROU",
 "country": "Romania",
-"year": 2024,
-"value": 91.29048551
+"year": 2025,
+"value": 93.15054174
 },
 {
 "iso3": "RUS",
 "country": "Russian Federation",
-"year": 2024,
-"value": 94.36495368
+"year": 2025,
+"value": 95.56605136
 },
 {
 "iso3": "RWA",
@@ -998,13 +998,13 @@
 "iso3": "SEN",
 "country": "Senegal",
 "year": 2024,
-"value": 60.11780167
+"value": 62.25700961
 },
 {
 "iso3": "SRB",
 "country": "Serbia",
-"year": 2024,
-"value": 87.69071294
+"year": 2025,
+"value": 90.04391844
 },
 {
 "iso3": "SYC",
@@ -1021,8 +1021,8 @@
 {
 "iso3": "SGP",
 "country": "Singapore",
-"year": 2024,
-"value": 94.37757178
+"year": 2025,
+"value": 97.36776388
 },
 {
 "iso3": "SVK",
@@ -1033,8 +1033,8 @@
 {
 "iso3": "SVN",
 "country": "Slovenia",
-"year": 2024,
-"value": 90.76355487
+"year": 2025,
+"value": 91.56706052
 },
 {
 "iso3": "SLB",
@@ -1063,14 +1063,14 @@
 {
 "iso3": "ESP",
 "country": "Spain",
-"year": 2024,
-"value": 95.7574516
+"year": 2025,
+"value": 96.30618568
 },
 {
 "iso3": "LKA",
 "country": "Sri Lanka",
 "year": 2024,
-"value": 54.59
+"value": 49.9
 },
 {
 "iso3": "KNA",
@@ -1135,8 +1135,8 @@
 {
 "iso3": "THA",
 "country": "Thailand",
-"year": 2024,
-"value": 90.86718789
+"year": 2025,
+"value": 92.2589385
 },
 {
 "iso3": "TLS",
@@ -1165,8 +1165,8 @@
 {
 "iso3": "TUN",
 "country": "Tunisia",
-"year": 2024,
-"value": 76.5
+"year": 2025,
+"value": 77.7
 },
 {
 "iso3": "TUR",
@@ -1207,7 +1207,7 @@
 {
 "iso3": "ARE",
 "country": "United Arab Emirates",
-"year": 2024,
+"year": 2025,
 "value": 100
 },
 {
@@ -1249,14 +1249,14 @@
 {
 "iso3": "VNM",
 "country": "Viet Nam",
-"year": 2024,
-"value": 84.15
+"year": 2025,
+"value": 87.12
 },
 {
 "iso3": "VIR",
 "country": "Virgin Islands (U.S.)",
 "year": 2017,
-"value": 64.3774942980087
+"value": 64.377494298
 },
 {
 "iso3": "PSE",
@@ -1273,8 +1273,8 @@
 {
 "iso3": "ZMB",
 "country": "Zambia",
-"year": 2024,
-"value": 17.10099983
+"year": 2025,
+"value": 29.7
 },
 {
 "iso3": "ZWE",

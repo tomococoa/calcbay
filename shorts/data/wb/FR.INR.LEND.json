@@ -2,7 +2,7 @@
 "code": "FR.INR.LEND",
 "name": "Lending interest rate (%)",
 "source": "World Bank, World Development Indicators (CC BY 4.0)",
-"fetched": "2026-12-07",
+"fetched": "2026-12-23",
 "rows": [
 {
 "iso3": "AFG",
@@ -374,7 +374,7 @@
 "iso3": "JAM",
 "country": "Jamaica",
 "year": 2025,
-"value": 12.1411696530584
+"value": 11.8802055920878
 },
 {
 "iso3": "JPN",
@@ -559,8 +559,8 @@
 {
 "iso3": "NZL",
 "country": "New Zealand",
-"year": 2025,
-"value": 0
+"year": 2017,
+"value": 4.76
 },
 {
 "iso3": "NIC",
@@ -746,7 +746,7 @@
 "iso3": "LCA",
 "country": "St. Lucia",
 "year": 2025,
-"value": 6.2511965
+"value": 6.25092075
 },
 {
 "iso3": "VCT",
@@ -854,7 +854,7 @@
 "iso3": "VUT",
 "country": "Vanuatu",
 "year": 2025,
-"value": 8.44888888888889
+"value": 8.43583333333333
 },
 {
 "iso3": "VEN",

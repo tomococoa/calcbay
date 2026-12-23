@@ -2,7 +2,7 @@
 "code": "EN.GHG.CO2.PC.CE.AR5",
 "name": "Carbon dioxide (CO2) emissions excluding LULUCF per capita (t CO2e/capita)",
 "source": "World Bank, World Development Indicators (CC BY 4.0)",
-"fetched": "2026-12-07",
+"fetched": "2026-12-23",
 "rows": [
 {
 "iso3": "AFG",
@@ -50,13 +50,13 @@
 "iso3": "ARM",
 "country": "Armenia",
 "year": 2024,
-"value": 2.47028185264546
+"value": 2.47011899660481
 },
 {
 "iso3": "ABW",
 "country": "Aruba",
 "year": 2024,
-"value": 5.14838649937497
+"value": 5.14738557250778
 },
 {
 "iso3": "AUS",
@@ -110,7 +110,7 @@
 "iso3": "BEL",
 "country": "Belgium",
 "year": 2024,
-"value": 7.30661519351762
+"value": 7.31174141135378
 },
 {
 "iso3": "BLZ",
@@ -284,7 +284,7 @@
 "iso3": "HRV",
 "country": "Croatia",
 "year": 2024,
-"value": 4.83151414825927
+"value": 4.8314729091599
 },
 {
 "iso3": "CUB",
@@ -380,7 +380,7 @@
 "iso3": "FRO",
 "country": "Faroe Islands",
 "year": 2024,
-"value": 0.0384333821376281
+"value": 0.0384453435366055
 },
 {
 "iso3": "FJI",
@@ -398,7 +398,7 @@
 "iso3": "FRA",
 "country": "France",
 "year": 2024,
-"value": 4.00355772602595
+"value": 3.9905009239276
 },
 {
 "iso3": "PYF",
@@ -422,7 +422,7 @@
 "iso3": "GEO",
 "country": "Georgia",
 "year": 2024,
-"value": 3.53241610924853
+"value": 3.44199564900917
 },
 {
 "iso3": "DEU",
@@ -446,7 +446,7 @@
 "iso3": "GRC",
 "country": "Greece",
 "year": 2024,
-"value": 5.04642227577271
+"value": 5.06154298465884
 },
 {
 "iso3": "GRL",
@@ -548,7 +548,7 @@
 "iso3": "IRL",
 "country": "Ireland",
 "year": 2024,
-"value": 6.03605774131313
+"value": 6.03584520328096
 },
 {
 "iso3": "ISR",
@@ -560,7 +560,7 @@
 "iso3": "ITA",
 "country": "Italy",
 "year": 2024,
-"value": 5.07573834102673
+"value": 5.07533861725495
 },
 {
 "iso3": "JAM",
@@ -632,7 +632,7 @@
 "iso3": "LVA",
 "country": "Latvia",
 "year": 2024,
-"value": 3.647774745944
+"value": 3.64105115079938
 },
 {
 "iso3": "LBN",
@@ -746,13 +746,13 @@
 "iso3": "MDA",
 "country": "Moldova",
 "year": 2024,
-"value": 3.41675873098598
+"value": 3.41710864841011
 },
 {
 "iso3": "MNG",
 "country": "Mongolia",
 "year": 2024,
-"value": 7.84665630954259
+"value": 7.82508884558876
 },
 {
 "iso3": "MAR",
@@ -842,7 +842,7 @@
 "iso3": "NOR",
 "country": "Norway",
 "year": 2024,
-"value": 7.17830173255862
+"value": 7.17831075008542
 },
 {
 "iso3": "OMN",
@@ -902,7 +902,7 @@
 "iso3": "PRT",
 "country": "Portugal",
 "year": 2024,
-"value": 3.32476489948602
+"value": 3.14783788820343
 },
 {
 "iso3": "PRI",
@@ -914,13 +914,13 @@
 "iso3": "QAT",
 "country": "Qatar",
 "year": 2024,
-"value": 47.3321641445828
+"value": 43.030789653923
 },
 {
 "iso3": "ROU",
 "country": "Romania",
 "year": 2024,
-"value": 3.72055055783694
+"value": 3.71985546956752
 },
 {
 "iso3": "RUS",
@@ -1010,7 +1010,7 @@
 "iso3": "ESP",
 "country": "Spain",
 "year": 2024,
-"value": 4.50540688376633
+"value": 4.50308789974939
 },
 {
 "iso3": "LKA",
@@ -1058,13 +1058,13 @@
 "iso3": "CHE",
 "country": "Switzerland",
 "year": 2024,
-"value": 3.74568795220564
+"value": 3.7452462870743
 },
 {
 "iso3": "SYR",
 "country": "Syrian Arab Republic",
 "year": 2024,
-"value": 1.27467701221914
+"value": 1.27652391033785
 },
 {
 "iso3": "TJK",
