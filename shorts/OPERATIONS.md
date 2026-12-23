@@ -10,6 +10,12 @@ Owner only does sign-ups that need personal info. Do not ask the owner questions
 - `python3 shorts/make.py <id>` now makes the **map format** (`shorts/mapclimb.py`): the question in big type from frame 0, one country at a time
   filled with its flag, climbing to the real #1. The old list is only for a spec with `layout="bars"`; do not use it for new videos.
 - Per topic, add to the dict in `shorts/specs.py`: `hook` (3–6 words, a question), `label` (short metric name), `yt` (title). Without them generic text is used.
+- Topics that kept viewers best so far (small numbers): a surprising low or high in everyday life (lowest birth rates 37.5%, oldest populations 15.6%).
+  Worst: things people think they already know or cannot picture (inflation 2.7%, most populated 3.6%, most crowded 5.0%).
+  So pick questions a child could picture (men, farmland, own boss, forest), and check that the #1 is not the obvious guess.
+- Titles are a question with the surprising number or word in capitals, matching the question on screen. No "Top 10", no year, no "(% of GDP)".
+- If a well-known country is missing from the data because it is too old (e.g. North Korea in phones), do not use the topic: the #1 would be wrong.
+- Next topics are ready at the end of `specs.py` (added 2026-12-24, stills checked): most-men, lowest-tax, own-boss, most-women, most-broadband, most-farmland, most-protected-land.
 - Flags: `shorts/data/flags/<iso2>.svg` (flag-icons, MIT). A missing flag stops the render with its name: add the file, do not skip the country.
 - Needs Pillow, numpy, cairosvg (`python3 -m pip install cairosvg`) and ffmpeg. One video is about 500 frames: run up to 4 in the background, not in one foreground call.
 - Look at two stills before uploading: `python3 shorts/mapclimb.py <id> --at 0.03,18`. A stranger must get the question from the first one alone.
