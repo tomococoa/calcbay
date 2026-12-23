@@ -9,13 +9,13 @@ tools from the same category, then with any other tools.
 RELATED = {
     "salary-to-hourly": ["hourly-to-salary", "raise-calculator", "overtime-pay-calculator", "time-card-calculator"],
     "hourly-to-salary": ["salary-to-hourly", "overtime-pay-calculator", "time-card-calculator", "raise-calculator"],
-    "loan-payment-calculator": ["mortgage-calculator", "auto-loan-calculator", "credit-card-payoff-calculator", "compound-interest-calculator"],
-    "compound-interest-calculator": ["savings-goal-calculator", "apy-calculator", "cd-calculator", "retirement-savings-calculator"],
+    "loan-payment-calculator": ["mortgage-calculator", "auto-loan-calculator", "credit-card-payoff-calculator", "simple-interest-calculator"],
+    "compound-interest-calculator": ["savings-goal-calculator", "simple-interest-calculator", "apy-calculator", "cd-calculator"],
     "percentage-calculator": ["discount-calculator", "sales-tax-calculator", "fraction-calculator", "ratio-calculator"],
     "tip-calculator": ["percentage-calculator", "sales-tax-calculator", "discount-calculator", "fuel-cost-calculator"],
     "age-calculator": ["days-between-dates", "date-calculator", "retirement-savings-calculator", "bmi-calculator"],
     "days-between-dates": ["date-calculator", "age-calculator", "time-card-calculator", "savings-goal-calculator"],
-    "mortgage-calculator": ["loan-payment-calculator", "auto-loan-calculator", "savings-goal-calculator", "credit-card-payoff-calculator"],
+    "mortgage-calculator": ["loan-payment-calculator", "rent-vs-buy-calculator", "auto-loan-calculator", "savings-goal-calculator"],
     "auto-loan-calculator": ["loan-payment-calculator", "sales-tax-calculator", "fuel-cost-calculator", "mortgage-calculator"],
     "credit-card-payoff-calculator": ["loan-payment-calculator", "savings-goal-calculator", "compound-interest-calculator", "percentage-calculator"],
     "savings-goal-calculator": ["compound-interest-calculator", "cd-calculator", "retirement-savings-calculator", "inflation-calculator"],
@@ -40,6 +40,8 @@ RELATED = {
     "electricity-cost-calculator": ["fuel-cost-calculator", "concrete-calculator", "square-footage-calculator", "percentage-calculator"],
     "grade-calculator": ["gpa-calculator", "percentage-calculator", "fraction-calculator", "days-between-dates"],
     "cd-calculator": ["apy-calculator", "compound-interest-calculator", "savings-goal-calculator", "inflation-calculator"],
+    "simple-interest-calculator": ["compound-interest-calculator", "loan-payment-calculator", "apy-calculator", "cd-calculator"],
+    "rent-vs-buy-calculator": ["mortgage-calculator", "savings-goal-calculator", "loan-payment-calculator", "inflation-calculator"],
     "apy-calculator": ["cd-calculator", "compound-interest-calculator", "savings-goal-calculator", "loan-payment-calculator"],
 }
 
