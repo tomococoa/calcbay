@@ -114,31 +114,36 @@
       "id": "biggest-savers",
       "status": "scheduled",
       "scheduled": "2026-12-26 08:00 JST",
-      "youtube_id": "RN9vU4Bg--Q"
+      "youtube_id": "-Bgxltx9o_U",
+      "renderer": "shorts/mapclimb.py"
     },
     {
       "id": "most-electricity-use",
       "status": "scheduled",
       "scheduled": "2026-12-27 08:00 JST",
-      "youtube_id": "8fS6N_diUKw"
+      "youtube_id": "GDU8_jFmYms",
+      "renderer": "shorts/mapclimb.py"
     },
     {
       "id": "highest-tax-revenue",
       "status": "scheduled",
       "scheduled": "2026-12-28 08:00 JST",
-      "youtube_id": "iz17n_ivptI"
+      "youtube_id": "zShKcjo5h9Y",
+      "renderer": "shorts/mapclimb.py"
     },
     {
       "id": "women-in-workforce",
       "status": "scheduled",
       "scheduled": "2026-12-29 08:00 JST",
-      "youtube_id": "4z9jzHs_Paw"
+      "youtube_id": "rl3qDz7ZttU",
+      "renderer": "shorts/mapclimb.py"
     },
     {
       "id": "most-forested",
       "status": "scheduled",
       "scheduled": "2026-12-30 08:00 JST",
-      "youtube_id": "QF6X1KIcIc4"
+      "youtube_id": "irnyDHjsqbI",
+      "renderer": "shorts/mapclimb.py"
     },
     {
       "id": "shortest-life-expectancy",
