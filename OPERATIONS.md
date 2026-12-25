@@ -64,8 +64,8 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - [x] cd-calculator, apy-calculator
 - [x] simple-interest-calculator
 - [x] rent-vs-buy-calculator
-- [ ] debt-to-income-calculator
-- [ ] break-even-calculator (units/sales to break even, contribution margin)
+- [x] debt-to-income-calculator
+- [x] break-even-calculator (units/sales to break even, contribution margin)
 - [ ] markup-calculator (markup vs margin, price from cost)
 - [ ] mileage-reimbursement-calculator (miles × rate; IRS standard mileage rate, cite IRS)
 - [ ] pace-calculator (running pace per mile/km, finish time)
@@ -89,6 +89,8 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - Gmail: only `(from:google.com subject:(AdSense OR "Search Console")) newer_than:4d` and GitHub Pages build failures `from:github.com calcbay newer_than:4d`. Never read other mail. Never send, delete or label mail. Do not read verification-code mails.
 
 ## Run log (newest first, 1–3 lines each)
+- 2026-12-25: Added debt-to-income-calculator (front/back-end DTI, room at a target; cites CFPB and Fannie Mae Selling Guide B3-6-02 04/02/2025: 36%/45% manual, 50% DU) and break-even-calculator (units, sales, CM ratio, profit target, margin of safety) in tools_more11.py, with icons, charts and related links. Now 38 tools.
+  Gmail: only the 12/22 calcbaytools.com Search Console verification mail, no build failures. `site:calcbaytools.com` still shows no CalcBay pages.
 - 2026-12-24: Site-wide redesign on the owner's request (home page, tool pages, charts, next steps, partner card slot). Calculations, URLs, titles, analytics and structured data unchanged; all 36 tools compared old vs new. No tools added, no partner links yet. See "Design" and "Earning places".
 - 2026-12-23: Added simple-interest-calculator (solve I/P/r/t, years/months/days, 365/360 basis) and rent-vs-buy-calculator (equal-spending net worth comparison, break-even year; taxes/PMI excluded) in tools_more10.py. Now 36 tools. Live on calcbaytools.com.
   Gmail: only the calcbaytools.com Search Console verification mail (12/22), no build failures. `site:calcbaytools.com` still shows no CalcBay pages.
