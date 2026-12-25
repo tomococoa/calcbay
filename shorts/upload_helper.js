@@ -26,14 +26,15 @@ window.__up2 = async function(id,date){
  await waitFor(()=>document.querySelector('ytcp-uploads-dialog'),20000); await sleep(2000);
  const inp=[...document.querySelectorAll('input[type=file]')].find(i=>i.id!=='file-loader'); if(!inp) return {err:'noinput',id};
  const dt=new DataTransfer(); dt.items.add(file); inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true}));
- await waitFor(()=>[...document.querySelectorAll('#textbox[contenteditable=true]')].filter(vis).length>=2 && vis(document.querySelector('#next-button')),90000);
+ await waitFor(()=>[...document.querySelectorAll('#textbox[contenteditable=true]')].filter(vis).length>=2 && vis(document.querySelector('#next-button')),300000); // 2026-12-25: hidden pane is slow, 90s timed out
  await sleep(1500); const f=window.__fill(id);
  if(!f[1].startsWith(window.__meta.find(x=>x.id===id).title.slice(0,20))) return {err:'title',id};
  for(let i=0;i<3;i++){document.querySelector('#next-button').click(); await sleep(1500);}
  await waitFor(()=>vis(document.querySelector('#second-container-expand-button'))); document.querySelector('#second-container-expand-button').click(); await sleep(1200);
  for(let k=0;k<3 && document.querySelector('#datepicker-trigger').innerText.trim()!==date;k++){
-   document.querySelector('#datepicker-trigger').click(); await sleep(800);
-   const di=[...document.querySelectorAll('ytcp-date-picker input, tp-yt-paper-dialog input')].filter(vis).find(e=>/\d{4}\/\d/.test(e.value)); await typeInto(di,date);
+   document.querySelector('#datepicker-trigger').click(); let di; // 2026-12-25: wait for the picker input (was undefined after 800ms)
+   for(let j=0;j<20 && !(di=[...document.querySelectorAll('input')].filter(vis).find(e=>/^\d{4}\/\d/.test(e.value)));j++) await sleep(300);
+   if(!di) continue; await typeInto(di,date);
    document.querySelector('#datepicker-trigger').click(); await sleep(1200);
  }
  const ti=[...document.querySelectorAll('#time-of-day-container input')].find(vis);
@@ -43,7 +44,9 @@ window.__up2 = async function(id,date){
  }
  const d=document.querySelector('#datepicker-trigger').innerText.trim(), t=ti.value;
  if(d!==date||t!=='8:00') return {err:'mismatch',id,d,t};
- document.querySelector('#done-button').click(); await sleep(4000); await closeAll();
+ document.querySelector('#done-button').click(); await sleep(5000);
+ if(/1日のアップロード数の上限/.test(document.body.innerText)) return {err:'daily-limit',id};
+ await closeAll();
  return {ok:id,date};
 };
 // window.__jobs = [[id,'YYYY/MM/DD'], ...]  (fill from shorts/queue.json: status != scheduled)

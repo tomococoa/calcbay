@@ -196,38 +196,50 @@
     },
     {
       "id": "most-men",
-      "status": "rendered",
-      "renderer": "shorts/mapclimb.py"
+      "status": "scheduled",
+      "renderer": "shorts/mapclimb.py",
+      "scheduled": "2027-01-08 08:00 JST",
+      "youtube_id": "KOKZZIkQqkk"
     },
     {
       "id": "lowest-tax",
-      "status": "rendered",
-      "renderer": "shorts/mapclimb.py"
+      "status": "scheduled",
+      "renderer": "shorts/mapclimb.py",
+      "scheduled": "2027-01-09 08:00 JST",
+      "youtube_id": "BUHYX_CIeRs"
     },
     {
       "id": "own-boss",
-      "status": "rendered",
-      "renderer": "shorts/mapclimb.py"
+      "status": "scheduled",
+      "renderer": "shorts/mapclimb.py",
+      "scheduled": "2027-01-10 08:00 JST",
+      "youtube_id": "sxd__87O-tA"
     },
     {
       "id": "most-women",
-      "status": "rendered",
-      "renderer": "shorts/mapclimb.py"
+      "status": "scheduled",
+      "renderer": "shorts/mapclimb.py",
+      "scheduled": "2027-01-11 08:00 JST",
+      "youtube_id": "_4lGWCDT7Y4"
     },
     {
       "id": "most-broadband",
-      "status": "rendered",
-      "renderer": "shorts/mapclimb.py"
+      "status": "scheduled",
+      "renderer": "shorts/mapclimb.py",
+      "scheduled": "2027-01-13 08:00 JST",
+      "youtube_id": "d0aTochpDAU"
     },
     {
       "id": "most-farmland",
       "status": "rendered",
-      "renderer": "shorts/mapclimb.py"
+      "renderer": "shorts/mapclimb.py",
+      "note": "2026-12-25: daily upload limit hit; free dates 2027-01-12 and 2027-01-14"
     },
     {
       "id": "most-protected-land",
       "status": "rendered",
-      "renderer": "shorts/mapclimb.py"
+      "renderer": "shorts/mapclimb.py",
+      "note": "2026-12-25: daily upload limit hit; free dates 2027-01-12 and 2027-01-14"
     }
   ]
 }
