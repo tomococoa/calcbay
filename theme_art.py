@@ -41,6 +41,8 @@ ICONS = {
     "inflation-calculator": _i('<path d="M8 16h32l-3 21H11z"/>', '<path d="M4 16h40M8 16l3 19a4 4 0 0 0 4 3h18a4 4 0 0 0 4-3l3-19M17 16l5-10M31 16L26 6"/><path d="M24 33V22M19.5 26L24 21.5l4.5 4.5"/>'),
     "cd-calculator": _i('<rect x="6" y="9" width="36" height="25" rx="4"/>', '<rect x="6" y="9" width="36" height="25" rx="4"/><path d="M13 17h13M13 23h8"/><circle cx="32" cy="27" r="6"/><path d="M28.5 32v10l3.5-2.5 3.5 2.5V32"/>'),
     "apy-calculator": _i('<circle cx="24" cy="24" r="12"/>', '<path d="M40 20A17 17 0 0 0 10 14M8 28a17 17 0 0 0 30 6M10 6v8h8M38 42v-8h-8"/><path d="M19.5 28.5l9-9"/>', '<circle cx="20" cy="20.5" r="2"/><circle cx="28" cy="27.5" r="2"/>'),
+    "debt-to-income-calculator": _i('<path d="M24 24V7a17 17 0 0 1 14.7 25.5z"/>', '<circle cx="24" cy="24" r="17"/><path d="M24 7v17l14.7 8.5"/><path d="M11 39l4-4M33 9l4-4"/>'),
+    "break-even-calculator": _i('<path d="M7 40L41 12v28z"/>', '<path d="M7 40h34M7 40V8M7 40L41 12M7 26l34 6"/><circle cx="24" cy="29" r="3.5"/>'),
     "rent-vs-buy-calculator": _i('<path d="M3 20l10-9 10 9v13H3z"/>', '<path d="M24 5v38M3 21l10-9 7 6.3M6 19v14h14"/><path d="M11 33v-7h4v7"/><circle cx="34" cy="17" r="5"/><path d="M34 22v14M34 29h5M34 35h4"/>'),
     # math
     "percentage-calculator": _i('<circle cx="24" cy="24" r="17"/>', '<circle cx="24" cy="24" r="17"/><path d="M17.5 30.5l13-13"/><circle cx="18.5" cy="18.5" r="2.7"/><circle cx="29.5" cy="29.5" r="2.7"/>'),

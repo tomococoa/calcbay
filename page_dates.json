@@ -19,6 +19,10 @@
   "date": "2026-12-11",
   "hash": "990382ded10e3495"
  },
+ "break-even-calculator": {
+  "date": "2026-12-25",
+  "hash": "72ec4406877a6827"
+ },
  "calorie-calculator": {
   "date": "2026-12-11",
   "hash": "7e77f8477097534f"
@@ -51,6 +55,10 @@
   "date": "2026-12-22",
   "hash": "b1a79598890e5dc3"
  },
+ "debt-to-income-calculator": {
+  "date": "2026-12-25",
+  "hash": "25a389c31cc41e15"
+ },
  "discount-calculator": {
   "date": "2026-12-22",
   "hash": "43692f81a2fd8a90"
@@ -76,8 +84,8 @@
   "hash": "4ee62ef2c3255a69"
  },
  "home": {
-  "date": "2026-12-23",
-  "hash": "f447adb9281b0314"
+  "date": "2026-12-25",
+  "hash": "6327ef8a93ca4531"
  },
  "hourly-to-salary": {
   "date": "2026-12-22",

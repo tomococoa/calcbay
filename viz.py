@@ -27,6 +27,8 @@ VIZ = {
     "apy-calculator": f"V.bars('Stated rate and what it really pays',[['Interest rate',V.row('Interest rate')],['APY',V.row('APY'),1]],{_PCT})",
     "rent-vs-buy-calculator": "(()=>{const x=[1,3,5,7,10,15,20,30];return V.lines('Net worth from each choice',x,[['Buy',x.map(y=>V.row('Year '+y))],['Rent',x.map(y=>V.row('Year '+y,2))]],v=>'Year '+v)})()",
     "percentage-calculator": "(()=>{const a=num('a1'),b=num('b1');return a>0&&a<100&&b>0?V.split(fmt(a,2)+'% of '+fmt(b,2),[['That share',a*b/100],['The rest',b-a*b/100]],v=>fmt(v,2)):''})()",
+    "debt-to-income-calculator": "V.split('Where gross monthly income goes',[['Housing',V.row('Housing payment')],['Other debts',V.row('Other monthly debts')],['Left after debts',V.row('Left after debt payments')]])",
+    "break-even-calculator": "(()=>{const F=V.row('Fixed costs'),p=V.row('Price per unit'),v=V.row('Variable cost per unit'),b=V.row('Exact break-even units');if(!(b>0))return'';const m=Math.max(4,Math.ceil(b*2)),k=Math.max(1,Math.ceil(m/60)),x=[];for(let i=0;i<m;i+=k)x.push(i);x.push(m);return V.lines('Sales and total costs by units sold',x,[['Sales',x.map(u=>u*p)],['Total costs',x.map(u=>F+u*v)]],(u,l)=>fmt(u,0)+(l?' units':''))})()",
     "discount-calculator": "V.split('What happens to the original price',[['You pay',V.big()],['You save',V.row('You save')]])",
     "ratio-calculator": "(()=>{const a=num('a'),b=num('b');return a>0&&b>0?V.split('Shares of the total',[['A',a],['B',b]],v=>fmt(v,4)):''})()",
     "days-between-dates": "V.split('Weekdays and weekends',[['Weekdays',V.row('Weekdays')],['Weekend days',V.row('Weekend days')]],v=>fmt(v,0)+' days')",
