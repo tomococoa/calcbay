@@ -193,6 +193,41 @@
       "scheduled": "2027-01-07 08:00 JST",
       "youtube_id": "An84M51CmfY",
       "renderer": "shorts/mapclimb.py"
+    },
+    {
+      "id": "most-men",
+      "status": "rendered",
+      "renderer": "shorts/mapclimb.py"
+    },
+    {
+      "id": "lowest-tax",
+      "status": "rendered",
+      "renderer": "shorts/mapclimb.py"
+    },
+    {
+      "id": "own-boss",
+      "status": "rendered",
+      "renderer": "shorts/mapclimb.py"
+    },
+    {
+      "id": "most-women",
+      "status": "rendered",
+      "renderer": "shorts/mapclimb.py"
+    },
+    {
+      "id": "most-broadband",
+      "status": "rendered",
+      "renderer": "shorts/mapclimb.py"
+    },
+    {
+      "id": "most-farmland",
+      "status": "rendered",
+      "renderer": "shorts/mapclimb.py"
+    },
+    {
+      "id": "most-protected-land",
+      "status": "rendered",
+      "renderer": "shorts/mapclimb.py"
     }
   ]
 }
