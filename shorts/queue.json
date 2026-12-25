@@ -1,245 +1,247 @@
 {
-  "note": "status: on_pc/rendered -> scheduled. One video per day at 08:00 JST (= 18:00 New York previous day). Channel: https://www.youtube.com/@calcbaydata (UCYdV0F3TGDf-MhvZkTLsCKA). Unverified channel: max 10 uploads per 24h.",
-  "queue": [
-    {
-      "id": "richest-gdp-per-capita",
-      "status": "scheduled",
-      "scheduled": "2026-12-08 08:00 JST",
-      "youtube_id": "55jpnMvAA9w"
-    },
-    {
-      "id": "lowest-birth-rates",
-      "status": "scheduled",
-      "scheduled": "2026-12-09 08:00 JST",
-      "youtube_id": "bbkCpDH2WVY"
-    },
-    {
-      "id": "biggest-economies",
-      "status": "scheduled",
-      "scheduled": "2026-12-10 08:00 JST",
-      "youtube_id": "8vTyEIZArng"
-    },
-    {
-      "id": "longest-life-expectancy",
-      "status": "deleted",
-      "scheduled": "2026-12-11 08:00 JST",
-      "youtube_id": "ovCxZ-160Xw",
-      "note": "0 views after 10 days; deleted 2026-12-22, remade as life-expectancy-climb"
-    },
-    {
-      "id": "highest-inflation",
-      "status": "scheduled",
-      "scheduled": "2026-12-12 08:00 JST",
-      "youtube_id": "fdUWGm95jJo"
-    },
-    {
-      "id": "most-populated",
-      "status": "scheduled",
-      "scheduled": "2026-12-13 08:00 JST",
-      "youtube_id": "vtKrJ1wiYyY"
-    },
-    {
-      "id": "biggest-military-budgets",
-      "status": "scheduled",
-      "scheduled": "2026-12-14 08:00 JST",
-      "youtube_id": "kUTksvMBZ84"
-    },
-    {
-      "id": "oldest-populations",
-      "status": "scheduled",
-      "scheduled": "2026-12-15 08:00 JST",
-      "youtube_id": "bSwKeq_tQko"
-    },
-    {
-      "id": "highest-co2-per-person",
-      "status": "scheduled",
-      "scheduled": "2026-12-16 08:00 JST",
-      "youtube_id": "ml1Fph6ln2Q"
-    },
-    {
-      "id": "most-phones-per-person",
-      "status": "scheduled",
-      "scheduled": "2026-12-17 08:00 JST",
-      "youtube_id": "AHXUJiyKQBo"
-    },
-    {
-      "id": "health-spending-per-person",
-      "status": "scheduled",
-      "scheduled": "2026-12-18 08:00 JST",
-      "youtube_id": "KkYNPJ5J0Zc"
-    },
-    {
-      "id": "largest-countries-by-area",
-      "status": "scheduled",
-      "scheduled": "2026-12-19 08:00 JST",
-      "youtube_id": "tQ-UmboWyEE"
-    },
-    {
-      "id": "highest-loan-rates",
-      "status": "scheduled",
-      "scheduled": "2026-12-20 08:00 JST",
-      "youtube_id": "Y9yUQPN1GL0"
-    },
-    {
-      "id": "most-crowded",
-      "status": "scheduled",
-      "scheduled": "2026-12-21 08:00 JST",
-      "youtube_id": "dQzvaObNTvo"
-    },
-    {
-      "id": "fastest-growing-economies",
-      "status": "scheduled",
-      "scheduled": "2026-12-22 08:00 JST",
-      "youtube_id": "o2QWXcwxpd8"
-    },
-    {
-      "id": "highest-birth-rates",
-      "status": "scheduled",
-      "scheduled": "2026-12-23 08:00 JST",
-      "youtube_id": "8-FGAzZe_x8"
-    },
-    {
-      "id": "most-doctors",
-      "status": "scheduled",
-      "scheduled": "2026-12-24 08:00 JST",
-      "youtube_id": "vpIL6nhaNtQ"
-    },
-    {
-      "id": "highest-unemployment",
-      "status": "scheduled",
-      "scheduled": "2026-12-25 08:00 JST",
-      "youtube_id": "qUmMjR2iSXk"
-    },
-    {
-      "id": "biggest-savers",
-      "status": "scheduled",
-      "scheduled": "2026-12-26 08:00 JST",
-      "youtube_id": "-Bgxltx9o_U",
-      "renderer": "shorts/mapclimb.py"
-    },
-    {
-      "id": "most-electricity-use",
-      "status": "scheduled",
-      "scheduled": "2026-12-27 08:00 JST",
-      "youtube_id": "GDU8_jFmYms",
-      "renderer": "shorts/mapclimb.py"
-    },
-    {
-      "id": "highest-tax-revenue",
-      "status": "scheduled",
-      "scheduled": "2026-12-28 08:00 JST",
-      "youtube_id": "zShKcjo5h9Y",
-      "renderer": "shorts/mapclimb.py"
-    },
-    {
-      "id": "women-in-workforce",
-      "status": "scheduled",
-      "scheduled": "2026-12-29 08:00 JST",
-      "youtube_id": "rl3qDz7ZttU",
-      "renderer": "shorts/mapclimb.py"
-    },
-    {
-      "id": "most-forested",
-      "status": "scheduled",
-      "scheduled": "2026-12-30 08:00 JST",
-      "youtube_id": "irnyDHjsqbI",
-      "renderer": "shorts/mapclimb.py"
-    },
-    {
-      "id": "shortest-life-expectancy",
-      "status": "scheduled",
-      "scheduled": "2026-12-31 08:00 JST",
-      "youtube_id": "h5TuvjrBT1M"
-    },
-    {
-      "id": "military-share-of-gdp",
-      "status": "scheduled",
-      "scheduled": "2027-01-01 08:00 JST",
-      "youtube_id": "gsDnHvNdEs0"
-    },
-    {
-      "id": "most-remittances",
-      "status": "scheduled",
-      "scheduled": "2027-01-02 08:00 JST",
-      "youtube_id": "MjndYX_np98"
-    },
-    {
-      "id": "youngest-populations",
-      "status": "scheduled",
-      "scheduled": "2027-01-03 08:00 JST",
-      "youtube_id": "b7EceWm3wdw"
-    },
-    {
-      "id": "highest-youth-unemployment",
-      "status": "scheduled",
-      "scheduled": "2027-01-04 08:00 JST",
-      "youtube_id": "jmhqV8X6oFE"
-    },
-    {
-      "id": "most-renewable-energy",
-      "status": "scheduled",
-      "scheduled": "2027-01-05 08:00 JST",
-      "youtube_id": "ZIsx4-rlKcg"
-    },
-    {
-      "id": "race-to-a-million",
-      "status": "scheduled",
-      "scheduled": "2027-01-06 08:00 JST",
-      "youtube_id": "JmBbEFsSSiU"
-    },
-    {
-      "id": "life-expectancy-climb",
-      "status": "scheduled",
-      "scheduled": "2027-01-07 08:00 JST",
-      "youtube_id": "An84M51CmfY",
-      "renderer": "shorts/mapclimb.py"
-    },
-    {
-      "id": "most-men",
-      "status": "scheduled",
-      "renderer": "shorts/mapclimb.py",
-      "scheduled": "2027-01-08 08:00 JST",
-      "youtube_id": "KOKZZIkQqkk"
-    },
-    {
-      "id": "lowest-tax",
-      "status": "scheduled",
-      "renderer": "shorts/mapclimb.py",
-      "scheduled": "2027-01-09 08:00 JST",
-      "youtube_id": "BUHYX_CIeRs"
-    },
-    {
-      "id": "own-boss",
-      "status": "scheduled",
-      "renderer": "shorts/mapclimb.py",
-      "scheduled": "2027-01-10 08:00 JST",
-      "youtube_id": "sxd__87O-tA"
-    },
-    {
-      "id": "most-women",
-      "status": "scheduled",
-      "renderer": "shorts/mapclimb.py",
-      "scheduled": "2027-01-11 08:00 JST",
-      "youtube_id": "_4lGWCDT7Y4"
-    },
-    {
-      "id": "most-broadband",
-      "status": "scheduled",
-      "renderer": "shorts/mapclimb.py",
-      "scheduled": "2027-01-13 08:00 JST",
-      "youtube_id": "d0aTochpDAU"
-    },
-    {
-      "id": "most-farmland",
-      "status": "rendered",
-      "renderer": "shorts/mapclimb.py",
-      "note": "2026-12-25: daily upload limit hit; free dates 2027-01-12 and 2027-01-14"
-    },
-    {
-      "id": "most-protected-land",
-      "status": "rendered",
-      "renderer": "shorts/mapclimb.py",
-      "note": "2026-12-25: daily upload limit hit; free dates 2027-01-12 and 2027-01-14"
-    }
-  ]
+ "note": "status: on_pc/rendered -> scheduled. One video per day at 08:00 JST (= 18:00 New York previous day). Channel: https://www.youtube.com/@calcbaydata (UCYdV0F3TGDf-MhvZkTLsCKA). Unverified channel: max 10 uploads per 24h.",
+ "queue": [
+  {
+   "id": "richest-gdp-per-capita",
+   "status": "scheduled",
+   "scheduled": "2026-12-08 08:00 JST",
+   "youtube_id": "55jpnMvAA9w"
+  },
+  {
+   "id": "lowest-birth-rates",
+   "status": "scheduled",
+   "scheduled": "2026-12-09 08:00 JST",
+   "youtube_id": "bbkCpDH2WVY"
+  },
+  {
+   "id": "biggest-economies",
+   "status": "scheduled",
+   "scheduled": "2026-12-10 08:00 JST",
+   "youtube_id": "8vTyEIZArng"
+  },
+  {
+   "id": "longest-life-expectancy",
+   "status": "deleted",
+   "scheduled": "2026-12-11 08:00 JST",
+   "youtube_id": "ovCxZ-160Xw",
+   "note": "0 views after 10 days; deleted 2026-12-22, remade as life-expectancy-climb"
+  },
+  {
+   "id": "highest-inflation",
+   "status": "scheduled",
+   "scheduled": "2026-12-12 08:00 JST",
+   "youtube_id": "fdUWGm95jJo"
+  },
+  {
+   "id": "most-populated",
+   "status": "scheduled",
+   "scheduled": "2026-12-13 08:00 JST",
+   "youtube_id": "vtKrJ1wiYyY"
+  },
+  {
+   "id": "biggest-military-budgets",
+   "status": "scheduled",
+   "scheduled": "2026-12-14 08:00 JST",
+   "youtube_id": "kUTksvMBZ84"
+  },
+  {
+   "id": "oldest-populations",
+   "status": "scheduled",
+   "scheduled": "2026-12-15 08:00 JST",
+   "youtube_id": "bSwKeq_tQko"
+  },
+  {
+   "id": "highest-co2-per-person",
+   "status": "scheduled",
+   "scheduled": "2026-12-16 08:00 JST",
+   "youtube_id": "ml1Fph6ln2Q"
+  },
+  {
+   "id": "most-phones-per-person",
+   "status": "scheduled",
+   "scheduled": "2026-12-17 08:00 JST",
+   "youtube_id": "AHXUJiyKQBo"
+  },
+  {
+   "id": "health-spending-per-person",
+   "status": "scheduled",
+   "scheduled": "2026-12-18 08:00 JST",
+   "youtube_id": "KkYNPJ5J0Zc"
+  },
+  {
+   "id": "largest-countries-by-area",
+   "status": "scheduled",
+   "scheduled": "2026-12-19 08:00 JST",
+   "youtube_id": "tQ-UmboWyEE"
+  },
+  {
+   "id": "highest-loan-rates",
+   "status": "scheduled",
+   "scheduled": "2026-12-20 08:00 JST",
+   "youtube_id": "Y9yUQPN1GL0"
+  },
+  {
+   "id": "most-crowded",
+   "status": "scheduled",
+   "scheduled": "2026-12-21 08:00 JST",
+   "youtube_id": "dQzvaObNTvo"
+  },
+  {
+   "id": "fastest-growing-economies",
+   "status": "scheduled",
+   "scheduled": "2026-12-22 08:00 JST",
+   "youtube_id": "o2QWXcwxpd8"
+  },
+  {
+   "id": "highest-birth-rates",
+   "status": "scheduled",
+   "scheduled": "2026-12-23 08:00 JST",
+   "youtube_id": "8-FGAzZe_x8"
+  },
+  {
+   "id": "most-doctors",
+   "status": "scheduled",
+   "scheduled": "2026-12-24 08:00 JST",
+   "youtube_id": "vpIL6nhaNtQ"
+  },
+  {
+   "id": "highest-unemployment",
+   "status": "scheduled",
+   "scheduled": "2026-12-25 08:00 JST",
+   "youtube_id": "qUmMjR2iSXk"
+  },
+  {
+   "id": "biggest-savers",
+   "status": "scheduled",
+   "scheduled": "2026-12-26 08:00 JST",
+   "youtube_id": "-Bgxltx9o_U",
+   "renderer": "shorts/mapclimb.py"
+  },
+  {
+   "id": "most-electricity-use",
+   "status": "scheduled",
+   "scheduled": "2026-12-27 08:00 JST",
+   "youtube_id": "GDU8_jFmYms",
+   "renderer": "shorts/mapclimb.py"
+  },
+  {
+   "id": "highest-tax-revenue",
+   "status": "scheduled",
+   "scheduled": "2026-12-28 08:00 JST",
+   "youtube_id": "zShKcjo5h9Y",
+   "renderer": "shorts/mapclimb.py"
+  },
+  {
+   "id": "women-in-workforce",
+   "status": "scheduled",
+   "scheduled": "2026-12-29 08:00 JST",
+   "youtube_id": "rl3qDz7ZttU",
+   "renderer": "shorts/mapclimb.py"
+  },
+  {
+   "id": "most-forested",
+   "status": "scheduled",
+   "scheduled": "2026-12-30 08:00 JST",
+   "youtube_id": "irnyDHjsqbI",
+   "renderer": "shorts/mapclimb.py"
+  },
+  {
+   "id": "shortest-life-expectancy",
+   "status": "scheduled",
+   "scheduled": "2026-12-31 08:00 JST",
+   "youtube_id": "h5TuvjrBT1M"
+  },
+  {
+   "id": "military-share-of-gdp",
+   "status": "scheduled",
+   "scheduled": "2027-01-01 08:00 JST",
+   "youtube_id": "gsDnHvNdEs0"
+  },
+  {
+   "id": "most-remittances",
+   "status": "scheduled",
+   "scheduled": "2027-01-02 08:00 JST",
+   "youtube_id": "MjndYX_np98"
+  },
+  {
+   "id": "youngest-populations",
+   "status": "scheduled",
+   "scheduled": "2027-01-03 08:00 JST",
+   "youtube_id": "b7EceWm3wdw"
+  },
+  {
+   "id": "highest-youth-unemployment",
+   "status": "scheduled",
+   "scheduled": "2027-01-04 08:00 JST",
+   "youtube_id": "jmhqV8X6oFE"
+  },
+  {
+   "id": "most-renewable-energy",
+   "status": "scheduled",
+   "scheduled": "2027-01-05 08:00 JST",
+   "youtube_id": "ZIsx4-rlKcg"
+  },
+  {
+   "id": "race-to-a-million",
+   "status": "scheduled",
+   "scheduled": "2027-01-06 08:00 JST",
+   "youtube_id": "JmBbEFsSSiU"
+  },
+  {
+   "id": "life-expectancy-climb",
+   "status": "scheduled",
+   "scheduled": "2027-01-07 08:00 JST",
+   "youtube_id": "An84M51CmfY",
+   "renderer": "shorts/mapclimb.py"
+  },
+  {
+   "id": "most-men",
+   "status": "scheduled",
+   "renderer": "shorts/mapclimb.py",
+   "scheduled": "2027-01-08 08:00 JST",
+   "youtube_id": "KOKZZIkQqkk"
+  },
+  {
+   "id": "lowest-tax",
+   "status": "scheduled",
+   "renderer": "shorts/mapclimb.py",
+   "scheduled": "2027-01-09 08:00 JST",
+   "youtube_id": "BUHYX_CIeRs"
+  },
+  {
+   "id": "own-boss",
+   "status": "scheduled",
+   "renderer": "shorts/mapclimb.py",
+   "scheduled": "2027-01-10 08:00 JST",
+   "youtube_id": "sxd__87O-tA"
+  },
+  {
+   "id": "most-women",
+   "status": "scheduled",
+   "renderer": "shorts/mapclimb.py",
+   "scheduled": "2027-01-11 08:00 JST",
+   "youtube_id": "_4lGWCDT7Y4"
+  },
+  {
+   "id": "most-broadband",
+   "status": "scheduled",
+   "renderer": "shorts/mapclimb.py",
+   "scheduled": "2027-01-13 08:00 JST",
+   "youtube_id": "d0aTochpDAU"
+  },
+  {
+   "id": "most-farmland",
+   "status": "scheduled",
+   "renderer": "shorts/mapclimb.py",
+   "scheduled": "2027-01-12 08:00 JST",
+   "youtube_id": "SNq6X8CQ-Bg"
+  },
+  {
+   "id": "most-protected-land",
+   "status": "scheduled",
+   "renderer": "shorts/mapclimb.py",
+   "scheduled": "2027-01-14 08:00 JST",
+   "youtube_id": "K_46m2qRJ8M"
+  }
+ ]
 }
