@@ -10,8 +10,10 @@ CalcBay Data(shorts/)から派生した英語の「#1を当ててみて」型ラ
 - ランキングの日は、10秒の3択クイズ(`tanuki/guess3.py`、ネタは `guess_topics.py`、完成品は `tanuki/ready/`)を出す。古い Top 10 のカウントダウン(spec.py)は、クイズの在庫が切れたときだけ。
 - 何を出すかは `python3 stickman/next.py youtube|tiktok N` が決める。`"kind": "quiz"` の日は棒人間と同じで、`file` をそのまま上げ、題名と説明とキャプションは出力のものを使う。記録の id も出力のまま(`g3-...`)。
 - 作り方: `python3 tanuki/guess3.py en|ja tanuki/ready <id> ...`(1本 数十秒。`--at 0,3.1,9` で静止画だけ確認)。日本語版には fonts-noto-cjk が必要。
-- 言語は `tanuki/settings.json`。TikTok の視聴者は日本が6〜9割(12/14 と 12/18 の動画)だが、日本語に変えるのはオーナーのOK待ち。OKが出たら tiktok_lang を "ja" にする。棒人間の日本語版は `stickman/specs/<id>-ja.json` と `ready/<id>-ja.mp4`。無い id は next.py が error を出すので、先に作る。
+- 言語は `tanuki/settings.json`。TikTok の視聴者は日本が6〜9割(12/14 と 12/18 の動画)なので、2026-12-24 にオーナーのOKで tiktok_lang を "ja" にした(12/26 の回から日本語。12/31〜1/5 は先に予約した英語版のまま)。YouTube は英語。棒人間の日本語版は `stickman/specs/<id>-ja.json` と `ready/<id>-ja.mp4`。無い id は next.py が error を出すので、先に作る。
 - 新しい動画の決まり: (1) 0秒目の1コマだけで問いと選択肢が読める。ロゴ・あいさつ・暗い画面から始めない (2) 問いは思い浮かべられる物で、条件は小さい字に回す (3) 答えは3秒前後で出す。
+- 12/26〜30 の予約は 12/25 までに新しい型へ差し替え済み(古い予約は削除)。比べるのは 1/2 ごろ。
+- クラウドのブラウザで YouTube に上げるときは、1本ごとにオーナーのアプリへ許可カードが出る。すぐ押してもらえる時間にやる。待ちが長いとブラウザが止まり何も上がらないので、ページを開き直してやり直す。アップロード画面は Studio の `/videos/live?d=ud` で直接開く。
 - 週1回、投稿から3日以上たった動画の「視聴を継続」(YouTube)と平均視聴時間(TikTok)を見て、報告に書く。比べる元は 15.3% と 1.3〜3.5秒。
 
 ## オーナーとの約束

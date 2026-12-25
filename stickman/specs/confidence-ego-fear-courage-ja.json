@@ -1,0 +1,91 @@
+{
+ "id": "confidence-ego-fear-courage-ja",
+ "exercise": "pushup",
+ "hook": "365日後も続けてるのは誰?",
+ "days": [
+  1,
+  30,
+  100,
+  365
+ ],
+ "chars": [
+  {
+   "name": "見栄",
+   "color": "#FF5A5A",
+   "totals": [
+    38,
+    null,
+    null,
+    null
+   ],
+   "notes": [
+    "見てろよ!",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "不安",
+   "color": "#B48CFF",
+   "totals": [
+    0,
+    25,
+    null,
+    null
+   ],
+   "notes": [
+    "まだ無理…",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "自信",
+   "color": "#3FD0FF",
+   "totals": [
+    15,
+    700,
+    2700,
+    9400
+   ],
+   "notes": [
+    "いける",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "勇気",
+   "color": "#FFC23D",
+   "totals": [
+    3,
+    1100,
+    5600,
+    23700
+   ],
+   "notes": [
+    "怖いけどやる",
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "end": "あなたはどれ?",
+ "title": "見栄・不安・自信・勇気 365日後も続けてるのは誰? ⚡",
+ "description": "1日目から365日目までの合計回数。あなたはどれ? コメントで教えて",
+ "tags": [
+  "筋トレ",
+  "習慣化",
+  "継続は力なり",
+  "腕立て伏せ",
+  "モチベーション"
+ ],
+ "day_label": "{}日目",
+ "later_label": "日後",
+ "unit": "回",
+ "lang": "ja"
+}

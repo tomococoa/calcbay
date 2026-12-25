@@ -1,0 +1,91 @@
+{
+ "id": "goals-dreams-systems-habits-ja",
+ "exercise": "pullup",
+ "hook": "365日目まで行けるのは誰?",
+ "days": [
+  1,
+  30,
+  100,
+  365
+ ],
+ "chars": [
+  {
+   "name": "夢",
+   "color": "#FF4FD8",
+   "totals": [
+    0,
+    null,
+    null,
+    null
+   ],
+   "notes": [
+    "いつかきっと",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "目標",
+   "color": "#B48CFF",
+   "totals": [
+    10,
+    480,
+    null,
+    null
+   ],
+   "notes": [
+    "3月に100回!",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "仕組み",
+   "color": "#3FD0FF",
+   "totals": [
+    5,
+    560,
+    2650,
+    10400
+   ],
+   "notes": [
+    "毎日同じ時間",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "習慣",
+   "color": "#7CFF6B",
+   "totals": [
+    3,
+    820,
+    4300,
+    18900
+   ],
+   "notes": [
+    "もう体が動く",
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "end": "あなたはどれ?",
+ "title": "夢・目標・仕組み・習慣 365日目まで行けるのはどれ? 🧠",
+ "description": "1日目から365日目までの合計回数。あなたはどれ? コメントで教えて",
+ "tags": [
+  "筋トレ",
+  "習慣化",
+  "目標達成",
+  "懸垂",
+  "モチベーション"
+ ],
+ "day_label": "{}日目",
+ "later_label": "日後",
+ "unit": "回",
+ "lang": "ja"
+}

@@ -6,7 +6,7 @@ For a stick-figure slot it prints the file to upload (stickman/ready/<id>.mp4), 
 TikTok caption. For a ranking slot it prints the next finished 3-choice quiz (tanuki/guess3.py, "g3-<topic>") the same way.
 Only when no quiz is left does it say "ranking" without a file: render more topics first, or fall back to tanuki/spec.py.
 posted.json ids: old rankings keep their tt-... ids, quizzes are "g3-<topic>", stick-figure videos "stick-<id>".
-The TikTok language is tanuki/settings.json ("en" until the owner approves "ja"); a missing -ja file is reported, not replaced.
+The TikTok language is tanuki/settings.json ("ja" since the owner's OK on 2026-12-24); a missing -ja file is reported, not replaced.
 """
 import datetime as dt, json, os, sys
 

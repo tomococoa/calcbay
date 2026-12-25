@@ -1,0 +1,91 @@
+{
+ "id": "100-50-10-onemore-ja",
+ "exercise": "pushup",
+ "hook": "どの始め方なら365日続く?",
+ "days": [
+  1,
+  30,
+  100,
+  365
+ ],
+ "chars": [
+  {
+   "name": "1日100回",
+   "color": "#FF5A5A",
+   "totals": [
+    40,
+    null,
+    null,
+    null
+   ],
+   "notes": [
+    "全力でいく!!",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "1日50回",
+   "color": "#B48CFF",
+   "totals": [
+    30,
+    1150,
+    null,
+    null
+   ],
+   "notes": [
+    "100は無理…",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "1日10回",
+   "color": "#3FD0FF",
+   "totals": [
+    10,
+    300,
+    1000,
+    3650
+   ],
+   "notes": [
+    "10回なら余裕",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "あと1回",
+   "color": "#FFC23D",
+   "totals": [
+    1,
+    920,
+    7800,
+    41500
+   ],
+   "notes": [
+    "もう1回だけ",
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "end": "あなたはどれ?",
+ "title": "1日100回・50回・10回・あと1回だけ 365日続くのはどれ? 🔥",
+ "description": "1日目から365日目までの合計回数。あなたはどれ? コメントで教えて",
+ "tags": [
+  "筋トレ",
+  "習慣化",
+  "継続は力なり",
+  "腕立て伏せ",
+  "モチベーション"
+ ],
+ "day_label": "{}日目",
+ "later_label": "日後",
+ "unit": "回",
+ "lang": "ja"
+}

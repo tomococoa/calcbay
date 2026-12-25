@@ -1,0 +1,91 @@
+{
+ "id": "comfort-stress-boredom-purpose-ja",
+ "exercise": "squat",
+ "hook": "続く理由になるのはどれ?",
+ "days": [
+  1,
+  30,
+  100,
+  365
+ ],
+ "chars": [
+  {
+   "name": "ラクしたい",
+   "color": "#B48CFF",
+   "totals": [
+    3,
+    null,
+    null,
+    null
+   ],
+   "notes": [
+    "ソファ最高",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "ストレス",
+   "color": "#FF5A5A",
+   "totals": [
+    40,
+    1900,
+    null,
+    null
+   ],
+   "notes": [
+    "止まれない!!",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "ひま",
+   "color": "#3FD0FF",
+   "totals": [
+    20,
+    350,
+    null,
+    null
+   ],
+   "notes": [
+    "やることない",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "目的",
+   "color": "#FFC23D",
+   "totals": [
+    15,
+    1500,
+    6400,
+    25900
+   ],
+   "notes": [
+    "理由がある",
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "end": "あなたはどれ?",
+ "title": "ラクしたい・ストレス・ひま・目的 365日続くのはどれ? 🎯",
+ "description": "1日目から365日目までの合計回数。あなたはどれ? コメントで教えて",
+ "tags": [
+  "筋トレ",
+  "習慣化",
+  "継続は力なり",
+  "スクワット",
+  "モチベーション"
+ ],
+ "day_label": "{}日目",
+ "later_label": "日後",
+ "unit": "回",
+ "lang": "ja"
+}
