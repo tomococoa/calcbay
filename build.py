@@ -213,7 +213,7 @@ def tool_page(t):
 
 # Sub-headings inside the big money section. A money tool that is not listed lands in the last group.
 MONEY_GROUPS = [
-    ("Pay and work", ["salary-to-hourly", "hourly-to-salary", "overtime-pay-calculator", "raise-calculator"]),
+    ("Pay and work", ["salary-to-hourly", "hourly-to-salary", "overtime-pay-calculator", "raise-calculator", "mileage-reimbursement-calculator"]),
     ("Loans and home buying", ["mortgage-calculator", "rent-vs-buy-calculator", "auto-loan-calculator", "loan-payment-calculator", "credit-card-payoff-calculator", "debt-to-income-calculator"]),
     ("Saving and retirement", ["savings-goal-calculator", "compound-interest-calculator", "retirement-savings-calculator", "cd-calculator", "apy-calculator", "simple-interest-calculator"]),
     ("Everyday spending and prices", []),

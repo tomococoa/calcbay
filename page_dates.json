@@ -84,8 +84,8 @@
   "hash": "4ee62ef2c3255a69"
  },
  "home": {
-  "date": "2026-12-25",
-  "hash": "6327ef8a93ca4531"
+  "date": "2026-12-28",
+  "hash": "3a963ed076451940"
  },
  "hourly-to-salary": {
   "date": "2026-12-22",
@@ -98,6 +98,14 @@
  "loan-payment-calculator": {
   "date": "2026-12-22",
   "hash": "829923cb6cdaabe4"
+ },
+ "markup-calculator": {
+  "date": "2026-12-28",
+  "hash": "adde5112a8a2f9e3"
+ },
+ "mileage-reimbursement-calculator": {
+  "date": "2026-12-28",
+  "hash": "31e9199d67f0308c"
  },
  "mortgage-calculator": {
   "date": "2026-12-22",
