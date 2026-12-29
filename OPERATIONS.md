@@ -89,6 +89,7 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - Gmail: only `(from:google.com subject:(AdSense OR "Search Console")) newer_than:4d` and GitHub Pages build failures `from:github.com calcbay newer_than:4d`. Never read other mail. Never send, delete or label mail. Do not read verification-code mails.
 
 ## Run log (newest first, 1–3 lines each)
+- 2026-12-29: First partner link, on the owner's OK: Buddy Punch (joined via PartnerStack, 20% for the first 12 months) on time-card, time-duration and overtime-pay calculators via offers.py. 1,239 calculation cases unchanged. Keep the card wording in line with buddypunch.com. Not a tool-adding run.
 - 2026-12-28: Added markup-calculator (price from markup/margin/price, markup vs margin) and mileage-reimbursement-calculator (round trips, tolls/parking; 2026 IRS rates incl. the July 1 mid-year increase to 76¢/23.5¢ per Announcement 2026-11, IRB 2026-29) in tools_more12.py. Now 40 tools.
   Gmail: no AdSense/Search Console or build-failure mail in last 4 days. `site:calcbaytools.com` still shows no CalcBay pages.
 - 2026-12-25: Added debt-to-income-calculator (front/back-end DTI, room at a target; cites CFPB and Fannie Mae Selling Guide B3-6-02 04/02/2025: 36%/45% manual, 50% DU) and break-even-calculator (units, sales, CM ratio, profit target, margin of safety) in tools_more11.py, with icons, charts and related links. Now 38 tools.

@@ -18,7 +18,14 @@ Rules (keep them, they protect the account and the readers):
 # dict(id="buddy-punch", partner="Buddy Punch", url="https://...", tools=["time-card-calculator"], art="clock",
 #      title="Tired of adding up time cards?", text="Buddy Punch records clock-ins and totals the hours for payroll.",
 #      button="See Buddy Punch plans")
-OFFERS = []
+OFFERS = [
+    # Joined 2026-12-25; wording checked against buddypunch.com 2026-12-29.
+    dict(id="buddy-punch", partner="Buddy Punch", url="https://try.buddypunch.com/m1prf90x2bi5",
+         tools=["time-card-calculator", "time-duration-calculator", "overtime-pay-calculator"], art="clock",
+         title="Adding up hours for a whole team?",
+         text="Buddy Punch is an online time clock. Employees clock in on a computer, phone or tablet, and it fills in their timesheets and works out overtime.",
+         button="Visit Buddy Punch"),
+]
 
 # AdSense ad unit IDs (10 digits each), created by the owner after approval. ADSENSE_PUB itself is in build.py.
 # below_steps: under the next-step cards / article: end of the explanation / side: right column on wide screens.
