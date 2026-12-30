@@ -35,6 +35,7 @@ VIZ = {
     "ratio-calculator": "(()=>{const a=num('a'),b=num('b');return a>0&&b>0?V.split('Shares of the total',[['A',a],['B',b]],v=>fmt(v,4)):''})()",
     "days-between-dates": "V.split('Weekdays and weekends',[['Weekdays',V.row('Weekdays')],['Weekend days',V.row('Weekend days')]],v=>fmt(v,0)+' days')",
     "time-card-calculator": "(()=>{const a=mins($('a').value);let b=mins($('b').value);if(b<a)b+=1440;return V.day('Your shift on a 24-hour day',a,b)})()",
+    "time-clock-software-cost": "V.bars('Monthly list price',[...document.querySelectorAll('#out tr')].slice(0,3).map((r,i)=>[r.cells[0].textContent,parseFloat(r.cells[1].textContent.replace(/[$,]/g,'')),i===0?1:0]))",
     "time-duration-calculator": "(()=>{const a=sec($('a').value)/60;let b=sec($('b').value)/60;const d=$('day').value;if(d==='auto'){if(b<a)b+=1440}else b+=1440*(+d);return b>a?V.day('Where it falls in the day',a,b):''})()",
     "bmi-calculator": "V.range('Where this falls on the adult scale',12,42,[[18.5,'Underweight'],[25,'Healthy weight'],[30,'Overweight'],[42,'Obesity']],V.big())",
     "gpa-calculator": "(()=>{const c=V.row('New cumulative');return c>=0?V.bars('This semester and overall, out of 4.0',[['This semester',V.big()],['Cumulative',c,1]],v=>v.toFixed(2)):''})()",

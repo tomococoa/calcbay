@@ -25,6 +25,8 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 ## Earning places (offers.py)
 - Partner cards sit directly under the result. Add a dict to `OFFERS` (id, partner, url, tools, art, title, text, button). Only use links the owner has been issued by a programme they joined. Nothing is shown while the list is empty.
 - The build adds the "Sponsored" tag, the disclosure line, `rel="sponsored nofollow noopener"` and the `affiliate_click` event. Never remove them. Only claims stated on the partner's own site; no "best", no fake urgency, no buttons that look like part of the calculator.
+- `tools_more13.py` (time-clock-software-cost) compares list prices of Buddy Punch, Homebase and Clockify. Once a week, open the three pricing pages linked there. If a price or plan changed, edit APPS and CHECKED and rebuild; if nothing changed, only update CHECKED. Keep all three apps treated alike.
+- That page alone carries the January 2027 Buddy Punch link (`?sharedid=jan2027`). Never put it on another page. After 2027-02-28 (US Central) set its url in offers.py back to the normal link.
 - Ad slots appear only when `ADSENSE_PUB` and the slot id are both set. Never add an empty ad box, never place ads next to inputs or buttons, never add arrows or text asking for clicks.
 - Commit: `git -c user.name=tomococoa -c user.email=tomococoa@users.noreply.github.com commit`; push: `git -c push.negotiate=true push origin main`.
 
@@ -89,6 +91,7 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - Gmail: only `(from:google.com subject:(AdSense OR "Search Console")) newer_than:4d` and GitHub Pages build failures `from:github.com calcbay newer_than:4d`. Never read other mail. Never send, delete or label mail. Do not read verification-code mails.
 
 ## Run log (newest first, 1–3 lines each)
+- 2026-12-30: Added time-clock-software-cost (price comparison of three time clock apps, tools_more13.py) with the Buddy Punch January 2027 link, on the owner's OK. 576 input combinations match the Python prices. Now 41 tools.
 - 2026-12-29: First partner link, on the owner's OK: Buddy Punch (joined via PartnerStack, 20% for the first 12 months) on time-card, time-duration and overtime-pay calculators via offers.py. 1,239 calculation cases unchanged. Keep the card wording in line with buddypunch.com. Not a tool-adding run.
 - 2026-12-28: Added markup-calculator (price from markup/margin/price, markup vs margin) and mileage-reimbursement-calculator (round trips, tolls/parking; 2026 IRS rates incl. the July 1 mid-year increase to 76¢/23.5¢ per Announcement 2026-11, IRB 2026-29) in tools_more12.py. Now 40 tools.
   Gmail: no AdSense/Search Console or build-failure mail in last 4 days. `site:calcbaytools.com` still shows no CalcBay pages.

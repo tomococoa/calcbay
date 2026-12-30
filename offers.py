@@ -25,6 +25,13 @@ OFFERS = [
          title="Adding up hours for a whole team?",
          text="Buddy Punch is an online time clock. Employees clock in on a computer, phone or tablet, and it fills in their timesheets and works out overtime.",
          button="Visit Buddy Punch"),
+    # January 2027 offer (30% on sign-ups Jan 1 to Feb 28, 2027, US Central). The jan2027 link may be used on this page
+    # ONLY; the three calculators above keep the normal link. After Feb 28, 2027 change this url to the normal link.
+    dict(id="buddy-punch-jan2027", partner="Buddy Punch", url="https://try.buddypunch.com/m1prf90x2bi5?sharedid=jan2027",
+         tools=["time-clock-software-cost"], art="clock",
+         title="Want to try one with your own team?",
+         text="Buddy Punch records the location with each punch and works out overtime on its Starter plan. The 14-day trial needs no credit card.",
+         button="Visit Buddy Punch"),
 ]
 
 # AdSense ad unit IDs (10 digits each), created by the owner after approval. ADSENSE_PUB itself is in build.py.
