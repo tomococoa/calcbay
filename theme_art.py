@@ -46,6 +46,8 @@ ICONS = {
     "mileage-reimbursement-calculator": _i('<path d="M18 41l4-34h4l4 34z"/>', '<path d="M18 41l4-34h4l4 34zM24 12v4M24 21v5M24 31v5"/><path d="M6 33h7M35 33h7M38 28v10"/>'),
     "break-even-calculator": _i('<path d="M7 40L41 12v28z"/>', '<path d="M7 40h34M7 40V8M7 40L41 12M7 26l34 6"/><circle cx="24" cy="29" r="3.5"/>'),
     "rent-vs-buy-calculator": _i('<path d="M3 20l10-9 10 9v13H3z"/>', '<path d="M24 5v38M3 21l10-9 7 6.3M6 19v14h14"/><path d="M11 33v-7h4v7"/><circle cx="34" cy="17" r="5"/><path d="M34 22v14M34 29h5M34 35h4"/>'),
+    "pace-calculator": _i('<circle cx="24" cy="26" r="15"/>', '<circle cx="24" cy="26" r="15"/><path d="M20 6h8M24 6v5M24 26l7-7M37 12l3-3"/>'),
+    "cubic-feet-calculator": _i('<path d="M8 16l16-8 16 8v18l-16 8-16-8z"/>', '<path d="M8 16l16-8 16 8v18l-16 8-16-8zM8 16l16 8 16-8M24 24v18"/>'),
     # math
     "percentage-calculator": _i('<circle cx="24" cy="24" r="17"/>', '<circle cx="24" cy="24" r="17"/><path d="M17.5 30.5l13-13"/><circle cx="18.5" cy="18.5" r="2.7"/><circle cx="29.5" cy="29.5" r="2.7"/>'),
     "discount-calculator": _i('<path d="M9 16h30l3 26H6z"/>', '<path d="M9 16h30l3 26H6zM16 21v-6a8 8 0 0 1 16 0v6M18.5 35.5l11-9"/>', '<circle cx="20" cy="28.5" r="2"/><circle cx="28" cy="34.5" r="2"/>'),

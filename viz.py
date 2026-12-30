@@ -7,6 +7,7 @@ A tool that is missing here simply has no chart. If anything is off (NaN, empty 
 _PCT = "v=>fmt(v,2)+'%'"
 
 VIZ = {
+    "pace-calculator": "(()=>{const T=k=>{for(const r of document.querySelectorAll('#out tr'))if(r.cells[0].textContent.startsWith(k))return r.cells[1].textContent.split(':').reduce((a,x)=>a*60+(+x),0);return NaN},H=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,z=n=>String(n).padStart(2,'0');return h?h+':'+z(m)+':'+z(x):m+':'+z(x)};return V.bars('Finish time at this even pace',[['5K',T('5K')],['10K',T('10K')],['Half marathon',T('Half marathon')],['Marathon',T('Marathon')]],H)})()",
     "mortgage-calculator": "V.split('What you pay each month',[['Principal and interest',V.row('Principal')],['Property tax',V.row('Property tax')],['Home insurance',V.row('Home insurance')],['PMI',V.row('PMI')],['HOA',V.row('HOA')]])+V.owe('Loan balance over time',V.row('Loan amount'),num('rate')/1200,num('term')*12)",
     "loan-payment-calculator": "V.split('Where your payments go',[['Amount borrowed',num('p')],['Interest',V.row('Total interest')]])+V.owe('Loan balance over time',num('p'),num('r')/1200,V.row('Number of payments'))",
     "auto-loan-calculator": "V.split('Where your payments go',[['Amount financed',V.row('Amount financed')],['Interest',V.row('Total interest')]])+V.owe('Loan balance over time',V.row('Amount financed'),num('rate')/1200,num('n'))",
