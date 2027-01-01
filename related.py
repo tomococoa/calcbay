@@ -19,7 +19,7 @@ RELATED = {
     "auto-loan-calculator": ["loan-payment-calculator", "sales-tax-calculator", "fuel-cost-calculator", "mortgage-calculator"],
     "credit-card-payoff-calculator": ["loan-payment-calculator", "debt-to-income-calculator", "savings-goal-calculator", "compound-interest-calculator"],
     "savings-goal-calculator": ["compound-interest-calculator", "cd-calculator", "retirement-savings-calculator", "inflation-calculator"],
-    "discount-calculator": ["percentage-calculator", "sales-tax-calculator", "markup-calculator", "tip-calculator"],
+    "discount-calculator": ["percentage-calculator", "sales-tax-calculator", "unit-price-calculator", "markup-calculator"],
     "sales-tax-calculator": ["discount-calculator", "percentage-calculator", "auto-loan-calculator", "square-footage-calculator"],
     "overtime-pay-calculator": ["time-card-calculator", "time-duration-calculator", "time-clock-software-cost", "hourly-to-salary"],
     "time-clock-software-cost": ["time-card-calculator", "overtime-pay-calculator", "time-duration-calculator", "hourly-to-salary"],
@@ -33,11 +33,13 @@ RELATED = {
     "bmi-calculator": ["calorie-calculator", "pace-calculator", "age-calculator", "percentage-calculator"],
     "calorie-calculator": ["bmi-calculator", "pace-calculator", "age-calculator", "percentage-calculator"],
     "pace-calculator": ["time-duration-calculator", "calorie-calculator", "bmi-calculator", "fuel-cost-calculator"],
-    "cubic-feet-calculator": ["concrete-calculator", "square-footage-calculator", "paint-calculator", "ratio-calculator"],
+    "cubic-feet-calculator": ["concrete-calculator", "mulch-calculator", "square-footage-calculator", "paint-calculator"],
+    "mulch-calculator": ["cubic-feet-calculator", "square-footage-calculator", "concrete-calculator", "paint-calculator"],
+    "unit-price-calculator": ["discount-calculator", "sales-tax-calculator", "percentage-calculator", "markup-calculator"],
     "gpa-calculator": ["grade-calculator", "percentage-calculator", "fraction-calculator", "days-between-dates"],
     "time-duration-calculator": ["time-card-calculator", "overtime-pay-calculator", "days-between-dates", "hourly-to-salary"],
     "ratio-calculator": ["fraction-calculator", "percentage-calculator", "discount-calculator", "tip-calculator"],
-    "square-footage-calculator": ["paint-calculator", "concrete-calculator", "cubic-feet-calculator", "sales-tax-calculator"],
+    "square-footage-calculator": ["paint-calculator", "concrete-calculator", "mulch-calculator", "cubic-feet-calculator"],
     "paint-calculator": ["square-footage-calculator", "concrete-calculator", "electricity-cost-calculator", "sales-tax-calculator"],
     "concrete-calculator": ["square-footage-calculator", "cubic-feet-calculator", "paint-calculator", "electricity-cost-calculator"],
     "electricity-cost-calculator": ["fuel-cost-calculator", "concrete-calculator", "square-footage-calculator", "percentage-calculator"],
@@ -122,6 +124,8 @@ NEXT_TEXT = {
     "fuel-cost-calculator": "Estimate gas for a trip",
     "pace-calculator": "Work out a running pace",
     "cubic-feet-calculator": "Measure the volume in cubic feet",
+    "mulch-calculator": "Work out bags of mulch",
+    "unit-price-calculator": "Compare prices per ounce",
 }
 
 

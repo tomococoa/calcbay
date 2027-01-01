@@ -47,6 +47,8 @@ ICONS = {
     "break-even-calculator": _i('<path d="M7 40L41 12v28z"/>', '<path d="M7 40h34M7 40V8M7 40L41 12M7 26l34 6"/><circle cx="24" cy="29" r="3.5"/>'),
     "rent-vs-buy-calculator": _i('<path d="M3 20l10-9 10 9v13H3z"/>', '<path d="M24 5v38M3 21l10-9 7 6.3M6 19v14h14"/><path d="M11 33v-7h4v7"/><circle cx="34" cy="17" r="5"/><path d="M34 22v14M34 29h5M34 35h4"/>'),
     "pace-calculator": _i('<circle cx="24" cy="26" r="15"/>', '<circle cx="24" cy="26" r="15"/><path d="M20 6h8M24 6v5M24 26l7-7M37 12l3-3"/>'),
+    "mulch-calculator": _i('<path d="M6 36c6-8 12-10 18-10s12 2 18 10z"/>', '<path d="M6 36c6-8 12-10 18-10s12 2 18 10zM4 40h40M24 26V12M24 18c-4 0-7-3-7-7 4 0 7 3 7 7zM24 15c3 0 6-3 6-6-3 0-6 3-6 6z"/>'),
+    "unit-price-calculator": _i('<path d="M8 22L22 8h16v16L24 38z"/>', '<path d="M8 22L22 8h16v16L24 38z"/><path d="M19 29l10-10M19 21h2M27 29h2"/>', '<circle cx="32" cy="14" r="2.2"/>'),
     "cubic-feet-calculator": _i('<path d="M8 16l16-8 16 8v18l-16 8-16-8z"/>', '<path d="M8 16l16-8 16 8v18l-16 8-16-8zM8 16l16 8 16-8M24 24v18"/>'),
     # math
     "percentage-calculator": _i('<circle cx="24" cy="24" r="17"/>', '<circle cx="24" cy="24" r="17"/><path d="M17.5 30.5l13-13"/><circle cx="18.5" cy="18.5" r="2.7"/><circle cx="29.5" cy="29.5" r="2.7"/>'),
@@ -127,7 +129,7 @@ def icon_id(t):
 
 # Which illustration stands for a tool (next-step cards, partner cards, featured cards). Fallback: by category.
 ART_FOR = {
-    "mortgage-calculator": "house", "rent-vs-buy-calculator": "house", "auto-loan-calculator": "car", "fuel-cost-calculator": "car", "mileage-reimbursement-calculator": "car", "markup-calculator": "receipt",
+    "mortgage-calculator": "house", "rent-vs-buy-calculator": "house", "auto-loan-calculator": "car", "fuel-cost-calculator": "car", "mileage-reimbursement-calculator": "car", "markup-calculator": "receipt", "unit-price-calculator": "receipt",
     "salary-to-hourly": "paycheck", "hourly-to-salary": "paycheck", "raise-calculator": "paycheck", "overtime-pay-calculator": "paycheck",
     "tip-calculator": "receipt", "sales-tax-calculator": "receipt", "discount-calculator": "receipt", "credit-card-payoff-calculator": "receipt",
 }

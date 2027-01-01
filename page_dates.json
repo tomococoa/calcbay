@@ -88,8 +88,8 @@
   "hash": "4ee62ef2c3255a69"
  },
  "home": {
-  "date": "2026-12-30",
-  "hash": "12f6e2cea9a15cce"
+  "date": "2027-01-01",
+  "hash": "eebd13a2b1d5a2d8"
  },
  "hourly-to-salary": {
   "date": "2026-12-22",
@@ -114,6 +114,10 @@
  "mortgage-calculator": {
   "date": "2026-12-22",
   "hash": "9c45d2da13fd3c37"
+ },
+ "mulch-calculator": {
+  "date": "2027-01-01",
+  "hash": "8add3e3767e3a9ba"
  },
  "overtime-pay-calculator": {
   "date": "2026-12-22",
@@ -190,5 +194,9 @@
  "tip-calculator": {
   "date": "2026-12-22",
   "hash": "77d9e4ffad7e3692"
+ },
+ "unit-price-calculator": {
+  "date": "2027-01-01",
+  "hash": "8ae80e656640118e"
  }
 }

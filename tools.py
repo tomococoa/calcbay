@@ -249,3 +249,5 @@ from tools_more13 import MORE13
 TOOLS += MORE13
 from tools_more14 import MORE14
 TOOLS += MORE14
+from tools_more15 import MORE15
+TOOLS += MORE15
