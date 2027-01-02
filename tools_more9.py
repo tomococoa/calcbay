@@ -42,8 +42,8 @@ ${nom?`<tr><td>Interest rate</td><td>${fmt(R*100,3)}% compounded ${$('n').select
 # ---------------------------------------------------------------- APY
 dict(slug="apy-calculator", name="APY Calculator", cat="money",
  short="Convert an interest rate to APY, APY to a rate, or find APY from interest.",
- title="APY Calculator – Interest Rate to Annual Percentage Yield",
- desc="Convert an interest rate and compounding frequency to APY, turn an APY back into a rate, or find the APY from interest earned over any number of days.",
+ title="APY Calculator – Interest Rate to APY and APY to Rate",
+ desc="Convert an interest rate to APY, or an APY back to a rate. A 4% rate compounded monthly is 4.074% APY. You can also find APY from interest earned.",
  h1="APY Calculator",
  lead="Choose what you know: a quoted interest rate, an APY, or the interest an account actually paid. The calculator returns the matching annual percentage yield or rate.",
  form="""<label for="md">What do you know?</label><select id="md"><option value="r">Interest rate and compounding → APY</option><option value="a">APY → interest rate</option><option value="i">Interest earned over a period → APY</option></select>

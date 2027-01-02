@@ -101,6 +101,8 @@ Goal: English-language free calculators for US/global users, monetized with Goog
 - Gmail: only `(from:google.com subject:(AdSense OR "Search Console")) newer_than:4d` and GitHub Pages build failures `from:github.com calcbay newer_than:4d`. Never read other mail. Never send, delete or label mail. Do not read verification-code mails.
 
 ## Run log (newest first, 1–3 lines each)
+- 2027-01-02: Reworded titles and descriptions of 11 tools (date, fuel cost, salary-to-hourly, APY, electricity, sales tax, tip, discount, inflation, hourly-to-salary, fraction) from Search Console queries of Dec 22–25. Fuel cost H1 is now "Gas and Fuel Cost Calculator". Calculations, links, ads and tags unchanged. Not a tool-adding run.
+  Search Console: daily impressions 169 (12/24), 155 (12/25), 1 (12/26), 0 (12/29–31). Pages are still indexed, no manual action, no crawl errors; no cause found on the site. Look at the daily table, not the 28-day total.
 - 2027-01-01 (16:19 run): Added mulch-calculator (rect/circle/area, depth, 1.5/2/3 cu ft bags, bag vs bulk cost; 27 cu ft/yd from NIST HB133 App. E, depth tip from UF/IFAS Alachua) and unit-price-calculator (2–3 items, oz/lb/g/kg, fl oz/pt/qt/gal/mL/L, count; NIST exact factors) in tools_more15.py. Now 45 tools.
   Gmail: no AdSense/Search Console or build-failure mail in last 4 days. `site:calcbaytools.com` still shows no CalcBay pages.
 - 2026-12-30 (16:19 run): Added pace-calculator (pace/time/distance, mi↔km; 42.195 km from World Athletics, 1.609344 km from NIST HB133 App. E) and cubic-feet-calculator (box/cylinder/known volume → cu in/yd, m³, US gal, L; NIST exact factors) in tools_more14.py. Now 43 tools. Added 10 ideas to the queue.

@@ -6,8 +6,8 @@ TOOLS = [
 # ---------------------------------------------------------------- salary to hourly
 dict(slug="salary-to-hourly", name="Salary to Hourly Calculator", cat="money",
  short="Convert an annual salary into hourly, daily, weekly and monthly pay.",
- title="Salary to Hourly Calculator – Convert Annual Salary to Hourly Wage",
- desc="Convert your annual salary to an hourly wage, plus daily, weekly, biweekly and monthly pay. Adjust hours per week, weeks per year and paid time off.",
+ title="Salary to Hourly Calculator – Annual Pay to Hourly Wage",
+ desc="Convert an annual salary to hourly pay: $60,000 a year is $28.85 an hour (40 hours, 52 weeks). Also see daily, weekly, biweekly and monthly pay.",
  h1="Salary to Hourly Calculator",
  lead="Enter your yearly salary to see what it works out to per hour, day, week, paycheck and month.",
  form="""<div class="row"><div><label for="sal">Annual salary ($)</label><input id="sal" inputmode="decimal" value="60000"></div>
@@ -34,8 +34,8 @@ $('out').innerHTML=`<div>Hourly wage</div><div class="big">${money(hr)}</div><ta
 # ---------------------------------------------------------------- hourly to salary
 dict(slug="hourly-to-salary", name="Hourly to Salary Calculator", cat="money",
  short="Turn an hourly wage into yearly, monthly and weekly income, with overtime.",
- title="Hourly to Salary Calculator – Hourly Wage to Annual Income (with Overtime)",
- desc="Convert an hourly wage to annual salary, monthly and weekly income. Includes overtime at 1.5x and adjustable hours and weeks per year.",
+ title="Hourly to Salary Calculator – Annual Income with Overtime",
+ desc="Convert hourly pay to a yearly salary: $20 an hour is $41,600 a year (40 hours, 52 weeks). Add overtime and see monthly, biweekly and weekly income.",
  h1="Hourly to Salary Calculator",
  lead="Enter your hourly rate and schedule to see your yearly, monthly and weekly income, including overtime.",
  form="""<div class="row"><div><label for="rate">Hourly wage ($)</label><input id="rate" inputmode="decimal" value="25"></div>
@@ -142,8 +142,8 @@ $('out').innerHTML=`<table><tr><td>${fmt(num('a1'),4)}% of ${fmt(num('b1'),4)}</
 # ---------------------------------------------------------------- tip
 dict(slug="tip-calculator", name="Tip Calculator", cat="money",
  short="Tip amount and split the bill between any number of people.",
- title="Tip Calculator – Calculate Tip & Split the Bill",
- desc="Quickly calculate the tip and total for any bill, then split it evenly between friends. Choose any tip percentage and round up per person.",
+ title="Tip Calculator – 15%, 18% or 20% Tip and Bill Split",
+ desc="Find the tip and total for any bill, then split it between people. A 20% tip on $140 is $28, for a total of $168. Choose from 10% to 25%.",
  h1="Tip Calculator",
  lead="Work out the tip, the total and what each person owes.",
  form="""<div class="row"><div><label for="b">Bill amount ($)</label><input id="b" inputmode="decimal" value="86.40"></div>

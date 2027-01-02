@@ -121,8 +121,8 @@ $('out').innerHTML=`<div>Save each month</div><div class="big">${money(d)}</div>
 # ---------------------------------------------------------------- discount
 dict(slug="discount-calculator", name="Discount Calculator", cat="math",
  short="Sale price after a percent off, including stacked discounts.",
- title="Discount Calculator – Sale Price, Percent Off & Stacked Discounts",
- desc="Calculate the sale price after a percentage discount, how much you save, and the real total discount when two discounts are stacked (like 25% + 10% off).",
+ title="Discount Calculator – Price After Percent Off and Savings",
+ desc="Find the price after a percent discount and how much you save: $130 with 45% off is $71.50. Add a second discount or sales tax if you need it.",
  h1="Discount Calculator",
  lead="See the final price after a discount, and what stacked discounts really add up to.",
  form="""<div class="row"><div><label for="p">Original price ($)</label><input id="p" inputmode="decimal" value="120"></div>
@@ -147,8 +147,8 @@ $('out').innerHTML=`<div>Sale price</div><div class="big">${money(f)}</div><tabl
 # ---------------------------------------------------------------- sales tax
 dict(slug="sales-tax-calculator", name="Sales Tax Calculator", cat="money",
  short="Add sales tax to a price, or find the pre-tax price from a total.",
- title="Sales Tax Calculator – Add or Remove Sales Tax from a Price",
- desc="Add sales tax to a price or work backward from a tax-inclusive total to the pre-tax price. Enter any state or local sales tax rate.",
+ title="Sales Tax Calculator – Price Plus Tax or Before Tax",
+ desc="Find a price plus tax, or take sales tax off a total to get the price before tax. Enter your own rate: $130 plus 5% tax is $136.50.",
  h1="Sales Tax Calculator",
  lead="Add tax to a price, or remove tax from a total to find the price before tax.",
  form="""<div class="row"><div><label for="a">Amount ($)</label><input id="a" inputmode="decimal" value="49.99"></div>

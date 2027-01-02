@@ -65,8 +65,8 @@ ${e1>lim?`<p>Your contribution this year is above the 2026 IRS employee limit fo
 # ---------------------------------------------------------------- inflation
 dict(slug="inflation-calculator", name="Inflation Calculator", cat="money",
  short="What a dollar amount from one year is worth in another, using CPI.",
- title="Inflation Calculator – Value of the Dollar by Year (CPI)",
- desc="Find what an amount of money from one year is worth in another year using U.S. CPI-U data from 1913 to 2025. See total and average yearly inflation.",
+ title="Inflation Calculator – Value of a Dollar by Year, 1913–2025",
+ desc="See what money from one year is worth in another using U.S. CPI data from 1913 to 2025. $100 in 2008 had the buying power of $135.93 in 2022.",
  h1="Inflation Calculator",
  lead="Enter an amount and two years to see the equivalent value based on the U.S. Consumer Price Index.",
  form=f"""<label for="amt">Amount ($)</label><input id="amt" inputmode="decimal" value="100">

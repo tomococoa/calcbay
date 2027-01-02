@@ -53,8 +53,8 @@ ${p>0?`<tr><td>Ready-mix cost at ${money(p)}/cu yd</td><td>${money(yd*p)}</td></
 # ---------------------------------------------------------------- electricity cost
 dict(slug="electricity-cost-calculator", name="Electricity Cost Calculator", cat="home",
  short="What an appliance costs to run per day, month and year.",
- title="Electricity Cost Calculator – Appliance Cost per Month",
- desc="Find what an appliance or device costs to run. Enter watts, hours per day and your electricity rate to see kWh and cost per day, month and year.",
+ title="Electricity Cost Calculator – Watts to kWh and Cost",
+ desc="See what an appliance costs to run per hour, day, month and year from its watts and your electric rate. 1,500 watts for one hour uses 1.5 kWh.",
  h1="Electricity Cost Calculator",
  lead="Enter a device's power in watts, how long it runs, and the price you pay per kilowatt-hour to see its energy use and running cost.",
  form="""<div class="row"><div><label for="wt">Power (watts)</label><input id="wt" inputmode="decimal" value="1500"></div>

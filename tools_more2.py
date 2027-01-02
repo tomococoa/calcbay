@@ -84,8 +84,8 @@ ${r?`<tr><td>Pay per day</td><td>${money(w/60*r)}</td></tr><tr><td>Total pay</td
 # ---------------------------------------------------------------- date add/subtract
 dict(slug="date-calculator", name="Add or Subtract Days from a Date", cat="time",
  short="Find the date a number of days, weeks or business days from now.",
- title="Date Calculator – Add or Subtract Days, Weeks & Business Days",
- desc="Add or subtract days, weeks, months or business days from any date. Find deadlines like 30 days from today or 90 days from a start date.",
+ title="Date Calculator – Days From or Before Any Date",
+ desc="Find the date 30, 60 or 90 days from or before any date. Add or subtract days, weeks, months, years or business days and see the day of the week.",
  h1="Date Calculator: Add or Subtract Days",
  lead="Find the date that is a number of days, weeks, months or business days before or after any date.",
  form="""<div class="row"><div><label for="s">Start date</label><input id="s" type="date"></div>
@@ -114,8 +114,8 @@ $('out').innerHTML=`<div>Result</div><div class="big">${d.toLocaleDateString('en
 # ---------------------------------------------------------------- fraction
 dict(slug="fraction-calculator", name="Fraction Calculator", cat="math",
  short="Add, subtract, multiply and divide fractions, simplified.",
- title="Fraction Calculator – Add, Subtract, Multiply & Divide Fractions",
- desc="Add, subtract, multiply or divide two fractions and get the simplified answer, the mixed number and the decimal, with the steps explained.",
+ title="Fraction Calculator – Add, Subtract, Multiply, Divide",
+ desc="Add or subtract fractions with unlike denominators, multiply or divide. Get the simplified answer, mixed number and decimal, with the method explained.",
  h1="Fraction Calculator",
  lead="Enter two fractions and an operation to get a simplified answer.",
  form="""<div class="row"><div><label for="a">First fraction numerator / denominator</label><div class="row"><input id="a" inputmode="numeric" value="3"><input id="b" inputmode="numeric" value="4"></div></div>
@@ -142,9 +142,9 @@ $('out').innerHTML=`<div>${a}/${b} ${op.replace('*','×').replace('/','÷')} ${c
 # ---------------------------------------------------------------- fuel cost
 dict(slug="fuel-cost-calculator", name="Fuel Cost Calculator", cat="money",
  short="Gas cost of a trip from distance, mpg and price per gallon.",
- title="Fuel Cost Calculator – Trip Gas Cost from MPG & Distance",
- desc="Calculate how much gas a road trip will cost from the distance, your car's fuel economy (mpg) and the price per gallon. Split the cost between passengers.",
- h1="Fuel Cost Calculator",
+ title="Gas Cost Calculator – Trip Fuel Cost and Cost per Mile",
+ desc="Estimate the gas cost of a road trip from miles, mpg and price per gallon. See gallons needed, cost per mile and cost per person, one way or round trip.",
+ h1="Gas and Fuel Cost Calculator",
  lead="Estimate the gas cost of a trip and split it between passengers.",
  form="""<div class="row"><div><label for="mi">Trip distance (miles)</label><input id="mi" inputmode="decimal" value="300"></div>
 <div><label for="mpg">Fuel economy (mpg)</label><input id="mpg" inputmode="decimal" value="28"></div></div>
